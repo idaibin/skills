@@ -1353,6 +1353,10 @@ def score_query_entry(entry: dict[str, object], query: str) -> tuple[int, list[s
 def chinese_test_actions(query: str) -> set[str]:
     """Identify clause-local test deliverables and explicit execution limits."""
     actions = set()
+    test_types = r"回归|接口|功能|自动化|边界|压力|并发|性能|异常与竞态"
+    run_scopes: set[str] = set()
+    denied_scopes: set[str] = set()
+    negation = r"不要|不用|无需|禁止|跳过|不再|不"
     # Coordinated verbs may share a sentence. Classify each action and its
     # local negation before deciding which capabilities are eligible.
     for clause in re.split(
@@ -1361,28 +1365,40 @@ def chinese_test_actions(query: str) -> set[str]:
     ):
         design = re.search(r"(?:设计|列出|编写|补充|生成).{0,18}测试(?:用例|方案)", clause)
         execute = re.search(
-            r"(?:执行|运行|做|跑)\s*(?:已有的?|现有的?|全部|这些)?\s*"
-            r"(?:回归|接口|功能|自动化|边界)?测试", clause
+            r"(?:执行|运行|做|跑)\s*(?:(?:已有的?|现有的?|全部|任何|这些|所有|这类)\s*)*"
+            rf"(?P<scope>(?:{test_types})(?:\s*(?:和|及|或|与|、)\s*(?:{test_types}))*)?\s*测试",
+            clause,
         )
         # Bare test nouns request execution unless they name the case being designed.
         if not execute and not design:
             execute = re.search(
-                r"(?:^\s*(?:请你?|帮我|麻烦)?\s*|回归|异常与竞态|接口|功能|边界"
-                r"|不要|不用|无需|禁止|跳过|不再|不)测试", clause
+                rf"(?:^\s*(?:请你?|帮我|麻烦)?\s*|(?P<scope>{test_types})|{negation})测试", clause
             )
-        for match, positive, negative in (
-            (design, "design-tests", "deny-design"),
-            (execute, "run-tests", "deny-execution"),
-        ):
-            if match:
-                # Include the match for a bare negated noun such as 不测试.
-                denied = re.search(r"(?:不要|不用|无需|禁止|跳过|不再|不)\s*$", clause[:match.start()])
-                negated_noun = re.match(r"(?:不要|不用|无需|禁止|跳过|不再|不)", match.group())
-                actions.add(negative if denied or negated_noun else positive)
+        if design:
+            denied = re.search(rf"(?:{negation})\s*$", clause[:design.start()])
+            actions.add("deny-design" if denied else "design-tests")
+        if execute:
+            prefix = clause[:execute.start()]
+            denied = (
+                NEGATED_CLAUSE_RE.match(clause)
+                or re.search(rf"(?:{negation})(?:\s*(?:立即|马上|实际|直接|现在|再|先|真正|自动|主动|目前|本轮))*\s*$", prefix)
+                or re.match(rf"(?:{negation})", execute.group())
+                or re.search(rf"(?:{negation})\s*(?:执行|运行|做|跑)", prefix)
+            )
+            scopes = set(re.findall(test_types, execute.group("scope") or "")) or {"*"}
+            (denied_scopes if denied else run_scopes).update(scopes)
         if NEGATED_CLAUSE_RE.match(clause.strip()):
             continue
         if re.search(r"(?:设计|修订|编写|更新).{0,12}(?:接口|API)\s*(?:契约|合同|规范)", clause, re.I):
             actions.add("design-contract")
+    if "*" in denied_scopes:
+        run_scopes.clear()
+    elif denied_scopes:
+        run_scopes -= denied_scopes | {"*"}
+    if run_scopes:
+        actions.add("run-tests")
+    elif denied_scopes:
+        actions.add("deny-execution")
     return actions
 
 

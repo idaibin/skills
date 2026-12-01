@@ -47,6 +47,20 @@ class SearchSkillsTests(unittest.TestCase):
             "设计测试用例并执行测试": {design, execute},
             "设计测试用例，然后执行已有测试": {design, execute},
             "设计测试用例，然后执行测试": {design, execute},
+            "设计测试方案并执行压力测试": {design, execute},
+            "设计测试方案并执行并发测试": {design, execute},
+            "设计测试方案并运行性能测试": {design, execute},
+            "设计测试方案并执行边界测试": {design, execute},
+            "只设计测试方案，不执行压力测试": {design},
+            "只设计测试方案，不执行任何压力测试": {design},
+            "只设计测试方案，不执行压力和并发测试": {design},
+            "只设计测试方案，不要立即执行压力测试": {design},
+            "只设计测试方案，明确禁止实际运行性能测试": {design},
+            "设计测试方案，不执行任何压力测试，然后执行接口测试": {design, execute},
+            "设计测试方案，不运行这些压力测试，随后执行压力测试": {design},
+            "设计测试方案并执行压力和并发测试": {design, execute},
+            "在已授权的隔离环境执行压力测试": {design, execute},
+            "执行压力测试": {design, execute},
             "设计边界测试用例并不执行已有测试": {design},
             "不要执行已有测试，只设计测试用例": {design},
             "不要设计测试用例，只执行已有测试": {execute},
@@ -56,6 +70,18 @@ class SearchSkillsTests(unittest.TestCase):
                 rows = SEARCH.search(index, "使用 dev-tests " + request)
                 self.assertEqual({cap for row in rows if row["name"] == "dev-tests"
                                   for cap in row["capability_ids"]}, expected)
+
+    def test_bare_chinese_execution_limits(self):
+        index = SEARCH.load_index(ROOT)
+        for query in (
+            "只设计测试方案，不执行任何压力测试",
+            "只设计测试方案，不执行压力和并发测试",
+            "只设计测试方案，不要立即执行压力测试",
+        ):
+            with self.subTest(query=query):
+                result = SEARCH.search(index, query)
+                self.assertEqual(result[0]["name"], "dev-tests")
+                self.assertEqual(result[0]["capability_ids"], ["testing.coverage.verify"])
 
     def test_mixed_language_local_commit_keeps_push_denial(self):
         prompt = "先检查改动并截图，再在本地 commit；同步远端更新，不推送"
