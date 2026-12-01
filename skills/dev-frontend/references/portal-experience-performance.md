@@ -4,7 +4,7 @@ Use for authorized local or shared loading, responsiveness, rendering or memory 
 
 ## Coverage And Ownership
 
-For portal-wide scope, build a route/feature matrix from the current router and navigation configuration. Cover the shared shell plus each reachable page and embedded surface. For each row record owner, first entry, cached return, changed URL/data context, loading/empty/error states, and observed evidence. Mark unvisited routes Not verified; inaccessible or unauthorized routes are exclusions, not passes.
+For portal-wide scope, build a route/feature matrix from the current router and navigation configuration. Cover the shared shell plus each reachable page and embedded surface. For each row record owner, first entry, cached return, changed URL/data context, loading/empty/error states, and observed evidence. Mark unvisited routes Not verified and required routes without sufficient access or authorization blocked. Use excluded for routes outside the accepted scope.
 
 For local scope, cover only the changed owner and affected consumers; do not expand
 to every page merely because this reference applies.

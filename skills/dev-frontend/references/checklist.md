@@ -152,10 +152,10 @@ For repeated screens, trace the public component, class/token and page state own
 - Remove wrappers that only forward classes, group a single child, repeat page-stage or layout boundaries, or duplicate a local component boundary.
 - Merge animation-only wrappers into semantic roots when possible; prefer an animated `main`, `section`, or existing component root over a separate animation wrapper plus an identical inner container.
 - Prefer Flexbox for one-dimensional row or column composition. Use the owning parent for `justify-*` and `items-*` alignment; do not add a child wrapper only to center content.
-- Use Grid only when rows and columns form a real two-dimensional relationship.
+- Choose Flex or Grid based on the required alignment, sizing and wrapping. A one-dimensional Grid is appropriate when its track sizing fits the layout.
 - Keep children adaptive with the project's grow, shrink, basis, wrapping, `min-w-0`, and `min-h-0` conventions. Avoid fixed widths/heights when the available space should determine size.
 - Assign page-edge margin, padding, and inset to one owner. If the shell or content container already owns outer spacing, page roots and reusable components must not repeat it; components own internal spacing only.
-- Do not stack repeated `h-full`, `min-h-0`, `overflow-*`, padding, inset, or width rules across shell, content, page, and panel layers.
+- Assign each size, inset and scrolling constraint to the layer that owns it. Nested shrink constraints may be required for that scroll owner to work. Verify the final geometry and actual scrolling behavior.
 - Keep one main scroll owner where practical. Fixed headers, sidebars, inspectors, and footers should not compete with the list or content region for overflow control.
 - Avoid broad `overflow-visible` patches that hide unclear ownership. If overflow must be visible, name the owning region and keep scrolling somewhere else explicit.
 

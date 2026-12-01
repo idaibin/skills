@@ -18,11 +18,15 @@
 Use this order:
 
 1. current user intent and effective repository instructions;
-2. owning build manifests, source, tests, migrations, configuration schema, and CI;
-3. current project contracts and documented legacy exceptions;
+2. accepted project contracts and documented approved exceptions for required behavior;
+3. owning source, tests, migrations, configuration schema, manifests and CI for actual implementation and runtime constraints;
 4. official JDK, build-tool, Spring, database, and security documentation matching the
    repository's actual versions;
 5. fixed open-source reference snapshots and coding guidelines.
+
+Surface disagreements between the accepted contract and current implementation.
+Use code and tests to establish current behavior without treating them as approval
+to change required behavior.
 
 A reference project supplies questions and candidate patterns. It does not prove that
 the target needs the same modules, libraries, annotations, base classes, response

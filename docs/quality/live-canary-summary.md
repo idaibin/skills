@@ -3,9 +3,10 @@
 ## Current package byte inventory
 
 - Digest scope: all 20 packages declared by `skills-index.json`.
-- Package digest: `sha256:61cc8a01649ecd3426e62cebe51c635379dd0749ce5e49a932eab431c1b31d64`
+- Package digest: `sha256:75318f74997b2c04bd99e9a31fb0a7e10cf96f6183b678ef0817bf45ab302488`
 - This digest identifies current package bytes only. The historical live decisions
   below retain their original basis and do not establish behavior for this inventory.
+- Host loading and live behavior for this inventory: Not verified.
 - The inherited 2026-10-22 retrospective reports five passing synthetic Codex CLI
   cases on its original candidate: implicit device routing, the mobile-browser non-trigger, unresolved-target
   stop, bounded Android host-lock evidence, and multi-device ownership stop. The

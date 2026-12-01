@@ -4,11 +4,15 @@ Adapt the project's existing record rather than creating a second ledger. With n
 existing record, use a concise Markdown report in its authorized evidence location.
 Keep normative specs separate from run results. No extra machine schema is required.
 
-Keep reusable cases and executable test assets in the adopted test workspace. Put
-one-off reports, logs and captured evidence in the host-approved, ignored run-local
-location by default; use a maintained documentation location only when the user or
-project explicitly requires a durable report. Preserve existing evidence and its
-consumers unless migration or removal is separately authorized.
+Keep reusable cases and executable test assets in the adopted test workspace.
+Before running, direct regenerated logs, duplicate captures and recording
+intermediates to the host-approved expiring scratch location when the runner
+supports output routing. Keep the current receipt, selected proof required to
+substantiate it, and unresolved failure evidence in their existing authorized
+locations. Before closing, read back those retained files and confirm their links
+resolve without the scratch tree. Use a maintained documentation location only
+when the user or project explicitly requires it. The host owns expiry and cleanup
+authority for process assets.
 
 ## Contents
 
