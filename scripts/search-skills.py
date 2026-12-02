@@ -1353,7 +1353,7 @@ def score_query_entry(entry: dict[str, object], query: str) -> tuple[int, list[s
 def chinese_test_actions(query: str) -> set[str]:
     """Identify clause-local test deliverables and explicit execution limits."""
     actions = set()
-    test_types = r"回归|接口|功能|自动化|边界|压力|并发|性能|异常与竞态"
+    test_types = r"回归|接口|功能|自动化|边界|压力|并发|性能|异常与竞态|端到端|单元"
     run_scopes: set[str] = set()
     denied_scopes: set[str] = set()
     negation = r"不要|不用|无需|禁止|跳过|不再|不"

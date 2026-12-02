@@ -71,6 +71,24 @@ class SearchSkillsTests(unittest.TestCase):
                 self.assertEqual({cap for row in rows if row["name"] == "dev-tests"
                                   for cap in row["capability_ids"]}, expected)
 
+    def test_chinese_unit_and_e2e_scopes_keep_execution_limits(self) -> None:
+        index = SEARCH.load_index(ROOT)
+        execution = "test.acceptance.execute"
+        for query, expected in (
+            ("执行端到端测试，不执行压力测试", True),
+            ("执行单元测试，不执行压力测试", True),
+            ("执行单元测试", True),
+            ("执行单元和端到端测试，不执行任何压力测试", True),
+            ("执行接口测试，不执行压力测试", True),
+            ("不执行端到端测试", False),
+            ("执行单元测试，不执行测试", False),
+        ):
+            with self.subTest(query=query):
+                rows = SEARCH.search(index, query)
+                caps = {cap for row in rows if row["name"] == "dev-tests"
+                        for cap in row["capability_ids"]}
+                self.assertEqual(execution in caps, expected)
+
     def test_bare_chinese_execution_limits(self):
         index = SEARCH.load_index(ROOT)
         for query in (
