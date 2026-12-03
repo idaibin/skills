@@ -327,7 +327,7 @@ Across its stages the artifact contains:
 Validate from an installed package without network or third-party Python modules:
 
 ```bash
-python3 scripts/validate-frontend-visual-evidence.py <artifact.json>
+python3 scripts/validate-frontend-visual-evidence.py <artifact.json> --artifact-root <runner-artifact-root>
 ```
 
 The package-local validator applies the JSON Schema plus cross-reference, stage,
@@ -452,9 +452,13 @@ runner runs the validator with `--artifact-root` pointing to its test-owned
 directory. Files are addressed by the lowercase digest alone, without the
 `sha256:` prefix or filename extension. Identical bytes are stored once per root.
 The validator reads each distinct regular file and verifies its hash and length
-without copying it or embedding bytes in JSON. Keep diagnostic files, including
-reviewed source diffs, in the runner's scratch area. Persist the current case
-results and their referenced screenshots at the project's evidence owner.
+without copying it or embedding bytes in JSON. Persist the current case results
+and the files needed to validate them at the project's evidence owner. A source
+diff required to revalidate accepted reuse remains with that receipt for its
+lifetime. Keep other diagnostic files in expiring scratch. If the required
+diff cannot be retained, collect fresh evidence for the affected case.
+Carry the result and artifact locations through the runner's versioned receipt;
+consumers follow the declared paths.
 Legacy inline Base64 packages remain readable without `--artifact-root`.
 A changed screenshot still invalidates its manifest, summary and receipt.
 

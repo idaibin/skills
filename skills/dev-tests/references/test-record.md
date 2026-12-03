@@ -56,6 +56,23 @@ return observations to that owner. Store one screenshot per assertion when
 needed, reference it from the current result, and verify its bytes by hash.
 Do not embed screenshot or raw diagnostic bytes in a persistent JSON record.
 
+Consumers receive a versioned receipt from the runner using a caller-supplied
+handoff or a structured command result. The receipt identifies the result
+location, executed scope, verdict and basis. A consumer must use that
+declaration instead of assuming a filename, directory, or report format.
+Verify the finalized receipt before replacing case records. Preserve the last
+valid result and referenced screenshot when a rerun is unverified or aborted.
+Publish evidence and its references as one recoverable update. Reclaim
+unreferenced diagnostics and recover a dead writer's lock before retrying.
+Enable recording when needed for acceptance or requested by the user.
+Before allocating process artifacts, bind an owned temporary directory, a
+byte and file budget, a runtime limit, and a cleanup owner. Enforce those
+limits at the producer and run it under host supervision where available.
+A budget overrun stops the process output without replacing a valid result.
+Check cleanup on normal exit and interrupted reruns. Reclaim only registered
+output after its owner stops; an unverified cleanup remains a verification gap.
+Retain only the current case result and the evidence it actually references.
+
 Before the first case, bind the existing result path and assertion screenshot names.
 Configure reporters to emit only required assertion data. A native full report lives
 in task-owned scratch with an expiry. Extract record updates once, then remove the
