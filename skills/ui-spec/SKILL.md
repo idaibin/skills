@@ -37,6 +37,8 @@ after selecting a branch, read only its referenced modules.
 
 - Candidate handoffs bind candidate spec/prompt revisions and hashes. Accepted-contract
   handoffs and evidence bind the accepted comparison-basis revision.
+  For a selected user design, retain the approved spec-ready evidence with that
+  handoff for review; do not reconstruct the basis from the final report.
 - Do not invent product behavior, exact values, assets, component ownership, rights,
   runtime facts, or shared semantics. Tag unknowns with the defined evidence level.
 - Mark UI details absent from the accepted source as proposed, including added

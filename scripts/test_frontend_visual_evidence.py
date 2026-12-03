@@ -534,6 +534,10 @@ class FrontendVisualEvidenceTests(unittest.TestCase):
         payload["design_fidelity"] = {"targets": [{
             "target_id": payload["required_runtime_matrix"][0]["id"], "rows": rows,
         }]}
+        proof = next(item for item in payload["evidence"] if item["id"] == "RUNTIME-PASS-2-GEOMETRY")
+        proof.update(fidelity_target_id=payload["required_runtime_matrix"][0]["id"],
+                     fidelity_row_ids=["title", "spacing"])
+
         def fidelity_errors():
             return [error for error in VALIDATOR.semantic_errors(payload) if "design fidelity" in error]
 
@@ -549,6 +553,107 @@ class FrontendVisualEvidenceTests(unittest.TestCase):
         rows[0]["outcome"] = "failed"
         self.assertIn("critical row must pass", " ".join(fidelity_errors()))
         self.assertNotIn("below 90%", " ".join(fidelity_errors()))
+
+    def test_complete_design_cli_compares_approved_checklist_and_assertions(self) -> None:
+        artifact = self.complete_payload()
+        artifact["selected_source"]["origin"] = "user-provided-design"
+        target = artifact["required_runtime_matrix"][0]["id"]
+        geometry_id = "RUNTIME-PASS-2-GEOMETRY"
+        action_id = "RUNTIME-PASS-2-PRIMARY-ACTION"
+        geometry = next(item for item in artifact["evidence"] if item["id"] == geometry_id)
+        geometry.update(fidelity_target_id=target, fidelity_row_ids=["size"])
+        action = copy.deepcopy(geometry)
+        action.update(id=action_id, claim="Synthetic primary action check passes",
+                      fidelity_row_ids=["primary-action"])
+        artifact["evidence"].append(action)
+        rows = [
+            {"id": "size", "criterion": "Card size", "critical": True},
+            {"id": "primary-action", "criterion": "Primary action visible", "critical": True},
+            {"id": "secondary", "criterion": "Secondary marker", "critical": False},
+        ]
+        spec = self.stage_payload("spec-ready")
+        spec["selected_source"] = copy.deepcopy(artifact["selected_source"])
+        spec["design_fidelity"] = {"targets": [{"target_id": target, "rows": copy.deepcopy(rows)}]}
+        rows[0].update(outcome="passed", evidence_ids=[geometry_id])
+        rows[1].update(outcome="passed", evidence_ids=[action_id])
+        rows[2].update(outcome="passed", evidence_ids=[geometry_id])
+        geometry["fidelity_row_ids"].append("secondary")
+        artifact["design_fidelity"] = {"targets": [{"target_id": target, "rows": rows}]}
+
+        with tempfile.TemporaryDirectory() as directory:
+            basis_path = Path(directory) / "approved.json"
+            report_path = Path(directory) / "final.json"
+            def validate(result, basis=spec):
+                report_path.write_text(json.dumps(result), encoding="utf-8")
+                if basis is not None:
+                    basis_path.write_text(json.dumps(basis), encoding="utf-8")
+                return VALIDATOR.validate_artifact(
+                    report_path, SCHEMA_PATH,
+                    approved_spec=basis_path if basis is not None else None,
+                )
+
+            validate(artifact)
+            # Exercise the packaged public entry, not only the internal validator.
+            packaged = ROOT / "skills" / "repo-review" / "scripts" / SCRIPT.name
+            command = [sys.executable, str(packaged), str(report_path)]
+            good = subprocess.run(command + ["--approved-spec", str(basis_path)],
+                                  capture_output=True, text=True, check=False)
+            self.assertEqual(0, good.returncode, good.stderr)
+            no_basis = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(1, no_basis.returncode)
+            self.assertIn("independently approved", no_basis.stderr)
+            self.assertEqual("", no_basis.stdout)
+            revised = copy.deepcopy(artifact)
+            revised["design_fidelity"]["targets"][0]["rows"].pop(1)
+            report_path.write_text(json.dumps(revised), encoding="utf-8")
+            missing_row = subprocess.run(command + ["--approved-spec", str(basis_path)],
+                                         capture_output=True, text=True, check=False)
+            self.assertEqual(1, missing_row.returncode)
+            self.assertIn("differs from the approved checklist", missing_row.stderr)
+            self.assertEqual("", missing_row.stdout)
+
+            with self.assertRaisesRegex(ValueError, "independently approved"):
+                validate(artifact, None)
+            with self.assertRaisesRegex(ValueError, "not a valid approved"):
+                validate(artifact, artifact)
+            for mutate in (
+                lambda p, rows: rows.pop(1),
+                lambda p, rows: rows[1].update(criterion="Changed"),
+                lambda p, rows: rows[1].update(weight=2),
+                lambda p, rows: rows[1].update(critical=False),
+                lambda p, rows: p["design_fidelity"].update(minimum_percent=91),
+                lambda p, rows: p["selected_source"].pop("origin"),
+                lambda p, rows: p["selected_source"]["rights"].update(redistribution="allowed"),
+                lambda p, rows: p["selected_source"]["use"].append("Unapproved scope"),
+                lambda p, rows: p["delta_table"][0]["target_contract"].update(value="Different target"),
+            ):
+                candidate = copy.deepcopy(artifact)
+                mutate(candidate, candidate["design_fidelity"]["targets"][0]["rows"])
+                with self.assertRaisesRegex(ValueError, "differs from the approved checklist"):
+                    validate(candidate)
+            stricter = copy.deepcopy(spec)
+            stricter["required_comparison_passes"] = 3
+            with self.assertRaisesRegex(ValueError, "lowers the approved required_comparison_passes"):
+                validate(artifact, stricter)
+            candidate = copy.deepcopy(artifact)
+            candidate["design_fidelity"]["targets"][0]["rows"][1]["evidence_ids"].append("MISSING")
+            with self.assertRaisesRegex(ValueError, "references unknown evidence"):
+                validate(candidate)
+            candidate = copy.deepcopy(artifact)
+            candidate["design_fidelity"]["targets"][0]["rows"][1]["evidence_ids"] = [geometry_id]
+            with self.assertRaisesRegex(ValueError, "lacks matching final-pass browser evidence"):
+                validate(candidate)
+            candidate = copy.deepcopy(artifact)
+            candidate["design_fidelity"]["targets"][0]["rows"][2].update(
+                outcome="not-applicable", exclusion_reason="Approved scope")
+            with self.assertRaisesRegex(ValueError, "differs from its approved exclusion"):
+                validate(candidate)
+            approved = copy.deepcopy(spec)
+            approved["design_fidelity"]["targets"][0]["rows"][2].update(
+                outcome="not-applicable", exclusion_reason="Approved scope")
+            validate(candidate, approved)
+            with self.assertRaisesRegex(ValueError, "differs from its approved exclusion"):
+                validate(artifact, approved)
 
     def test_ready_requires_approved_selected_source(self) -> None:
         for approval_status in ("pending", "rejected", "Not verified"):

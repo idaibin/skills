@@ -190,6 +190,9 @@ def _design_fidelity_errors(payload, matrix_by_id, evidence_by_id, last_pass):
             weight = row.get("weight", 1)
             status = row.get("outcome")
             label = f"{prefix} row {row['id']}"
+            ids = row.get("evidence_ids", [])
+            if any(evidence_id not in evidence_by_id for evidence_id in ids):
+                errors.append(f"{label} references unknown evidence")
             if status == "not-applicable":
                 if not row["critical"] and row.get("exclusion_reason", "").strip():
                     continue
@@ -197,12 +200,13 @@ def _design_fidelity_errors(payload, matrix_by_id, evidence_by_id, last_pass):
             required_weight += weight
             if not complete:
                 continue
-            ids = row.get("evidence_ids", [])
             matching = type(last_pass) is int and any(
                 (item := evidence_by_id.get(evidence_id, {})).get("level") == "browser-computed"
                 and item.get("review_pass") == last_pass
                 and item.get("viewport") == runtime["viewport"]
                 and item.get("state") == runtime["state"]
+                and item.get("fidelity_target_id") == target_id
+                and row["id"] in item.get("fidelity_row_ids", [])
                 for evidence_id in ids
             )
             if status == "passed" and matching:
@@ -841,13 +845,69 @@ def _has_matching_runtime_evidence(
     return False
 
 
-def validate_artifact(artifact: Path, schema: Path, artifact_root: Path | None = None) -> None:
+def _frozen_design(payload):
+    source = payload["selected_source"]
+    fidelity = payload["design_fidelity"]
+    return (
+        payload["task_id"],
+        source,
+        {row["acceptance_id"]: (row["target_contract"]["value"],
+                                row["target_contract"].get("approval"))
+         for row in payload["delta_table"]},
+        {target["id"]: (target["viewport"], target["state"])
+         for target in payload["required_runtime_matrix"]},
+        fidelity.get("minimum_percent", 90),
+        {target["target_id"]: {
+            row["id"]: (row["criterion"], row["critical"], row.get("weight", 1))
+            for row in target["rows"]
+         } for target in fidelity["targets"]},
+    )
+
+
+def _approved_design_errors(payload, approved_spec, schema):
+    if payload.get("final_verdict", {}).get("status") != "Complete":
+        return []
+    if approved_spec is None:
+        if payload["selected_source"].get("origin") == "user-provided-design":
+            return ["Complete user-provided design requires an independently approved spec-ready artifact"]
+        return []
+    if schema_errors(approved_spec, schema) or (
+        approved_spec["stage"] != "spec-ready"
+        or approved_spec["selected_source"].get("origin") != "user-provided-design"
+        or approved_spec["selected_source"]["approval"]["status"] != "approved"
+        or semantic_errors(approved_spec)
+    ):
+        return ["approved spec is not a valid approved user-provided design at spec-ready"]
+    if not payload.get("design_fidelity") or _frozen_design(payload) != _frozen_design(approved_spec):
+        return ["final design differs from the approved checklist or its scope"]
+    if payload.get("required_comparison_passes", 1) < approved_spec.get("required_comparison_passes", 1):
+        return ["final design lowers the approved required_comparison_passes"]
+    excluded = {(target["target_id"], row["id"]): row.get("exclusion_reason")
+                for target in approved_spec["design_fidelity"]["targets"]
+                for row in target["rows"] if row.get("outcome") == "not-applicable"}
+    final_excluded = {(target["target_id"], row["id"]): row.get("exclusion_reason")
+                      for target in payload["design_fidelity"]["targets"]
+                      for row in target["rows"] if row.get("outcome") == "not-applicable"}
+    return [
+        f"design fidelity {target_id} row {row_id} differs from its approved exclusion"
+        for target_id, row_id in sorted(excluded.keys() | final_excluded.keys())
+        if excluded.get((target_id, row_id)) != final_excluded.get((target_id, row_id))
+    ]
+
+
+def validate_artifact(
+    artifact: Path, schema: Path, artifact_root: Path | None = None,
+    *, approved_spec: Path | None = None,
+) -> None:
     payload = json.loads(artifact.read_text(encoding="utf-8"))
     contract = json.loads(schema.read_text(encoding="utf-8"))
     errors = schema_errors(payload, contract)
     if errors:
         raise ValueError("; ".join(errors))
     errors = semantic_errors(payload, artifact_root)
+    if not errors:
+        basis = json.loads(approved_spec.read_text(encoding="utf-8")) if approved_spec else None
+        errors = _approved_design_errors(payload, basis, contract)
     if errors:
         raise ValueError("; ".join(errors))
 
@@ -863,9 +923,10 @@ def main() -> int:
         default=default_schema(),
     )
     parser.add_argument("--artifact-root", type=Path, help="test-owned directory containing SHA-256-named artifact files")
+    parser.add_argument("--approved-spec", type=Path, help="independently retained approved spec-ready JSON")
     args = parser.parse_args()
     try:
-        validate_artifact(args.artifact.resolve(), args.schema.resolve(), args.artifact_root)
+        validate_artifact(args.artifact.resolve(), args.schema.resolve(), args.artifact_root, approved_spec=args.approved_spec)
     except (OSError, json.JSONDecodeError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

@@ -31,6 +31,10 @@ required objects cannot be verified.
 - For deletions in the selected diff, verify [consumer evidence](references/code-quality.md#unused-and-dead-code) and preserved behavior; never force a deletion quota. When instructions change, judge them against the original task and retained constraints, not reduced length/calls. Report fixes to the owner; review stays read-only.
 
 - Do not mix evidence between bases; current content does not prove another SHA.
+- If the request or handoff establishes a selected user design, take the approved
+  spec-ready evidence from that handoff, not the submitted report. Apply the
+  [visual evidence protocol](references/frontend-visual-evidence.md); without
+  the approved basis, do not accept a Complete design verdict.
 - A review package, graph, test, or provider output is evidence only after basis verification.
 - Findings require concrete reachability/impact and exact owner; do not mutate source or Git.
 
