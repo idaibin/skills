@@ -20,6 +20,7 @@
     "task_id": { "type": "string", "minLength": 1 },
     "required_comparison_passes": { "type": "integer", "minimum": 1 },
     "selected_source": { "$ref": "#/$defs/selectedSource" },
+    "design_fidelity": { "$ref": "#/$defs/designFidelity" },
     "required_runtime_matrix": {
       "type": "array",
       "minItems": 1,
@@ -219,6 +220,44 @@
         "target_fingerprint": { "$ref": "#/$defs/sha256" }
       }
     },
+    "designFidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targets"],
+      "properties": {
+        "minimum_percent": { "type": "integer", "minimum": 90, "maximum": 100 },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["target_id", "rows"],
+            "properties": {
+              "target_id": { "type": "string", "minLength": 1 },
+              "rows": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/designFidelityRow" } }
+            }
+          }
+        }
+      }
+    },
+    "designFidelityRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "criterion", "critical"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "criterion": { "type": "string", "minLength": 1 },
+        "weight": { "type": "integer", "minimum": 1 },
+        "critical": { "type": "boolean" },
+        "outcome": { "enum": ["passed", "failed", "not-verified", "not-applicable"] },
+        "exclusion_reason": { "type": "string", "minLength": 1 },
+        "evidence_ids": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "selectedSource": {
       "type": "object",
       "additionalProperties": false,
@@ -226,6 +265,7 @@
       "properties": {
         "identity": { "type": "string", "minLength": 1 },
         "revision": { "type": "string", "minLength": 1 },
+        "origin": { "enum": ["user-provided-design", "other"] },
         "approval": {
           "type": "object",
           "additionalProperties": false,

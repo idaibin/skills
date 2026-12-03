@@ -513,6 +513,43 @@ class FrontendVisualEvidenceTests(unittest.TestCase):
                 self.assertEqual([], self.errors(payload))
                 self.assertEqual([], VALIDATOR.semantic_errors(payload))
 
+    def test_user_design_checklist_applies_before_implementation(self) -> None:
+        payload = self.stage_payload("spec-ready")
+        payload["selected_source"]["origin"] = "user-provided-design"
+        self.assertIn("requires a design_fidelity checklist", " ".join(VALIDATOR.semantic_errors(payload)))
+        payload["design_fidelity"] = {"targets": [{
+            "target_id": payload["required_runtime_matrix"][0]["id"],
+            "rows": [{"id": "title", "criterion": "Title order", "critical": True}],
+        }]}
+        self.assertEqual([], VALIDATOR.semantic_errors(payload))
+
+    def test_complete_design_fidelity_scores_and_checks_critical_rows(self) -> None:
+        payload = self.complete_payload()
+        payload["selected_source"]["origin"] = "user-provided-design"
+        rows = [
+            {"id": "title", "criterion": "Title order", "critical": True, "outcome": "passed",
+             "weight": 9, "evidence_ids": ["RUNTIME-PASS-2-GEOMETRY"]},
+            {"id": "spacing", "criterion": "Spacing", "critical": False, "outcome": "not-verified"},
+        ]
+        payload["design_fidelity"] = {"targets": [{
+            "target_id": payload["required_runtime_matrix"][0]["id"], "rows": rows,
+        }]}
+        def fidelity_errors():
+            return [error for error in VALIDATOR.semantic_errors(payload) if "design fidelity" in error]
+
+        self.assertEqual([], fidelity_errors())
+        payload["design_fidelity"]["minimum_percent"] = 91
+        self.assertIn("below 91%", " ".join(fidelity_errors()))
+        payload["design_fidelity"]["minimum_percent"] = 90
+        rows[0]["evidence_ids"] = ["missing"]
+        self.assertIn("critical row must pass", " ".join(fidelity_errors()))
+        rows[0]["evidence_ids"] = ["RUNTIME-PASS-2-GEOMETRY"]
+        rows[0]["weight"] = 1
+        rows[1].update(weight=9, outcome="passed", evidence_ids=["RUNTIME-PASS-2-GEOMETRY"])
+        rows[0]["outcome"] = "failed"
+        self.assertIn("critical row must pass", " ".join(fidelity_errors()))
+        self.assertNotIn("below 90%", " ".join(fidelity_errors()))
+
     def test_ready_requires_approved_selected_source(self) -> None:
         for approval_status in ("pending", "rejected", "Not verified"):
             with self.subTest(approval_status=approval_status):

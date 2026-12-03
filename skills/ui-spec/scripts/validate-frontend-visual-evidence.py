@@ -150,8 +150,69 @@ def schema_errors(
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         if "minimum" in schema and value < schema["minimum"]:
             errors.append(f"{path}: must be >= {schema['minimum']}")
+        if "maximum" in schema and value > schema["maximum"]:
+            errors.append(f"{path}: must be <= {schema['maximum']}")
         if "exclusiveMinimum" in schema and value <= schema["exclusiveMinimum"]:
             errors.append(f"{path}: must be > {schema['exclusiveMinimum']}")
+    return errors
+
+
+def _design_fidelity_errors(payload, matrix_by_id, evidence_by_id, last_pass):
+    """Check the frozen per-target checklist and score the final rendered evidence."""
+    selected = payload.get("selected_source", {})
+    fidelity = payload.get("design_fidelity")
+    if selected.get("origin") == "user-provided-design" and fidelity is None:
+        return ["user-provided design requires a design_fidelity checklist"]
+    if fidelity is None:
+        return []
+
+    errors = []
+    complete = payload.get("final_verdict", {}).get("status") == "Complete"
+    threshold = fidelity.get("minimum_percent", 90)
+    targets = fidelity["targets"]
+    target_ids = [target["target_id"] for target in targets]
+    if len(target_ids) != len(set(target_ids)) or set(target_ids) != set(matrix_by_id):
+        errors.append("design_fidelity checklist must cover every runtime target exactly once")
+
+    for target in targets:
+        target_id = target["target_id"]
+        runtime = matrix_by_id.get(target_id)
+        if runtime is None:
+            continue
+        prefix = f"design fidelity {target_id}"
+        rows = target["rows"]
+        if len({row["id"] for row in rows}) != len(rows):
+            errors.append(f"{prefix} has duplicate row IDs")
+        if not any(row["critical"] for row in rows):
+            errors.append(f"{prefix} requires critical rows")
+        required_weight = passed_weight = 0
+        for row in rows:
+            weight = row.get("weight", 1)
+            status = row.get("outcome")
+            label = f"{prefix} row {row['id']}"
+            if status == "not-applicable":
+                if not row["critical"] and row.get("exclusion_reason", "").strip():
+                    continue
+                errors.append(f"{label} cannot be excluded without approved scope or when critical")
+            required_weight += weight
+            if not complete:
+                continue
+            ids = row.get("evidence_ids", [])
+            matching = type(last_pass) is int and any(
+                (item := evidence_by_id.get(evidence_id, {})).get("level") == "browser-computed"
+                and item.get("review_pass") == last_pass
+                and item.get("viewport") == runtime["viewport"]
+                and item.get("state") == runtime["state"]
+                for evidence_id in ids
+            )
+            if status == "passed" and matching:
+                passed_weight += weight
+            elif status == "passed":
+                errors.append(f"{label} lacks matching final-pass browser evidence")
+            if row["critical"] and (status != "passed" or not matching):
+                errors.append(f"{label}: critical row must pass")
+        if complete and (not required_weight or 100 * passed_weight < threshold * required_weight):
+            errors.append(f"{prefix} is below {threshold}% ({passed_weight}/{required_weight} weight passed)")
     return errors
 
 
@@ -370,6 +431,9 @@ def semantic_errors(payload: dict[str, object], artifact_root: Path | None = Non
                 errors.append(
                     f"verified runtime coverage {name} lacks matching final-pass browser-computed evidence"
                 )
+
+    fidelity_pass = reviews[-1].get("pass") if reviews and isinstance(reviews[-1], dict) else None
+    errors.extend(_design_fidelity_errors(payload, matrix_by_id, evidence_by_id, fidelity_pass))
 
     if isinstance(verdict, dict) and verdict.get("status") == "Complete":
         if not isinstance(approval, dict) or approval.get("status") != "approved":

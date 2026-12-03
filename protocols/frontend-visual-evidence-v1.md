@@ -95,6 +95,46 @@ compare alignment and hierarchy. Record it as `visually-inferred`; keep exact va
 `proposed` or `Not verified`. Zooming a screenshot does not promote it to
 `source-extracted` evidence.
 
+### Fidelity for user-provided designs
+
+Declare `selected_source.origin: user-provided-design` and prepare the
+`design_fidelity.targets` checklist at specification time, including for new
+pages that have no runtime yet. Use one target per required viewport and state
+of the selected page. Each checklist target references its
+`required_runtime_matrix` ID. Set `minimum_percent` only when the approved
+threshold is stricter than 90%. Freeze row IDs, criteria, weights and critical
+flags. Record outcomes and referenced final-pass browser evidence during review.
+An approved noncritical exclusion needs an `exclusion_reason`; critical rows
+must pass. The validator checks each target independently and counts passing
+weight only when it has matching browser evidence. Existing handoffs without
+a user-provided design remain readable.
+
+When a user supplies a selected Lanhu frame or equivalent UI design, require at
+least 90% design fidelity for each required page/state. Honor stricter project
+requirements. Before implementation, the UI spec freezes source ID/version, target
+CSS viewport, state and a finite checklist of the expected regions, order,
+assets, geometry, copy and interactions. Each row has a stable ID, observable
+criterion, weight and critical flag. Default to equal weights unless the selected
+contract already fixes weights. Count repeated instances of one design pattern
+as one row, exercising the applicable variants within that row.
+
+Use passed weight divided by required weight, without rounding up. Failed,
+missing and unverified rows remain in the denominator. Accept documented
+not-applicable rows only when the source or approved scope supports them.
+All critical rows must pass independently, including required regions, region
+order and primary or explicitly depicted interactions. Record component reuse
+separately and require each page to cite its approved public component,
+asset and token owners. Extend an existing owner when suitable.
+
+Mock and service data use the same page structure and component owners.
+An API response fills the accepted regions; its grouping does not silently
+change the hierarchy. Compare the actual handoff page with the selected source
+at the same viewport and state after connecting the real data path, and repeat
+affected comparisons whenever the data source changes the rendered structure.
+Verify design states that require fixtures separately; do not substitute their
+results for the real integration observation. Missing evidence leaves the
+corresponding surface unverified and prevents a fidelity pass.
+
 ## Delta And Implementation Mapping
 
 The UI contract must include a delta table with one row per material difference:

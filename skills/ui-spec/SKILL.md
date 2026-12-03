@@ -81,7 +81,7 @@ Load a module only when its condition applies:
 | Repeated source measurements need normalization | [measurement normalization](references/measurement-normalization.md) |
 | SVG/icon roles or fallback are part of acceptance | [SVG icon contract](references/svg-icon-system.md) |
 | An accepted slice includes a parameterized gradient, texture or motion background | [visual asset contract](references/visual-asset-contract.md) |
-| Current runtime is compared with a selected source | [visual evidence](references/frontend-visual-evidence.md) |
+| A user supplies a selected design, including a new page without runtime, or current runtime is compared with a selected source | [visual evidence](references/frontend-visual-evidence.md) |
 | Final readiness is being decided | [evaluation rubric](references/evaluation-rubric.md) |
 
 Maintainers use [eval cases](references/eval-cases.md) for regression work; do not load

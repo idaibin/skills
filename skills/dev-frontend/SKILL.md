@@ -32,7 +32,7 @@ human confirmation and continue independent tests without changing product behav
 | Text input/readback, search or click timing, loading or other interaction feedback, or motion changes | [interaction/motion](references/interaction-motion-quality.md) | Accepted text, timing, feedback and interaction checks |
 | Visual direction changes | [visual direction](references/visual-direction-and-anti-slop.md) | Applicable visual contract |
 | Accepted UI contract has a parameterized background | [components/tokens](references/ui-components-and-tokens.md), [interaction/motion](references/interaction-motion-quality.md), and [visual evidence](references/frontend-visual-evidence.md) | Contract-mapped component, fallback and target-surface evidence |
-| Selected-source visual closure applies | [specification authorities](references/specification-authorities.md) and [visual evidence](references/frontend-visual-evidence.md) | Runtime comparison boundary |
+| User design or selected-source closure | [specification authorities](references/specification-authorities.md) and [visual evidence](references/frontend-visual-evidence.md) | Runtime comparison boundary |
 | API/protocol or cross-boundary signal applies | [OpenAPI governance](references/openapi-contract-governance.md), [protocol contracts](references/protocol-contracts.md), and/or [project grounding](references/project-grounding.md) | Qualified integration work |
 
 ## Invariants
