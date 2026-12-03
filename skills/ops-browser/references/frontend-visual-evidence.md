@@ -411,6 +411,13 @@ observations or manufacture a fresh pass to satisfy the validator.
 
 ## Capture Closure And Restoration
 
+Before capture, identify each assertion's existing result row and matching
+screenshot. Reruns update only those rows, with one current result per case,
+basis dimension, and evidence layer. Reuse identical screenshots by reference.
+Do not persist duplicate per-run matrices, full JSON result exports, or raw DOM
+and network dumps. Route any required raw diagnostic to owned expiring scratch.
+Read back updated rows and screenshots before reclaiming superseded output.
+
 `Complete` additionally requires `capture_closure`. It is a generic evidence
 closure, not a product, page, or design-platform schema. For every design and
 runtime capture in every comparison pass, it records the capture ID, pass, role,
@@ -433,17 +440,23 @@ matrix evidence repeats its own runtime record's fields. The canonical final
 restoration receipt binds the review-selected final primary runtime, never an
 additional matrix record chosen by capture-list order. Artifact locators MUST use
 the task-owned `artifact://task/<task_id>/...` namespace. This protocol does not
-read arbitrary local paths: a missing or unparsable embedded record fails closed.
+read arbitrary local paths from evidence: missing or inconsistent records fail closed.
 The target fingerprint is the same canonical SHA-256 computation over exactly
 `viewport` and `state`, so a changed target with an old fingerprint is invalid.
 
-For `Complete`, `artifact_contents` is the validator's only controlled resolver:
-each task-owned locator maps to embedded base64 bytes. Every closed capture records
-the SHA-256 and byte length of those resolved bytes; replacing bytes while retaining
-the locator fails validation. Updating only a local capture record's hash/length
-without regenerating its manifest, summary, browser evidence, and receipt also
-fails. The validator never resolves filesystem paths, URLs, or a locator outside
-that task namespace.
+For `Complete`, the project test runner owns the current result and the
+screenshots it links. `ops-browser` executes the requested observation and returns
+it to that runner without maintaining a second store. For new records,
+`artifact_contents` lists each task-owned locator and its `sha256`. The test
+runner runs the validator with `--artifact-root` pointing to its test-owned
+directory. Files are addressed by the lowercase digest alone, without the
+`sha256:` prefix or filename extension. Identical bytes are stored once per root.
+The validator reads each distinct regular file and verifies its hash and length
+without copying it or embedding bytes in JSON. Keep diagnostic files, including
+reviewed source diffs, in the runner's scratch area. Persist the current case
+results and their referenced screenshots at the project's evidence owner.
+Legacy inline Base64 packages remain readable without `--artifact-root`.
+A changed screenshot still invalidates its manifest, summary and receipt.
 
 The closure target viewport, state, and fingerprint MUST match every primary
 comparison capture. An additional capture is allowed only as a runtime record

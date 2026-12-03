@@ -29,6 +29,9 @@ and destructive actions still require their own applicable authority.
 
 ## Invariants
 
+- For client acceptance, bind the current case result and matching screenshot before
+  capture. Update that result on rerun. Keep raw dumps in expiring scratch and
+  verify cleanup when the result has been read back.
 - Do not substitute browser, build, process, or menu evidence for real native-window acceptance.
 - Verify project navigation, text entry, submission and capture as separate requested operations. A failed capture blocks visual acceptance, while independently authorized semantic controls remain eligible for verification. Confirm navigation through application state such as a selected-project menu mark; require accepted text before testing submission.
 - An explicitly requested GUI interaction with a named app authorizes that bounded action and its ordinary window activation; do not ask again solely because semantic targeting may focus it. Preserve any foreground-app constraint, and stop the affected GUI interaction without reclaiming focus if the user changes the active app. Launch, restart, another app, or broader input need their own authority.

@@ -41,6 +41,27 @@ run. Record unknown bindings explicitly; no additional identity database is need
 
 ## Inventory and cases
 
+Reuse stable case IDs from one canonical inventory. Each rerun updates only the
+executed cases in the project's current result record and links the matching
+screenshot for visual assertions. Preserve other records without refreshing their
+basis or timestamps. Never save a fresh copy of the full case catalog, a duplicate
+full result JSON, or bulk process captures for each run. If the project chooses
+day or branch partitions, update one result set in that partition and reference
+the same case definitions. Reuse unchanged screenshots by reference; use expiring
+scratch for diagnostics and remove expired or replaced artifacts after checking
+canonical links and active use.
+
+The project test runner owns result and screenshot storage. Browser operators
+return observations to that owner. Store one screenshot per assertion when
+needed, reference it from the current result, and verify its bytes by hash.
+Do not embed screenshot or raw diagnostic bytes in a persistent JSON record.
+
+Before the first case, bind the existing result path and assertion screenshot names.
+Configure reporters to emit only required assertion data. A native full report lives
+in task-owned scratch with an expiry. Extract record updates once, then remove the
+report after readback. Exclude dependencies, compiled outputs and earlier reports
+from temporary before/after copies. Verify touched and untouched rows at close.
+
 Keep an explicit page/function inventory when testing a whole application. For each
 included function list applicable roles, states and journeys, with exclusions justified.
 Keep one current result per case, platform/device kind and evidence layer, linking its latest basis and raw

@@ -32,6 +32,8 @@ or launch new infrastructure implicitly. Capture a task-local baseline before te
 
 Bind dependency provenance and reruns to the [cross-target execution rules](execution.md#cross-target-evidence).
 
+Before a runner or baseline copy, apply [the current case record rules](test-record.md#inventory-and-cases). Bind the existing result path and matching screenshots, disable duplicate exports, and give required scratch an expiry.
+
 Exit this step with one identified target and known effects. If authentication,
 identity, network or tools are missing, mark dependent cases BLOCKED and continue
 available static/Mock/read-only cases with their narrower evidence label.

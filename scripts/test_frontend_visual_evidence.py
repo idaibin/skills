@@ -803,6 +803,27 @@ class FrontendVisualEvidenceTests(unittest.TestCase):
                 payload["capture_closure"]["captures"][0][field] = value
                 self.assertTrue(VALIDATOR.semantic_errors(payload))
 
+    def test_external_artifacts_are_verified_without_inline_bytes(self) -> None:
+        payload = self.reuse_payload()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for entry in payload["capture_closure"]["artifact_contents"]:
+                data = base64.b64decode(entry.pop("bytes_base64"))
+                digest = hashlib.sha256(data).hexdigest()
+                entry["sha256"] = "sha256:" + digest
+                (root / digest).write_bytes(data)
+            self.assertEqual(self.errors(payload), [])
+            self.assertEqual(VALIDATOR.semantic_errors(payload, root), [])
+            self.assertTrue(VALIDATOR.semantic_errors(payload))
+            first = root / payload["capture_closure"]["artifact_contents"][0]["sha256"][7:]
+            first.write_bytes(b"changed")
+            self.assertTrue(VALIDATOR.semantic_errors(payload, root))
+            first.unlink()
+            target = root / "other"
+            target.write_bytes(b"untrusted target")
+            first.symlink_to(target)
+            self.assertTrue(VALIDATOR.semantic_errors(payload, root))
+
     def test_complete_rejects_replaced_artifact_bytes(self) -> None:
         payload = self.complete_payload()
         payload["capture_closure"]["artifact_contents"][0]["bytes_base64"] = base64.b64encode(b"replaced").decode("ascii")

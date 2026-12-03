@@ -8,6 +8,8 @@ import base64
 import binascii
 import hashlib
 import json
+import os
+import stat
 import re
 import sys
 from pathlib import Path
@@ -153,7 +155,7 @@ def schema_errors(
     return errors
 
 
-def semantic_errors(payload: dict[str, object]) -> list[str]:
+def semantic_errors(payload: dict[str, object], artifact_root: Path | None = None) -> list[str]:
     errors: list[str] = []
     stage = payload.get("stage")
     source = payload.get("selected_source", {})
@@ -340,7 +342,11 @@ def semantic_errors(payload: dict[str, object]) -> list[str]:
     if dangling:
         errors.append(f"unknown evidence IDs referenced: {dangling}")
 
-    reusable_ids, reuse_errors = _reviewed_reuse(payload, evidence_by_id)
+    closure = payload.get("capture_closure")
+    entries = closure.get("artifact_contents", []) if isinstance(closure, dict) else []
+    artifacts, artifact_errors = _task_artifact_metadata(entries, payload.get("task_id"), artifact_root)
+    errors.extend(artifact_errors)
+    reusable_ids, reuse_errors = _reviewed_reuse(payload, evidence_by_id, artifacts)
     errors.extend(reuse_errors)
     verdict = payload.get("final_verdict", {})
     if stage == "final" and reviews and isinstance(coverage, dict):
@@ -411,12 +417,13 @@ def semantic_errors(payload: dict[str, object]) -> list[str]:
             if open_blockers:
                 errors.append(f"Complete verdict has open P0/P1 findings: {open_blockers}")
     if (isinstance(verdict, dict) and verdict.get("status") == "Complete") or payload.get("evidence_reuse"):
-        errors.extend(_complete_capture_closure_errors(payload, evidence_by_id, reusable_ids))
+        errors.extend(_complete_capture_closure_errors(payload, evidence_by_id, artifacts, reusable_ids))
     return errors
 
 
 def _reviewed_reuse(
-    payload: dict[str, object], evidence_by_id: dict[str, dict[str, object]]
+    payload: dict[str, object], evidence_by_id: dict[str, dict[str, object]],
+    artifacts: dict[str, tuple[str, int]],
 ) -> tuple[set[str], list[str]]:
     """Authorize only explicitly retained observations across every reviewed change.
 
@@ -437,11 +444,6 @@ def _reviewed_reuse(
            or review["pass"] != index for index, review in enumerate(reviews, start=1)):
         return set(), ["evidence reuse requires contiguous review passes starting at 1"]
     final_pass = len(reviews)
-    closure = payload.get("capture_closure", {})
-    artifacts, artifact_errors = _task_artifact_bytes(
-        closure.get("artifact_contents", []) if isinstance(closure, dict) else [], payload.get("task_id")
-    )
-    errors.extend(artifact_errors)
     contract_sha256 = _canonical_sha256({key: payload.get(key) for key in (
         "selected_source", "delta_table", "implementation_mapping", "required_runtime_matrix"
     )})
@@ -497,7 +499,7 @@ def _reviewed_reuse(
                 errors.append(f"{label} lacks a complete adjacent change-impact review bound to both bases")
                 continue
             diff = artifacts.get(impact.get("diff_artifact"))
-            if not diff or impact.get("diff_sha256") != _bytes_sha256(diff):
+            if not diff or diff[1] == 0 or impact.get("diff_sha256") != diff[0]:
                 errors.append(f"{label} lacks resolved hash-bound source-diff bytes")
             if not set(impact.get("affected_matrix_target_ids", [])).issubset(targets):
                 errors.append(f"{label} names an undeclared affected matrix target")
@@ -511,7 +513,7 @@ def _reviewed_reuse(
 
 def _complete_capture_closure_errors(
     payload: dict[str, object], evidence_by_id: dict[str, dict[str, object]],
-    reusable_ids: set[str] | None = None,
+    artifacts: dict[str, tuple[str, int]], reusable_ids: set[str] | None = None,
 ) -> list[str]:
     reusable_ids = reusable_ids or set()
     errors: list[str] = []
@@ -525,8 +527,6 @@ def _complete_capture_closure_errors(
     receipts = closure.get("restoration_receipts")
     if not isinstance(target, dict) or not isinstance(artifact_contents, list) or not isinstance(captures, list) or not isinstance(receipts, list):
         return ["Complete capture_closure is structurally incomplete"]
-    artifact_bytes, artifact_errors = _task_artifact_bytes(artifact_contents, payload.get("task_id"))
-    errors.extend(artifact_errors)
     records: dict[object, dict[str, object]] = {}
     for record in captures:
         if not isinstance(record, dict):
@@ -538,10 +538,10 @@ def _complete_capture_closure_errors(
             records[capture_id] = record
         if not _task_owned_locator(record.get("artifact"), payload.get("task_id")):
             errors.append("capture closure artifact locator must remain under the task-owned artifact root")
-        actual_bytes = artifact_bytes.get(record.get("artifact"))
-        if actual_bytes is None:
+        actual = artifacts.get(record.get("artifact"))
+        if actual is None:
             errors.append("capture closure artifact bytes are unavailable from the task-owned resolver")
-        elif record.get("artifact_sha256") != _bytes_sha256(actual_bytes) or record.get("artifact_bytes") != len(actual_bytes):
+        elif record.get("artifact_sha256") != actual[0] or record.get("artifact_bytes") != actual[1]:
             errors.append("capture closure artifact SHA-256 or byte length does not match resolved artifact bytes")
         manifest = record.get("capture_manifest")
         summary = record.get("content_summary")
@@ -618,12 +618,12 @@ def _complete_capture_closure_errors(
             errors.append(f"Complete verdict lacks runtime matrix evidence for {target_id}")
             continue
         artifact = item.get("source")
-        actual_bytes = artifact_bytes.get(artifact)
+        actual = artifacts.get(artifact)
         artifact_bound = not (
             not _task_owned_locator(artifact, payload.get("task_id"))
-            or actual_bytes is None
-            or item.get("artifact_sha256") != _bytes_sha256(actual_bytes)
-            or item.get("artifact_bytes") != len(actual_bytes)
+            or actual is None
+            or item.get("artifact_sha256") != actual[0]
+            or item.get("artifact_bytes") != actual[1]
             or item.get("viewport") != target.get("viewport")
             or item.get("state") != target.get("state")
             or item.get("target_fingerprint") != target.get("target_fingerprint")
@@ -692,10 +692,11 @@ def _bytes_sha256(value: bytes) -> str:
     return f"sha256:{hashlib.sha256(value).hexdigest()}"
 
 
-def _task_artifact_bytes(
-    entries: list[object], task_id: object
-) -> tuple[dict[object, bytes], list[str]]:
-    resolved: dict[object, bytes] = {}
+def _task_artifact_metadata(
+    entries: list[object], task_id: object, artifact_root: Path | None,
+) -> tuple[dict[str, tuple[str, int]], list[str]]:
+    resolved: dict[str, tuple[str, int]] = {}
+    by_hash: dict[str, tuple[str, int]] = {}
     errors: list[str] = []
     for entry in entries:
         if not isinstance(entry, dict):
@@ -707,10 +708,37 @@ def _task_artifact_bytes(
         if locator in resolved:
             errors.append("task artifact resolver rejects duplicate artifact locators")
             continue
-        try:
-            resolved[locator] = base64.b64decode(entry.get("bytes_base64", ""), validate=True)
-        except (binascii.Error, ValueError, TypeError):
-            errors.append("task artifact resolver cannot parse base64 artifact bytes")
+        if "bytes_base64" in entry:
+            if artifact_root is not None:
+                errors.append("embedded artifact bytes are only supported for legacy verification")
+                continue
+            try:
+                data = base64.b64decode(entry["bytes_base64"], validate=True)
+            except (binascii.Error, ValueError, TypeError):
+                errors.append("task artifact resolver cannot parse base64 artifact bytes")
+                continue
+            resolved[locator] = (_bytes_sha256(data), len(data))
+            continue
+        digest = entry.get("sha256")
+        if artifact_root is None or not isinstance(digest, str) or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
+            errors.append("external artifact entries require --artifact-root and a valid SHA-256")
+            continue
+        if digest not in by_hash:
+            try:
+                fd = os.open(artifact_root / digest[7:], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                with os.fdopen(fd, "rb") as source:
+                    before = os.fstat(source.fileno())
+                    if not stat.S_ISREG(before.st_mode):
+                        raise ValueError("artifact must be a regular file")
+                    actual_digest = "sha256:" + hashlib.file_digest(source, "sha256").hexdigest()
+                    after = os.fstat(source.fileno())
+                    if actual_digest != digest or (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+                        raise ValueError("artifact SHA-256 mismatch or file changed during validation")
+                    by_hash[digest] = (actual_digest, after.st_size)
+            except (OSError, ValueError) as error:
+                errors.append(f"external artifact cannot be verified: {error}")
+                continue
+        resolved[locator] = by_hash[digest]
     return resolved, errors
 
 
@@ -749,13 +777,13 @@ def _has_matching_runtime_evidence(
     return False
 
 
-def validate_artifact(artifact: Path, schema: Path) -> None:
+def validate_artifact(artifact: Path, schema: Path, artifact_root: Path | None = None) -> None:
     payload = json.loads(artifact.read_text(encoding="utf-8"))
     contract = json.loads(schema.read_text(encoding="utf-8"))
     errors = schema_errors(payload, contract)
     if errors:
         raise ValueError("; ".join(errors))
-    errors = semantic_errors(payload)
+    errors = semantic_errors(payload, artifact_root)
     if errors:
         raise ValueError("; ".join(errors))
 
@@ -770,9 +798,10 @@ def main() -> int:
         type=Path,
         default=default_schema(),
     )
+    parser.add_argument("--artifact-root", type=Path, help="test-owned directory containing SHA-256-named artifact files")
     args = parser.parse_args()
     try:
-        validate_artifact(args.artifact.resolve(), args.schema.resolve())
+        validate_artifact(args.artifact.resolve(), args.schema.resolve(), args.artifact_root)
     except (OSError, json.JSONDecodeError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

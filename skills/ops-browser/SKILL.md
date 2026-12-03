@@ -34,6 +34,10 @@ cannot establish the missing browser target.
 
 ## Invariants
 
+- For test evidence, bind the case ID and browser state. Return requested
+  observations to the project test runner and use its supplied capture target.
+  The runner owns result updates, screenshots, diagnostics and cleanup. Do not
+  keep separate browser evidence, inline screenshots, or per-run result copies.
 - Inventory and identify the exact target before action; absent target with no creation policy is not verified.
 - Separate read observation from side effects; never infer identity, authorization, or application acceptance from browser reachability.
 - Preserve target/profile and avoid focus theft; report actual postcondition and unverified gaps.

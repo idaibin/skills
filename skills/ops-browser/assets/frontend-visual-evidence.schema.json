@@ -609,9 +609,11 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["artifact", "bytes_base64"],
+            "required": ["artifact"],
+            "oneOf": [{"required": ["sha256"]}, {"required": ["bytes_base64"]}],
             "properties": {
               "artifact": { "type": "string", "minLength": 1 },
+              "sha256": { "$ref": "#/$defs/sha256" },
               "bytes_base64": { "type": "string", "minLength": 1 }
             }
           }

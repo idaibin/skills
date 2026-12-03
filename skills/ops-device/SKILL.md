@@ -26,6 +26,10 @@ tool does not establish task ownership, authorization, or app acceptance.
 
 ## Invariants
 
+- Before capture, bind the case ID, device kind, verified app state and current
+  result. Update that result and its matching screenshot on rerun. Reuse identical
+  evidence by reference. Keep full trees and logs in owned, expiring scratch and
+  verify their removal after readback.
 - Choose the owner from the result being verified, then choose an available authorized
   tool that can produce that evidence. Codex native computer controls, a device MCP,
   CLI, ADB, and a platform test harness are possible adapters, not permanent Skill
