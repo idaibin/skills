@@ -8,6 +8,7 @@ import json
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -89,6 +90,67 @@ class BrowserCaptureTests(unittest.TestCase):
         self.assertTrue(receipt["artifact"]["readback_verified"])
         invocation = json.loads((self.parent / "review-1-invocation.json").read_text())
         self.assertEqual(invocation["state"], "captured")
+
+    def test_verified_capture_retains_one_full_copy(self) -> None:
+        paths = MODULE.paths_for(self.parent, self.args().review_id)
+        MODULE.prepare(self.args())
+        body = b"Review evidence. " * 65536
+        paths["response_partial"].write_bytes(body)
+        result = MODULE.finalize(self.args())
+        self.assertEqual(result["status"], "captured")
+        self.assertEqual(result["partial_disposition"], "cleared-verified-duplicate")
+        self.assertEqual(paths["response_final"].read_bytes(), body)
+        self.assertEqual(paths["response_partial"].read_bytes(), b"")
+        self.assertEqual(result["response_capture"]["content"]["sha256"], MODULE.sha256_bytes(body))
+
+    def test_failed_invocation_commit_keeps_partial_for_recovery(self) -> None:
+        paths = MODULE.paths_for(self.parent, self.args().review_id)
+        MODULE.prepare(self.args())
+        paths["response_partial"].write_bytes(b"response")
+        original = MODULE.atomic_write
+
+        def fail_receipt(path, data):
+            if path == paths["invocation"]:
+                raise OSError("simulated failed commit")
+            original(path, data)
+
+        with patch.object(MODULE, "atomic_write", side_effect=fail_receipt):
+            with self.assertRaisesRegex(OSError, "failed commit"):
+                MODULE.finalize(self.args())
+        self.assertEqual(paths["response_partial"].read_bytes(), b"response")
+
+    def test_changed_partial_is_not_cleared_after_receipt(self) -> None:
+        paths = MODULE.paths_for(self.parent, self.args().review_id)
+        MODULE.prepare(self.args())
+        paths["response_partial"].write_bytes(b"original")
+        original = MODULE.atomic_write
+
+        def concurrent_write(path, data):
+            original(path, data)
+            if path == paths["invocation"]:
+                paths["response_partial"].write_bytes(b"separate unfinished evidence")
+
+        with patch.object(MODULE, "atomic_write", side_effect=concurrent_write):
+            result = MODULE.finalize(self.args())
+        self.assertEqual(result["partial_disposition"], "retained")
+        self.assertEqual(paths["response_partial"].read_bytes(), b"separate unfinished evidence")
+        self.assertEqual(paths["response_final"].read_bytes(), b"original")
+
+    def test_damaged_final_does_not_clear_the_recovery_source(self) -> None:
+        paths = MODULE.paths_for(self.parent, self.args().review_id)
+        MODULE.prepare(self.args())
+        paths["response_partial"].write_bytes(b"original")
+        original = MODULE.atomic_write
+
+        def disrupt_final(path, data):
+            original(path, data)
+            if path == paths["invocation"]:
+                paths["response_final"].write_bytes(b"damaged")
+
+        with patch.object(MODULE, "atomic_write", side_effect=disrupt_final):
+            with self.assertRaisesRegex(ValueError, "changed before scratch cleanup"):
+                MODULE.finalize(self.args())
+        self.assertEqual(paths["response_partial"].read_bytes(), b"original")
 
     def test_finalize_rejects_missing_identity_or_empty_partial(self) -> None:
         MODULE.prepare(self.args())

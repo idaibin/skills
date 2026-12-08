@@ -72,6 +72,11 @@ they require a separately authorized migration before using the new name.
 
 ## Install
 
+Prefer the smallest explicit set for one scope and host. A repository-wide or global
+catalog is not required to run one Skill. Avoid keeping same-name copies in both
+project and global discovery roots: discovery and prompt behavior depend on the host,
+and retaining extra copies consumes disk even when unused.
+
 Choose Skills and agents interactively:
 
 ```bash

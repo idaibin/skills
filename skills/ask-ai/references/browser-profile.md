@@ -219,7 +219,11 @@ reader. Shared browser/profile mutations and sequential relay remain serialized.
 five fixed roles. Any failure returns Package-only before external action. The browser
 worker writes only `response_partial`; after attribution and completion evidence, the
 primary runs `finalize`, which atomically promotes `response_final`, records content
-and file hashes, and verifies final-path readback. Missing receipt fields remain
+and file hashes, and verifies final-path readback. Finalize only after the worker
+has stopped writing. After the captured receipt is durable, clear only the unchanged
+duplicate bytes in the task-owned partial file; preserve the final response and
+historical partial receipt. Failed finalization or a changed partial is not cleaned.
+Missing receipt fields remain
 `completion-not-verified` and never authorize resend. Use `--repo` for a verified
 ignored repository parent or `--artifact-parent` for an explicit existing task-local
 directory when no Git repository owns the request. Compact text-only Standard Chat

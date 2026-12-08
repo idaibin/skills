@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -120,6 +121,40 @@ def append_event(path: Path, event: dict[str, object]) -> dict[str, object]:
     return read_receipt(path)
 
 
+def file_identity(info: os.stat_result) -> tuple[int, ...]:
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns,
+            info.st_ctime_ns, info.st_nlink)
+
+
+def clear_verified_duplicate(partial: Path, content: bytes) -> str:
+    """Retire only a stopped worker's unchanged scratch copy after capture commits."""
+    try:
+        fd = os.open(partial, os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "r+b") as scratch:
+            before = os.fstat(fd)
+            if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+                return "retained"
+            if before.st_size != len(content):
+                return "retained"
+            view = memoryview(content)
+            for offset in range(0, len(view), 65536):
+                chunk = view[offset:offset + 65536]
+                if scratch.read(len(chunk)) != chunk:
+                    return "retained"
+            if file_identity(before) != file_identity(partial.lstat()):
+                return "retained"
+            if file_identity(before) != file_identity(os.fstat(fd)):
+                return "retained"
+            scratch.truncate(0)
+            scratch.flush()
+            os.fsync(fd)
+    except OSError:
+        # The durable receipt/final file already exist. Never retry the capture or
+        # report an unverified scratch cleanup as success.
+        return "cleanup-not-verified"
+    return "cleared-verified-duplicate"
+
+
 def prepare(args: argparse.Namespace) -> dict[str, object]:
     parent = resolved_parent(args)
     paths = paths_for(parent, args.review_id)
@@ -229,7 +264,17 @@ def finalize(args: argparse.Namespace) -> dict[str, object]:
     verified = json.loads(paths["invocation"].read_text(encoding="utf-8"))
     if verified.get("response_capture") != receipt:
         raise ValueError("capture receipt readback mismatch")
-    return {"status": "captured", "response_capture": receipt}
+    final_hash = hashlib.sha256()
+    with paths["response_final"].open("rb") as final:
+        for chunk in iter(lambda: final.read(65536), b""):
+            final_hash.update(chunk)
+    if final_hash.hexdigest() != content_sha:
+        raise ValueError("response.final changed before scratch cleanup")
+    return {
+        "status": "captured",
+        "response_capture": receipt,
+        "partial_disposition": clear_verified_duplicate(paths["response_partial"], content),
+    }
 
 
 def parser() -> argparse.ArgumentParser:
