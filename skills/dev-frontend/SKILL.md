@@ -18,13 +18,13 @@ is required. Record conflicts and continue independent checks without changing b
 | --- | --- | --- |
 | Author or maintain frontend Playwright journeys from a test plan or retrospective | [Playwright test authoring](references/playwright-e2e.md) | Runnable case mapping, observable assertions and evidence boundaries |
 | New or changed UI copy/controls, selected design, or repeated interaction | [Visible UI change checks](references/frontend-ui-regression.md) | Original authority, same-state comparison and public interaction owner checked for affected rows |
-| Frontend source change | Relevant sections of [checklist](references/checklist.md#validation); reuse verified results on the same basis | Scoped implementation and checks |
+| Frontend source change | [Required context](references/checklist.md#required-context) before edits and applicable [validation](references/checklist.md#validation) after; reuse matching results | Scoped implementation and checks |
 | Explicit project UI guidance create/update request | [project UI guidance](references/checklist.md#project-ui-guidance) | Evidence-backed project rules and checks |
 | Product behavior, copy, page interaction, layout, or visual acceptance changes | [specification authorities](references/specification-authorities.md) | Owning contracts ready before source |
 | Toolchain, dependencies, routing, stack migration, or render/effect semantics change | Relevant section of [stack guidelines](references/stack-guidelines.md) | Stack-specific constraints |
 | Framework state, lifecycle, routing, or component API semantics change | Selected [framework profile](references/framework-profiles.md) | Framework-compatible change |
 | Local or shared frontend loading, responsiveness, rendering or memory cost | [portal experience/performance](references/portal-experience-performance.md) | Business-preserving shared change and route coverage |
-| No-op or accepted-baseline confirmation | Only the owner and matching baseline check in the [checklist](references/checklist.md#validation); skip change-only routes | Exact owner-symbol evidence |
+| No-op or accepted-baseline confirmation | Only the owner and matching basis in [required context](references/checklist.md#required-context); skip change-only routes | Exact owner-symbol evidence |
 | Behavior/public seam, ownership, or quality concern applies | [behavior first](references/behavior-first.md), [codebase design](references/codebase-design.md), and/or [code quality](references/code-quality.md) | Scoped design/validation |
 | Add, move or split frontend units, or touch mixed UI, state, data, side-effect or business responsibilities | [decomposition](references/decomposition.md) | Placement decided before edits; cohesive owners and preserved consumers |
 | Styling system or CSS ownership changes | [styling systems](references/styling-systems.md) or [CSS governance](references/frontend-css-governance.md) for the changed concern | Scoped styling |

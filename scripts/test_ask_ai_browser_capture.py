@@ -6,6 +6,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -101,6 +102,10 @@ class BrowserCaptureTests(unittest.TestCase):
         self.assertEqual(result["partial_disposition"], "cleared-verified-duplicate")
         self.assertEqual(paths["response_final"].read_bytes(), body)
         self.assertEqual(paths["response_partial"].read_bytes(), b"")
+        invocation = json.loads(paths["invocation"].read_bytes())
+        self.assertNotIn("response_partial", invocation["artifacts"])
+        for artifact in invocation["artifacts"].values():
+            self.assertEqual(artifact, MODULE.read_receipt(Path(artifact["path"])))
         self.assertEqual(result["response_capture"]["content"]["sha256"], MODULE.sha256_bytes(body))
 
     def test_failed_invocation_commit_keeps_partial_for_recovery(self) -> None:
@@ -118,6 +123,9 @@ class BrowserCaptureTests(unittest.TestCase):
             with self.assertRaisesRegex(OSError, "failed commit"):
                 MODULE.finalize(self.args())
         self.assertEqual(paths["response_partial"].read_bytes(), b"response")
+        self.assert_capture_prepared(paths)
+        self.assertEqual(MODULE.finalize(self.args())["status"], "captured")
+        self.assertEqual(len(paths["events"].read_bytes().splitlines()), 2)
 
     def test_changed_partial_is_not_cleared_after_receipt(self) -> None:
         paths = MODULE.paths_for(self.parent, self.args().review_id)
@@ -151,6 +159,17 @@ class BrowserCaptureTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "changed before scratch cleanup"):
                 MODULE.finalize(self.args())
         self.assertEqual(paths["response_partial"].read_bytes(), b"original")
+        self.assert_capture_prepared(paths)
+        self.assertEqual(MODULE.finalize(self.args())["status"], "captured")
+        self.assertEqual(len(paths["events"].read_bytes().splitlines()), 2)
+        self.assertEqual(paths["response_final"].read_bytes(), b"original")
+
+    def assert_capture_prepared(self, paths) -> None:
+        invocation = json.loads(paths["invocation"].read_bytes())
+        self.assertEqual(invocation["state"], "prepared")
+        self.assertNotIn("response_capture", invocation)
+        events = [json.loads(line) for line in paths["events"].read_bytes().splitlines()]
+        self.assertEqual([event["state"] for event in events], ["prepared"])
 
     def test_finalize_rejects_missing_identity_or_empty_partial(self) -> None:
         MODULE.prepare(self.args())
@@ -161,6 +180,30 @@ class BrowserCaptureTests(unittest.TestCase):
         args.response_container_id = "response-1"
         with self.assertRaisesRegex(ValueError, "response.partial is empty"):
             MODULE.finalize(args)
+
+    def test_cli_distinguishes_prepare_failure_from_unverified_completion(self) -> None:
+        common = [
+            "--artifact-parent", str(self.parent), "--review-id", self.args().review_id,
+            "--operation-id", self.args().operation_id,
+        ]
+        for command, extra, expected in (
+            ("prepare", ["--provider", "chatgpt"], "package-only"),
+            ("finalize", ["--conversation-id", "conversation-1",
+                          "--response-container-id", "response-1"], "completion-not-verified"),
+        ):
+            with self.subTest(command=command):
+                MODULE.prepare(self.args())
+                try:
+                    result = subprocess.run(
+                        [sys.executable, str(MODULE_PATH), command, *common, *extra],
+                        capture_output=True, text=True, check=False,
+                    )
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(json.loads(result.stdout)["status"], expected)
+                finally:
+                    for role, path in MODULE.paths_for(self.parent, self.args().review_id).items():
+                        if role != "package":
+                            path.unlink()
 
     def test_prepare_rejects_non_ignored_parent(self) -> None:
         (self.repo / ".gitignore").write_text("", encoding="utf-8")

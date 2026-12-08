@@ -51,9 +51,8 @@ comparison.
 
 ## Conditional References
 
-- Load [Java engineering](java-engineering.md) for every audit: secure
-  design, build, Spring, persistence, integration, testing, and comparative
-  open-source lessons.
+- Consult the [Java audit route map](../SKILL.md#route-map) for when to load
+  Java engineering guidance.
 - Load [codebase design](codebase-design.md) for module/API/testability
   analysis and [code quality](code-quality.md) only when maintainability is in
   scope.

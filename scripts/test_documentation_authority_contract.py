@@ -361,6 +361,20 @@ class DocumentationAuthorityContractTests(unittest.TestCase):
                 self.assertNotIn("ui-spec-design-completeness/1: complete", consumer)
                 self.assertNotIn("producer result `complete`", consumer)
 
+    def test_narrow_audit_and_frontend_routes_keep_the_required_context(self) -> None:
+        audit = ROOT / "skills" / "repo-audit"
+        java_profile = (audit / "references" / "java-profile.md").read_text()
+        java_entry = (audit / "SKILL.md").read_text()
+        self.assertNotIn("(java-engineering.md)", java_profile)
+        self.assertIn("(../SKILL.md#route-map)", java_profile)
+        self.assertIn("only for the named concern", java_entry)
+        frontend_entry = (ROOT / "skills" / "dev-frontend" / "SKILL.md").read_text()
+        for route in ("| Frontend source change |", "| No-op or accepted-baseline confirmation |"):
+            with self.subTest(route=route):
+                row = next(line for line in frontend_entry.splitlines() if line.startswith(route))
+                self.assertIn("checklist.md#required-context", row)
+                self.assertEqual("checklist.md#validation" in row, route.startswith("| Frontend"))
+
 
 if __name__ == "__main__":
     unittest.main()

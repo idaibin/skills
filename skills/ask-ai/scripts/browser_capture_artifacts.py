@@ -210,7 +210,8 @@ def prepare(args: argparse.Namespace) -> dict[str, object]:
 def finalize(args: argparse.Namespace) -> dict[str, object]:
     parent = resolved_parent(args)
     paths = paths_for(parent, args.review_id)
-    invocation = json.loads(paths["invocation"].read_text(encoding="utf-8"))
+    prepared_invocation = paths["invocation"].read_bytes()
+    invocation = json.loads(prepared_invocation)
     if invocation.get("schema_version") != SCHEMA or invocation.get("state") != "prepared":
         raise ValueError("capture invocation is not prepared")
     if invocation.get("operation_id") != args.operation_id:
@@ -226,7 +227,6 @@ def finalize(args: argparse.Namespace) -> dict[str, object]:
     if final_readback != content:
         raise ValueError("response.final readback mismatch")
     content_sha = sha256_bytes(content)
-    final_artifact = read_receipt(paths["response_final"])
     receipt = {
         "conversation_id": args.conversation_id,
         "response_container_id": args.response_container_id,
@@ -237,9 +237,9 @@ def finalize(args: argparse.Namespace) -> dict[str, object]:
             "sha256": content_sha,
         },
         "artifact": {
-            "path": final_artifact["path"],
-            "bytes": final_artifact["bytes"],
-            "file_sha256": final_artifact["sha256"],
+            "path": str(paths["response_final"]),
+            "bytes": len(final_readback),
+            "file_sha256": content_sha,
             "atomic_write": "verified",
             "readback_verified": True,
         },
@@ -254,22 +254,33 @@ def finalize(args: argparse.Namespace) -> dict[str, object]:
         "state": "captured",
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
-    append_event(paths["events"], event)
-    invocation["state"] = "captured"
-    invocation["response_capture"] = receipt
-    invocation["artifacts"]["events"] = read_receipt(paths["events"])
-    invocation["artifacts"]["response_partial"] = read_receipt(paths["response_partial"])
-    invocation["artifacts"]["response_final"] = read_receipt(paths["response_final"])
-    atomic_write(paths["invocation"], json_bytes(invocation))
-    verified = json.loads(paths["invocation"].read_text(encoding="utf-8"))
-    if verified.get("response_capture") != receipt:
-        raise ValueError("capture receipt readback mismatch")
-    final_hash = hashlib.sha256()
-    with paths["response_final"].open("rb") as final:
-        for chunk in iter(lambda: final.read(65536), b""):
-            final_hash.update(chunk)
-    if final_hash.hexdigest() != content_sha:
-        raise ValueError("response.final changed before scratch cleanup")
+    prepared_events = paths["events"].read_bytes()
+    try:
+        invocation["state"] = "captured"
+        invocation["response_capture"] = receipt
+        invocation["artifacts"].pop("response_partial", None)
+        invocation["artifacts"]["events"] = append_event(paths["events"], event)
+        invocation["artifacts"]["response_final"] = {
+            "path": str(paths["response_final"]),
+            "bytes": len(content),
+            "sha256": content_sha,
+        }
+        atomic_write(paths["invocation"], json_bytes(invocation))
+        if json.loads(paths["invocation"].read_bytes()) != invocation:
+            raise ValueError("capture receipt readback mismatch")
+        final_hash = hashlib.sha256()
+        with paths["response_final"].open("rb") as final:
+            for chunk in iter(lambda: final.read(65536), b""):
+                final_hash.update(chunk)
+        if final_hash.hexdigest() != content_sha:
+            raise ValueError("response.final changed before scratch cleanup")
+    except (OSError, ValueError):
+        # Keep the operation prepared for a local retry, without another send.
+        if paths["invocation"].read_bytes() != prepared_invocation:
+            atomic_write(paths["invocation"], prepared_invocation)
+        if paths["events"].read_bytes() != prepared_events:
+            atomic_write(paths["events"], prepared_events)
+        raise
     return {
         "status": "captured",
         "response_capture": receipt,
@@ -303,7 +314,8 @@ def main() -> int:
     try:
         result = prepare(args) if args.command == "prepare" else finalize(args)
     except (OSError, ValueError, subprocess.SubprocessError, json.JSONDecodeError) as error:
-        print(json.dumps({"status": "package-only", "error": str(error)}, ensure_ascii=False))
+        status = "package-only" if args.command == "prepare" else "completion-not-verified"
+        print(json.dumps({"status": status, "error": str(error)}, ensure_ascii=False))
         return 2
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     return 0
