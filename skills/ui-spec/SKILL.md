@@ -65,9 +65,8 @@ identity/revision, selection/approval, rights/use/ignore boundaries, authority
 disposition, slice IDs, applicable layout/state/interaction/accessibility and asset
 contracts, delta/evidence references, comparison basis, per-slice readiness, and named
 gaps. Candidate output additionally returns both ignored paths/hashes and handoff
-status. Store task-local evidence under verified ignored `.codex/artifacts/`. Include
-DESIGN/policy, viewport, SVG, or runtime-evidence fields only when the corresponding
-module was activated.
+status. Include DESIGN/policy, viewport, SVG, or runtime-evidence fields only when
+the corresponding module was activated.
 
 ## Reference Map
 

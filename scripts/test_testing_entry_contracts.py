@@ -83,7 +83,7 @@ class TestingEntryContracts(unittest.TestCase):
     def test_record_keeps_the_existing_result_states(self):
         states = set(re.findall(r"^\| `([^`]+)` \|", self.result, re.M))
         self.assertEqual(states, {"passed", "failed", "blocked", "not-run", "excluded"})
-        self.assertIn("No extra machine schema is required", self.record)
+        self.assertIn("Use the existing project test record when the project requires one", self.record)
 
     def test_new_references_resolve_to_existing_heading_owners(self):
         links = [(self.api, "coverage.md", "existing-project-default"),

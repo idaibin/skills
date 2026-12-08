@@ -14,16 +14,15 @@ Coordinate one explicitly requested, attributable external-AI result. First appl
 | Request condition | Read | Result |
 | --- | --- | --- |
 | Provider/transport/conversation selection | [provider routing](references/provider-routing.md), [provider adapter](references/provider-adapter.md), and applicable provider reference | Verified route or safe stop |
-| Package-only review composition | [review prompts](references/review-prompts.md) | Redacted review package; no send/capture/feedback route |
+| Package-only review composition | [review prompts](references/review-prompts.md) | Redacted review package; no send or capture |
 | Research composition | [research profiles](references/research-profiles.md) | Bounded research package/profile |
 | Returned external content is being inspected | [untrusted content](references/untrusted-content.md) | Quarantined attributed result |
-| An authorized round completed and feedback recording is enabled | [feedback recording](references/feedback-recording.md) | Reconciled feedback record |
 | Browser transport applies | [browser profile](references/browser-profile.md), [browser provider](references/provider-browser.md), and [browser operation protocol](references/browser-operation-protocol.md) | Authorized browser operation |
 | App-native ChatGPT transport applies | [ChatGPT provider](references/provider-chatgpt.md), [app-native protocol](references/app-native-thread-protocol.md), and [app-native canary](references/app-native-canary.md) | Authorized app-native operation |
 | Local CLI transport applies | [CLI provider](references/provider-cli.md) and [CLI handoff](references/cli-artifact-handoff.md) | Authorized CLI operation |
 | Sequential or combined live-browser review applies | [live browser review](references/live-browser-review.md) | Basis-verified review round |
 | GitHub repository or branch loop applies | [GitHub review](references/github-repository-review.md) and/or [GitHub loop](references/github-branch-loop.md) | Basis-verified GitHub review state |
-| Image work or final retention applies | [image routing](references/image-routing.md) and/or [final result sync](references/final-result-sync.md) | Applicable external artifact/retention |
+| Image work | [image routing](references/image-routing.md) | Applicable image route |
 
 ## Invariants
 
@@ -41,5 +40,5 @@ Return mode, provider/transport, authorization, frozen basis, payload/redaction,
 ## Reference Map
 
 - Read [provider routing](references/provider-routing.md), [provider adapter](references/provider-adapter.md), [provider ChatGPT](references/provider-chatgpt.md), [provider Gemini](references/provider-gemini.md), [provider browser](references/provider-browser.md), [provider CLI](references/provider-cli.md), and [provider web research](references/provider-web-research.md) only for the selected provider/transport.
-- Read [review prompts](references/review-prompts.md), [research profiles](references/research-profiles.md), [untrusted content](references/untrusted-content.md), [feedback recording](references/feedback-recording.md), [browser profile](references/browser-profile.md), [browser operation protocol](references/browser-operation-protocol.md), [app-native protocol](references/app-native-thread-protocol.md), [app-native canary](references/app-native-canary.md), [CLI handoff](references/cli-artifact-handoff.md), [live browser review](references/live-browser-review.md), [GitHub review](references/github-repository-review.md), [GitHub loop](references/github-branch-loop.md), [image routing](references/image-routing.md), and [final result sync](references/final-result-sync.md) only when their route applies.
+- Read [review prompts](references/review-prompts.md), [research profiles](references/research-profiles.md), [untrusted content](references/untrusted-content.md), [browser profile](references/browser-profile.md), [browser operation protocol](references/browser-operation-protocol.md), [app-native protocol](references/app-native-thread-protocol.md), [app-native canary](references/app-native-canary.md), [CLI handoff](references/cli-artifact-handoff.md), [live browser review](references/live-browser-review.md), [GitHub review](references/github-repository-review.md), [GitHub loop](references/github-branch-loop.md), and [image routing](references/image-routing.md) only when their route applies.
 - Read [usage](references/usage.md) for triggers/boundaries. Maintainers only: read [eval cases](references/eval-cases.md); do not load it during ordinary runtime.

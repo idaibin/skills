@@ -1231,7 +1231,6 @@
         "prepare a local request package for one or more named external AI providers",
         "define or invoke a user-owned bounded external AI review instruction",
         "relay attributed responses between named external AI providers in a bounded sequential mutual review; bare 互审 uses only a valid user-persisted instruction and otherwise remains Package-only",
-        "synchronize one sanitized frozen local review result to one exact persistent external context for retention without adding another reviewer",
         "prepare or route an image review, generation, edit, or bounded visual exploration with explicit provider and asset boundaries",
         "ask an explicitly named Antigravity, Claude Code, Qoder Global, Qoder CN, ZCode, CodeBuddy, Cursor, Copilot, Kiro, Droid, or OpenCode CLI",
         "ask an explicitly named ChatGPT Deep Research, Gemini Deep Research, Perplexity Research, NotebookLM, Elicit, Consensus, or Scite Web provider",
@@ -1262,11 +1261,6 @@
         "互审",
         "AI 互审",
         "cross review",
-        "final review result sync",
-        "review result retention",
-        "终审结果同步",
-        "审查结果留存",
-        "同步终版",
         "Codex in-app browser",
         "local browser fallback",
         "browser preference",
@@ -3074,7 +3068,7 @@
     },
     {
       "capability_id": "external.ai.collaborate",
-      "capability_version": "1.1.0",
+      "capability_version": "2.0.0",
       "package": "ask-ai",
       "description": "Coordinate authorized external AI collaboration.",
       "accepts": [

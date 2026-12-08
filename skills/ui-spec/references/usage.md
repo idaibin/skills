@@ -40,9 +40,7 @@ material question at a time.
 ## Artifact Locations
 
 Keep unapproved candidate specifications and full generation prompts under a verified
-ignored `.codex/reviews/` path; keep other unfinished evidence under `.codex/artifacts/`.
-For
-explicitly approved durable publication, follow [the UI documentation boundaries](documentation-boundaries.md):
+ignored path. For explicitly approved durable publication, follow [the UI documentation boundaries](documentation-boundaries.md):
 keep shared visual semantics in their project-declared authority, write
 Feature Specs to the project convention such as `docs/ui/<slice-id>/spec.md`, use the
 same slice ID as related product facts, and never add another shared visual authority.

@@ -317,11 +317,6 @@ must not be interpreted as permission to use Standard Chat, Quick Chat, another
 Project/notebook, or another account. Apply `conversation_policy` inside the verified
 container.
 
-A `final-result-sync` target may name the same persistent container as a normal route.
-Keep the sync payload and receipt in their own verified conversation and preserve the
-sync workflow's sanitization and one-send boundary; sharing the container does not turn
-ordinary review into retention or vice versa.
-
 Provider-specific `project_name` or `notebook_name` fields are optional exact overrides
 for a route, not current identity proof. A stored URL is eligible only when its live
 container name still matches the resolved route; otherwise stop and rediscover by name.

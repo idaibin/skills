@@ -4,17 +4,6 @@ Basis: `309d5ebcb5e204911645cc8bf596d595d895850e`, isolated local branch;
 original dirty source files were not incorporated. These results qualify the changed
 contracts only and do not certify real client/browser work or comparative efficiency.
 
-## Executable regression
-
-A synthetic `review-attempt` event explicitly marked `failed-before-submit` was
-accepted by the prior feedback recorder. The new negative regression failed against
-the prior implementation (15 tests, one failure). A narrow guard rejects explicit failed-before-submit state for all three feedback
-event types before persistence; subtests cover review-attempt, response-captured and
-verification-update. Positive cases retain `submitted` and `ambiguous`
-attempts. Legacy events without this field remain accepted; the recorder cannot
-infer missing transport proof or establish provider submission from metadata alone.
-This does not prove that any past live invocation emitted an invalid event.
-
 ## Decision cases
 
 Four fresh Codex CLI 0.163.0 invocations used the same eight synthetic prompts in

@@ -35,7 +35,7 @@ class AskAIProviderProfileTests(unittest.TestCase):
         self.assertIn("references/provider-cli.md", skill)
         self.assertIn("references/provider-web-research.md", skill)
 
-    def test_package_only_route_does_not_load_response_or_feedback_modules(self) -> None:
+    def test_package_only_route_does_not_load_response_modules(self) -> None:
         skill = self.read("skills/ask-ai/SKILL.md")
         route_map = skill.split("## Route Map\n", 1)[1].split("\n## Invariants", 1)[0]
         package_row = next(
@@ -43,9 +43,7 @@ class AskAIProviderProfileTests(unittest.TestCase):
         )
         self.assertIn("references/review-prompts.md", package_row)
         self.assertNotIn("untrusted-content.md", package_row)
-        self.assertNotIn("feedback-recording.md", package_row)
         self.assertIn("Returned external content is being inspected", route_map)
-        self.assertIn("feedback recording is enabled", route_map)
 
     def test_first_tier_cli_roster_is_explicit(self) -> None:
         profile = self.read("skills/ask-ai/references/provider-cli.md")

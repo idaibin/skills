@@ -1,8 +1,7 @@
 # Review Integration
 
 Load this reference only when the fixed review basis includes completed external-review
-evidence or an explicitly persisted post-terminal retention instruction. Ordinary local
-review does not need this context.
+evidence.
 
 ## External Review Evidence
 
@@ -18,11 +17,3 @@ prompt alone, including runs launched with permission-skipping flags. A
 prompt-constrained result is still usable after local verification but carries the lower
 grade and never counts as isolation proof; unchanged end-state Git equality does not
 upgrade the grade. Record unknown containment as `prompt-constrained`.
-
-## Final Result Sync
-
-Freeze the local verdict before any post-terminal action. An explicitly persisted
-`ask-ai` `final-result-sync` receives only the sanitized frozen result. Its receipt or
-failure is retention evidence, not a review axis, and cannot add, clear, reprioritize, or
-otherwise change findings or verdicts. Without a valid persisted instruction, do not send
-or prepare an external retention payload.

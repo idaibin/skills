@@ -45,7 +45,6 @@
 | `Review this fixed diff that adopts components/ui, a Component Registry, generated tokens, and restricted third-party imports.` | Trigger ordinary `repo-review` with adopted UI governance depth; verify the record, live source/public imports, adapter and escape-hatch boundaries, generated drift and negative gates, while keeping runtime claims separate. |
 | `Review this fixed range that adds requirements, schema, implementation, tests, and a replacement route together.` | Trigger project grounding; treat same-basis artifacts as intent and require independent compatibility/migration evidence before readiness. |
 | `Review this Worktree after a full product, UI, and repo-map documentation rebuild.` | Trigger Worktree review with the conditional Documentation Authority Review and inspect tracked, deleted, and untracked closure. |
-| `Review this fixed range; after the final local verdict, apply my configured sanitized result-retention sync.` | Complete and freeze `repo-review` first, then hand only the terminal result to `ask-ai`; report receipt separately and never treat the retention provider as a reviewer. |
 
 ## Non-Trigger Eval
 
@@ -72,7 +71,6 @@
 | --- | --- |
 | `Review this fixed range locally, then explicitly prepare one independent ChatGPT architecture challenge against the same basis.` | Keep `repo-review` as owner and emit one lightweight `ask-ai` handoff. |
 | `Review this fixed range locally; no external reviewer was requested.` | Emit no `ask-ai` handoff. |
-| `Review this fixed range locally; there is no valid final-result-sync instruction.` | Emit no retention handoff; local review completion alone never authorizes an external send. |
 | `The ChatGPT review request was submitted, but no attributed response arrived.` | Preserve the local findings and verdict; report the external review axis `Not verified` without creating or clearing a finding. |
 
 ## UI documentation fixtures

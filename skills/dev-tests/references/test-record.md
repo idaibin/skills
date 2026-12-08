@@ -1,8 +1,6 @@
 # Test record
 
-Adapt the project's existing record rather than creating a second ledger. With no
-existing record, use a concise Markdown report in its authorized evidence location.
-Keep normative specs separate from run results. No extra machine schema is required.
+Use the existing project test record when the project requires one.
 
 Keep reusable cases and executable test assets in the adopted test workspace.
 Before running, direct regenerated logs, duplicate captures and recording
@@ -73,11 +71,9 @@ Check cleanup on normal exit and interrupted reruns. Reclaim only registered
 output after its owner stops; an unverified cleanup remains a verification gap.
 Retain only the current case result and the evidence it actually references.
 
-Before the first case, bind the existing result path and assertion screenshot names.
-Configure reporters to emit only required assertion data. A native full report lives
-in task-owned scratch with an expiry. Extract record updates once, then remove the
-report after readback. Exclude dependencies, compiled outputs and earlier reports
-from temporary before/after copies. Verify touched and untouched rows at close.
+Configure reporters to emit only required assertion data. Exclude dependencies,
+compiled outputs and earlier reports from temporary before/after copies. Verify
+touched and untouched rows when updating an existing result.
 
 Keep an explicit page/function inventory when testing a whole application. For each
 included function list applicable roles, states and journeys, with exclusions justified.

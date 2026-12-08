@@ -600,26 +600,6 @@ class ValidatorTests(unittest.TestCase):
         package = ROOT / "skills" / "ask-ai"
         self.assertEqual([], VALIDATOR.ask_ai_mutual_review_errors(package))
 
-    def test_ask_ai_final_result_sync_is_retention_only(self) -> None:
-        package = ROOT / "skills" / "ask-ai"
-        self.assertEqual([], VALIDATOR.ask_ai_final_result_sync_errors(package))
-        routing = (package / "references" / "provider-routing.md").read_text(
-            encoding="utf-8"
-        )
-        mappings = VALIDATOR.yaml_fence_mappings(routing)
-        instruction = next(
-            item["instructions"]["final-review-sync"]
-            for item in mappings
-            if item.get("schema_version") == "ask-ai-instructions/v1"
-            and "final-review-sync" in item.get("instructions", {})
-        )
-        self.assertEqual([], VALIDATOR.final_sync_instruction_errors(instruction))
-        self.assertEqual("gemini", instruction["external_provider"])
-        self.assertEqual("notebook", instruction["target_surface"])
-        self.assertEqual(1, instruction["max_sends_per_result"])
-        self.assertNotIn("prompt_profiles", instruction)
-        self.assertNotIn("rounds_per_provider", instruction)
-
     def test_ask_ai_untrusted_content_contract_is_data_only(self) -> None:
         package = ROOT / "skills" / "ask-ai"
         self.assertEqual([], VALIDATOR.ask_ai_untrusted_content_errors(package))
@@ -637,17 +617,6 @@ class ValidatorTests(unittest.TestCase):
             )
             errors = VALIDATOR.ask_ai_untrusted_content_errors(package)
         self.assertTrue(any("data-only quarantine boundary" in error for error in errors))
-
-    def test_ask_ai_final_result_sync_rejects_review_fields(self) -> None:
-        instruction = {
-            **VALIDATOR.ASK_AI_FINAL_SYNC_FIXED_FIELDS,
-            "external_provider": "gemini",
-            "target_surface": "notebook",
-            "target_context": "Review Control",
-            "prompt_profiles": ["adversarial"],
-        }
-        errors = VALIDATOR.final_sync_instruction_errors(instruction)
-        self.assertTrue(any("must not contain review or relay fields" in error for error in errors))
 
     def test_ask_ai_bare_mutual_review_prefers_user_editable_default(self) -> None:
         routing = (
@@ -1347,7 +1316,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual("1.3.0", versions["ui.contract.specify"])
         self.assertEqual("1.2.0", versions["browser.runtime.operate"])
         self.assertEqual("1.1.0", versions["client.runtime.operate"])
-        self.assertEqual("1.1.0", versions["external.ai.collaborate"])
+        self.assertEqual("2.0.0", versions["external.ai.collaborate"])
         self.assertEqual("1.4.0", versions["frontend.source.implement"])
         self.assertEqual("1.1.0", versions["task.ledger.maintain"])
 

@@ -227,10 +227,9 @@ class DocumentationAuthorityContractTests(unittest.TestCase):
                 self.assertIn("`navigation-reference`", text)
                 self.assertIn("`copied-authority`", text)
 
-    def test_ui_spec_resolves_design_root_and_local_evidence(self) -> None:
+    def test_ui_spec_resolves_project_design_root(self) -> None:
         text = self.read("skills/ui-spec/SKILL.md")
         self.assertIn("<design-root>/DESIGN.md", text)
-        self.assertIn(".codex/artifacts/", text)
         self.assertNotIn("repository-root `DESIGN.md`", text)
 
     def test_ui_candidate_lifecycle_stays_local_and_owner_bounded(self) -> None:
