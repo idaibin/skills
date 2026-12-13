@@ -48,7 +48,8 @@ class BrowserCaptureTests(unittest.TestCase):
 
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
-        self.repo = Path(self.temporary.name)
+        # Match the resolved paths used by the capture writer, including macOS /var.
+        self.repo = Path(self.temporary.name).resolve()
         subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
         (self.repo / ".gitignore").write_text(".codex/\n", encoding="utf-8")
         subprocess.run(["git", "-C", str(self.repo), "add", ".gitignore"], check=True)
