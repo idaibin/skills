@@ -26,6 +26,8 @@
 | A service uses a native response envelope and cookie authentication | Preserve that declared contract | Replace it with example bearer or envelope defaults |
 | Only one local schema field changed | Run affected checks and required project gates | Build or start a backend without a relevant need and authority |
 | A generated derivative has an actual code-first source owner | Bind source and generation evidence; compare required deterministic outputs | Hand-edit the derivative as another authority |
+| The accepted OpenAPI contract uses split schemas or a different dialect | Validate with the project's dialect-aware parser and resolve references from the declaring file | Flatten the contract or claim a formatting check proves schema validity |
+| Remove a retired endpoint from the agreed integration guide | Update active examples and links. Flag real consumer dependencies before changing callers | Retain a second definition or silently change dependent clients |
 
 For live evaluation cover explicit/implicit invocation, a nearby non-trigger, accepted
 no-op, and missing-authority stop. Keep synthetic inputs and report selection, artifact

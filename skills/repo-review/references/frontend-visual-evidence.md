@@ -109,6 +109,20 @@ must pass. The validator checks each target independently and counts passing
 weight only when it has matching browser evidence. Existing handoffs without
 a user-provided design remain readable.
 
+For a Complete verdict, pass the separately retained approved spec-ready artifact
+as `--approved-spec`; take it from the original approval/handoff, not from the
+final report or a copy reconstructed by its author. Do not drop a known
+user-design basis when the submitted record omits its origin. The validator
+compares task, selected source and its usage rights, approved target contract
+values, viewport/state matrix, threshold and checklist definitions. The final
+report cannot lower the approved minimum comparison count. An approved exclusion
+stays excluded with the same reason: neither excluding a new row nor scoring
+an excluded row is allowed without renewed approval. On
+browser-computed evidence, record `fidelity_target_id` and `fidelity_row_ids`
+for the actual assertions covered. One evidence record may cover multiple rows
+only when it demonstrates each one. The binding is mechanically checked;
+the reviewer must still confirm the underlying browser evidence and approval.
+
 When a user supplies a selected Lanhu frame or equivalent UI design, require at
 least 90% design fidelity for each required page/state. Honor stricter project
 requirements. Before implementation, the UI spec freezes source ID/version, target
@@ -369,6 +383,16 @@ Validate from an installed package without network or third-party Python modules
 ```bash
 python3 scripts/validate-frontend-visual-evidence.py <artifact.json> --artifact-root <runner-artifact-root>
 ```
+
+When the original request or handoff establishes a user-provided design, a reviewer
+validating a final verdict uses both artifacts:
+
+```bash
+python3 scripts/validate-frontend-visual-evidence.py final.json --artifact-root ./runner-artifacts --approved-spec approved-spec-ready.json
+```
+
+If the original approved file is unavailable, report the design closure as
+not verified. Do not remove the option to obtain a passing result.
 
 The package-local validator applies the JSON Schema plus cross-reference, stage,
 viewport/state, evidence-level, and completion semantics. Validity does not prove the
