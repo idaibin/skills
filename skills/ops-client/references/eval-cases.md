@@ -45,7 +45,7 @@ Use these cases when changing `ops-client` triggers, modes, platform adapters, w
 | `Add aria-labels and stable selectors to this Tauri settings UI.` | Should prefer `dev-frontend`. | Desktop webview code implementation. |
 | `Open the dev server page and check its console errors.` | Should prefer `ops-browser`. | Browser-preview behavior without desktop proof. |
 | `Review current git changes and split commits.` | Should prefer `repo-review`. | Dirty-tree review. |
-| `Understand this repository's directories and commands first.` | Should prefer `repo-map`. | Repository map task. |
+| `Find the entry point and test command for this package.` | Use bounded local search without invoking this Skill or `repo-map`. | Finding files for the current task requires no graph. |
 | `Review this Tauri IPC diff for authorization risk.` | Should prefer `repo-review`; `ops-client` may supply runtime evidence only when delegated. | Fixed-basis code review is not client-operation ownership. |
 | `Choose an external AI provider and ask it to independently review this patch.` | Should prefer `ask-ai`; `ops-client` may operate a named client route only after that workflow selects and authorizes it. | A CLI transport does not own provider selection or review acceptance. |
 | `Why does the release app button not respond? Find the root cause.` | Should not trigger this Skill as the primary owner; host diagnosis may delegate Client Debug Evidence to `ops-client`. | The cause may cross UI, IPC, Rust, or platform boundaries. |

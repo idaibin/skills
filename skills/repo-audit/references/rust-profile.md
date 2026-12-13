@@ -144,8 +144,7 @@ run, or recovery test that was not actually executed.
 
 ## Routing Examples
 
-- Use `repo-map` first when the task is only repository orientation or when
-  no Rust target is known.
+- Locate the Rust target from local manifests and workspace members. If the audit scope remains ambiguous, clarify the target. Use `repo-map` for asset scans or graph queries.
 - Use `dev-rust` for a change whose module, contracts, and validation are
   already established.
 - Use `repo-review` for authentication, authorization, token, or input risks

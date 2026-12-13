@@ -108,7 +108,7 @@ are proven.
 
 ## Non-Triggers
 
-- Repository Java orientation with no audit question; use `repo-map`.
+- Locate Java modules and build files with scoped local search. Use `repo-map` for asset scans or graph queries.
 - Implementing a confirmed fix; use `dev-java`.
 - Diagnosing one failing command before a cause is established; use the host
   diagnosis flow.

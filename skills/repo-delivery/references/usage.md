@@ -50,7 +50,7 @@ commit.
 
 ## Non-Triggers
 
-- Repository onboarding, command discovery, or docs/code alignment; use `repo-map`.
+- Route asset scans, graph queries and coverage or drift checks to `repo-map`. Locate files and commands needed for delivery with scoped local search.
 - Future implementation planning; use the host's built-in planning.
 - Large-task implementation or risky operations without explicit Git-mutation authority; continue with the implementation owner and do not checkpoint automatically.
 - Dirty-tree ownership, mixed-hunk review, or commit grouping before delivery scope is clear; use `repo-review`.

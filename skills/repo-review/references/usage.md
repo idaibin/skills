@@ -16,7 +16,8 @@
 
 | Request | Owner |
 | --- | --- |
-| Map directories, architecture, commands, conventions, and reuse entries | `repo-map` |
+| Scan assets or query architecture and reuse relationships | `repo-map` |
+| Locate files or commands needed for this review | Search locally at the fixed review basis |
 | Review any local or immutable repository change basis | `repo-review` |
 | Define unresolved product behavior or API business intent | `product-spec` |
 | Review authentication, authorization, token, input, or other security risks on a fixed change basis | `repo-review` Standards axis |

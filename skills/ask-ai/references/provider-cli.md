@@ -62,9 +62,11 @@ external side effects.
 
 The invocation builder must discover the installed CLI's candidate surface from its
 current version/help output, consume a validated profile, and construct the smallest
-positive argument array required for this task. It must not embed provider versions,
-model IDs, executable paths, option order, poll intervals, package directories, output
-field names, or negative option inventories in the portable Skill or user defaults.
+positive argument array required for this task. The portable Skill must not embed
+provider versions, model IDs, executable paths, option order, polling settings,
+package directories or output field names. Persist validated runtime facts only
+in the user-owned defaults record under the update rules below. Keep negative option inventories
+out of both locations. Record rejected options only in task-local evidence.
 Canonical provider IDs, schema field names, and safety states are protocol constants,
 not user preferences.
 

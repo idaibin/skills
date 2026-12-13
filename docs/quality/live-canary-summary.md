@@ -3,7 +3,7 @@
 ## Current package byte inventory
 
 - Digest scope: all 20 packages declared by `skills-index.json`.
-- Package digest: `sha256:c1d51fbd3ff8fca43eb7581dd9468d21303a00eb53c295842e158170b1a51402`
+- Package digest: `sha256:604d912314fe6bf23faa2c439185195b60383b93391a5f5dd14dd1af95d09f0d`
 - This digest identifies current package bytes only. The historical live decisions
   below retain their original basis and do not establish behavior for this inventory.
 - Host loading and live behavior for this inventory: Not verified.

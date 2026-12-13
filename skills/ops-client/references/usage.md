@@ -40,7 +40,7 @@ client-owned, with browser methods used only for bounded Web-content evidence.
 - Browser-only page inspection, form filling, upload/download, or console/network debugging; use `ops-browser`.
 - Mobile app, connected phone, emulator or simulator operation; use `ops-device`.
 - Desktop webview code implementation, IPC layering, or component refactors; use `dev-frontend`.
-- Generic repository map discovery without client launch review or real-window verification; use `repo-map`.
+- Use `repo-map` for repository asset scans and graph queries. Find launch commands for the current task by inspecting local project files.
 - Dirty-tree review or commit planning; use `repo-review`.
 - Root-cause coordination for unexplained client failures; use the host's built-in diagnosis, which may delegate real-client reproduction and evidence collection here.
 
