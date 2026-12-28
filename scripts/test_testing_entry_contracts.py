@@ -56,9 +56,16 @@ class TestingEntryContracts(unittest.TestCase):
         self.assertIn("待人工确认", self.prompt)
 
     def test_qa_preserves_test_authoring_ownership(self):
-        self.assertIn("dev-tests", self.prompt)
+        self.assertIn("按项目验收标准复用已有测试入口", self.prompt)
+        self.assertIn("dev-tests 可用时按需复用", self.prompt)
         self.assertIn("匹配的实现 owner", self.prompt)
+        self.assertIn("仅在明确分配的测试文件范围修改并保留用户改动", self.prompt)
         self.assertIn("同一 Agent 可以顺序承担", self.prompt)
+
+    def test_qa_rechecks_the_original_failure_on_the_fixed_basis(self):
+        for required in ("首次失败保留原证据", "复测绑定修复版本", "回读同一对象的目标状态",
+                         "相邻反例", "原路径不可达时标明已验层次和缺口"):
+            self.assertIn(required, self.prompt)
 
     def test_qa_preserves_safety_and_claim_limits(self):
         for rule in ("不得修改产品源码", "用 skip 或 fixme 把失败变绿", "不绕限制", "不自行改全局配置"):
