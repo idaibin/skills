@@ -38,9 +38,6 @@ identity, installed adapters, or completed evidence.
 | `dev-rust` | requested Rust implementation | source files |
 | `repo-audit` | bounded existing frontend, Java, and Rust audit profiles, including selected-source visual fidelity | read-only |
 | `repo-delivery` | authorized execution-durability commits plus final history normalization, review-branch publication, integration, push, and cleanup | Git |
-| `ops-browser` | authorized browser operations, same-state visual comparison, and computed runtime evidence | browser state |
-| `ops-client` | authorized desktop-client operations, app-owned session protocols, background-route qualification and runtime evidence | desktop client state; preserve foreground and screen-session constraints |
-| `ops-device` | authorized physical-phone, emulator and simulator operations, installed-app and guest evidence | bound device/app state; keep host, guest, simulator and physical-device claims separate |
 | `ask-ai` | local request packages and authorized named external-AI collaboration | local artifact or authorized external action |
 | `human-writing` | source-grounded drafting, rewriting, diagnosis, and adaptation | requested writing output |
 
@@ -62,10 +59,11 @@ independently maintained package. Java reached that threshold through repeated M
 and Gradle work across legacy Java 8/Spring Boot 2 and modern Java 17+/Spring Boot 3+
 services with distinct security, transaction, persistence, integration, and migration gates.
 
-For operation Skills, select the owner from the result being verified before choosing
-an adapter. `ops-browser` owns page/DOM/network evidence, including a page in a mobile
-browser; `ops-client` owns a desktop application's runtime and embedded WebView;
-`ops-device` owns mobile device/app lifecycle, native UI and an app's embedded WebView.
+For runtime evidence use authorized host controls, including the matching Forgeway
+profile when available. Select the operator by the required result. The browser
+operator owns page, DOM and network evidence, including pages in mobile browsers.
+The desktop client operator owns desktop applications and their embedded WebViews.
+The device operator owns mobile device and app lifecycle, native UI and embedded WebViews.
 A cross-surface flow may hand off a bounded observation while preserving the original
 device, app, browser context and authorization. Native computer controls, browser
 protocols and device CLIs remain adapter options when the current host can bind the
@@ -132,9 +130,9 @@ actual attach/submit/capture side effects and original-ID reconciliation after a
 interrupted creation.
 
 For design-collaboration sources, keep extraction and specification authority
-separate. `ops-browser` inventories a fixed Axure version's pages, requirements,
+separate. The browser operator inventories a fixed Axure version's pages, requirements,
 interactions, states, and coverage before `product-spec` classifies product facts and
-writes an authorized product artifact. `ops-browser` extracts selected-element Lanhu
+writes an authorized product artifact. The browser operator extracts selected-element Lanhu
 measurements and assets before `ui-spec` preserves raw evidence, applies any accepted
 spacing normalization, and writes the visual contract. Axure visual styling may also
 feed `ui-spec`, but product documents never absorb colors, typography, spacing, or

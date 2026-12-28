@@ -221,7 +221,7 @@ For repeated screens, trace the public component, class/token and page state own
   or restart a server, stop another process, or choose another port for validation.
   If the address is unavailable, uncertain or mismatched, leave page acceptance
   `Not verified` and report the documented service recovery condition.
-- When authorized browser page readback is required, `ops-browser` owns opening the
+- When authorized browser page readback is required, the browser operator owns opening the
   documented page and reading the affected route/state; `dev-frontend` consumes and
   reports that result.
 - For a one-owner local style, template, icon, copy, or similarly bounded component
@@ -280,8 +280,8 @@ For repeated screens, trace the public component, class/token and page state own
 - Prefer non-mutating validation and use explicit fix/write commands only when rewrites are in scope.
 - Snapshot branch-aware Worktree state before a validation command that may generate or rewrite files, then compare status and diff afterward. Classify new changes as requested source, expected task-owned generated output, validation side effect, or unrelated/user-owned work.
 - Do not assume `build`, `check`, `dev`, or another read-like command preserved the checkout. Run a known writer in an isolated copy when practical. Never stage or retain validation drift merely because the command exited successfully; restore it only when the exact pre-state is known and the complete current diff is proven task-owned with no concurrent or mixed hunk. Otherwise preserve the diff and stop for `repo-review` ownership reconciliation.
-- Use `ops-browser` when visual layout, interaction, responsive behavior, console errors, network payloads, or route behavior need web evidence.
-- Use `ops-client` when the task requires proof from a real Tauri, Electron, or native desktop window.
+- Use the browser operator when visual layout, interaction, responsive behavior, console errors, network payloads, or route behavior need web evidence.
+- Use the desktop client operator when the task requires proof from a real Tauri, Electron, or native desktop window.
 - Mark unchecked runtime, visual, responsive, console, network, accessibility, or permission behavior as `Not verified`.
 - For an affected generated-client contract, clean-regenerate within the authorized
   scope, verify no unexplained drift, and run affected non-build checks. Build evidence

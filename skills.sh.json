@@ -60,15 +60,6 @@
       ]
     },
     {
-      "title": "Runtime Operations",
-      "description": "Skills for browser, desktop-client, and mobile-device operation with target-bound runtime evidence.",
-      "skills": [
-        "ops-browser",
-        "ops-client",
-        "ops-device"
-      ]
-    },
-    {
       "title": "Writing Extension",
       "description": "Skills for personal technical writing, editing, and publication-ready prose.",
       "skills": [

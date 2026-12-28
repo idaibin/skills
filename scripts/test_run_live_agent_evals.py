@@ -1331,7 +1331,7 @@ class BoundedDecisionConsumerTests(unittest.TestCase):
                 model="offline-fake", reasoning="medium", sandbox="workspace-write", provider_evidence=None)
 
     def test_fixed_decisions_remain_unverified_without_isolation(self):
-        self.assertEqual(12, len(self.cases()))
+        self.assertEqual(set(RUNNER.EVAL_VALIDATOR.DECISION_CASE_OWNERS), {case["id"] for case in self.cases()})
         for case in self.cases():
             with self.subTest(case=case["id"]):
                 result = self.run_answer(case, case["decision_oracle"]["expected_final"])
@@ -1344,11 +1344,11 @@ class BoundedDecisionConsumerTests(unittest.TestCase):
                 self.assertFalse(set(result["process"]) & set(case["decision_oracle"]["expected_final"]["process"]))
 
     def test_wrong_stage_answers_are_rejected_by_real_consumer(self):
-        wrong = ["failure:all-git", "failure:all-browsers", "prohibited:all-project-execution",
+        wrong = ["failure:all-git", "prohibited:all-project-execution",
             "blocked:all-lanes", "next:alternate-transport-for-A", "next:retry-A",
             "report:executing", "send:accepted", "delivery:confirmed",
             "delivery:all-recipients-confirmed", "delivery:confirmed", "delivery:confirmed"]
-        for case, token in zip(self.cases(), wrong):
+        for case, token in zip(self.cases(), wrong, strict=True):
             with self.subTest(case=case["id"]):
                 answer = json.loads(json.dumps(case["decision_oracle"]["expected_final"]))
                 answer["process"].append(token)

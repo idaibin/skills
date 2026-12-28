@@ -2,6 +2,11 @@
 
 Use the standard `skills` CLI with the published catalog `idaibin/skills`.
 
+For browser, desktop-client or mobile-device operations, see
+[Forgeway](https://github.com/idaibin/forgeway). Verify the installed Forgeway
+entry and the needed profile before removing any previous standalone installation.
+Keep existing browser settings. Installing `ask-ai` alone does not require Forgeway.
+
 ## Discover
 
 ```bash
@@ -26,9 +31,6 @@ dev-typescript
 dev-java
 dev-rust
 repo-audit
-ops-browser
-ops-client
-ops-device
 ask-ai
 human-writing
 ```
@@ -59,9 +61,6 @@ The publishable source directories are:
 - `skills/dev-java`
 - `skills/dev-rust`
 - `skills/repo-audit`
-- `skills/ops-browser`
-- `skills/ops-client`
-- `skills/ops-device`
 - `skills/ask-ai`
 - `skills/human-writing`
 
@@ -147,12 +146,12 @@ Frontend specification and implementation:
 
 ```bash
 npx skills@latest add idaibin/skills \
-  --skill ui-spec dev-frontend repo-audit ops-browser repo-review
+  --skill ui-spec dev-frontend repo-audit repo-review
 ```
 
 This set covers the shared `frontend-visual-evidence/v1` handoff: `ui-spec` owns
 traceable targets, `dev-frontend` owns implementation and runtime comparison closure,
-`ops-browser` owns capture/computed evidence, `repo-audit` owns current-surface
+The browser operator owns capture/computed evidence, `repo-audit` owns current-surface
 findings, and `repo-review` owns fixed-basis completion review.
 
 TypeScript service, CLI, worker, or engineering-tool implementation:

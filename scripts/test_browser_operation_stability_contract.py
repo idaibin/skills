@@ -40,17 +40,13 @@ class BrowserOperationStabilityContractTests(unittest.TestCase):
         source = self.read("protocols/browser-operation-v1.md")
         for relative in (
             "skills/ask-ai/references/browser-operation-protocol.md",
-            "skills/ops-browser/references/browser-operation-protocol.md",
         ):
             self.assertEqual(source, self.read(relative))
 
-    def test_provider_and_owner_evals_cover_both_confirmed_gaps(self) -> None:
+    def test_provider_evals_cover_both_confirmed_gaps(self) -> None:
         ask_eval = self.read("skills/ask-ai/references/eval-cases.md")
-        ops_eval = self.read("skills/ops-browser/references/eval-cases.md")
         self.assertIn("Attachment chooser failure", ask_eval)
         self.assertIn("Stable ChatGPT response with lingering stop control", ask_eval)
-        self.assertIn("Attachment phase evidence", ops_eval)
-        self.assertIn("Stable response with lingering control", ops_eval)
 
 
 if __name__ == "__main__":

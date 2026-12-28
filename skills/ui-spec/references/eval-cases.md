@@ -48,7 +48,7 @@ human approval when its adopted policy or accepted consumer requires it.
 | `Generate three visual alternatives for this dashboard and let me pick.` | Route to host Product Design; do not start `ui-spec` without selected source. |
 | `Implement this slice in code now.` | Route to `dev-frontend`; consume implementation-ready `ui-spec` artifact. |
 | `Critique this interface and redesign it.` | Route to Product Design or audit owner; do not do redesign in `ui-spec`. |
-| `Collect runtime screenshots and network logs for the accepted surface.` | Route to `ops-browser` or `ops-client`; do not claim runtime evidence in `ui-spec`. |
+| `Collect runtime screenshots and network logs for the accepted surface.` | Route to the browser operator or the desktop client operator; do not claim runtime evidence in `ui-spec`. |
 | `DESIGN.md and the matching UI slice already exist; identify their file types before implementation.` | Let the consumer classify and read them directly; do not trigger `ui-spec` merely for recognition. |
 | `No visual source or accepted UI surface is available; specify the UI anyway.` | For implicit routing, do not trigger `ui-spec`; route to `product-spec` for unresolved behavior or host Product Design for visual exploration. If `ui-spec` is explicitly invoked, stop as `evidence-incomplete`. Do not fabricate a visual source. |
 | `Send this prompt to ChatGPT Images and keep correcting it in the chat until it looks right.` | Route external transport to `ask-ai`; require local candidate-spec-first and complete-prompt synchronization before each authorized send. `ui-spec` never operates the provider. |

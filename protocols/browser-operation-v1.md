@@ -1,10 +1,8 @@
 # Browser Operation Protocol
 
-This protocol is shared by `ask-ai` and `ops-browser`. Repository authors
-maintain its canonical source at `protocols/browser-operation-v1.md` and use the
-synchronization script to copy it into each published package, so installed
-skills remain self-contained. Repository validation rejects stale or modified
-generated copies.
+The caller (for example, `ask-ai`) controls the task, account, recipients and
+authorized effects. The browser operator supplies bounded observations and
+receipts. Either side can use this contract without installing the other.
 
 ## Contents
 
@@ -18,7 +16,7 @@ generated copies.
 
 ## Capability Snapshot
 
-`ops-browser` measures browser capabilities once for the requested route and
+The browser operator measures browser capabilities once for the requested route and
 returns this snapshot to the caller. The bridge decides which capabilities are
 required; the browser operator never infers authorization from availability.
 
@@ -58,6 +56,8 @@ capabilities:
   stable_group_identity: <available|unavailable|unknown>
   group_creation: <available|unavailable|unknown>
   group_placement: <available|unavailable|unknown>
+  tab_enumeration: <available|unavailable|unknown>
+  tab_creation: <available|unavailable|unknown>
   tab_control: <available|unavailable|unknown>
   stable_tab_identity: <available|unavailable|unknown>
   managed_session_creation: <available|unavailable|unknown>
@@ -115,9 +115,11 @@ For a configured user-local-browser workspace, a group label observed on a tab i
 not group enumeration or stable group identity. The executable local preflight input is
 closed only when it binds a connected extension connector, selected browser and existing
 Profile, verified account/session, target kind plus stable ID or exact URL and target
-fingerprint, exact tab identity, and native group identity. Every binding must agree on
-the selected browser/Profile; target and tab must agree on the verified account/session;
-and tab must agree on target fingerprint and native group. Require independent session
+fingerprint, exact tab identity when present and native group identity when required.
+Bind the tab to that same browser, Profile, account, target fingerprint and any
+required group. Require stable tab identity and fresh enumeration for both reuse
+and creation. Locked sessions use background-safe enumeration. Require tab creation
+capability only for an authorized missing tab. Require independent session
 and group enumeration, stable IDs, exact selection, and placement control whenever the
 resolved policy requires verified reuse or placement. Missing, stale, ambiguous, or
 inconsistent input cannot return `ready` or authorize `claim_verified_tab`. If any
@@ -130,7 +132,7 @@ Local Chrome control-session and tab-group policy applies only to
 `user-local-browser`. It never applies to the Codex in-app Browser, cloud/agent
 browser, or an isolated managed browser. A locked local route reuses or reconnects only
 through its prepared Chrome extension. Require the current browser/Profile, native
-group, target, background-safe tab enumeration, and page control. A missing prepared
+group when required, target, background-safe tab enumeration, and page control. A missing prepared
 connection stops before browser launch, debug enablement or initialization, window activation,
 Profile import, or GUI input.
 
@@ -249,13 +251,13 @@ field blocks every state-changing handoff; schema acceptance never makes the pro
 route executable.
 
 The bridge owns provider, recipient, interface, model, reasoning preferences, and
-their authorized fallback order. `ops-browser` verifies rendered controls and
+their authorized fallback order. The browser operator verifies rendered controls and
 returns direct selection evidence. Stored labels are not capability proof. If a
 same-provider preference is unavailable, use only the first verified configured
 fallback or return `blocked`. Never change provider as an implicit fallback.
 
 For `user-local-browser`, the bridge must populate `local_workspace_policy` from the
-validated `ops-browser` policy before handoff. Provider, task, agent, emoji, page, and
+validated browser policy before handoff. Provider, task, agent, emoji, page, and
 conversation labels never populate either name. If the controller requires a
 task-specific session name while the policy forbids naming or requires unified reuse,
 return `blocked` with `capability-unavailable` before controller setup or page action.
@@ -263,7 +265,7 @@ Do not rename the configured session or create a provider-specific group to cont
 
 ## Handoff Result
 
-`ops-browser` returns facts only. It does not change authorization, add rounds,
+The browser operator returns facts only. It does not change authorization, add rounds,
 switch routes, create packages, or decide whether an ambiguous action succeeded.
 
 ```yaml
@@ -364,7 +366,7 @@ operation; it must not allocate a new ID merely to bypass an ambiguous attachmen
 ## Stable Response Evidence
 
 Provider-specific completion controls are evidence signals, not universal oracles.
-When the selected provider contract permits stable-response completion, `ops-browser`
+When the selected provider contract permits stable-response completion, the browser operator
 may return direct completion evidence from separated samples of the same attributed
 assistant response in the same reverified conversation. Before the first sample, fix a
 finite observation window and sampling cadence. Take at least two samples according to

@@ -5,7 +5,7 @@
 This optional integration uses Playwright's own Planner/Generator/Healer definitions.
 Do not vendor copies, create extra public Skills, or rewrite personal Codex settings.
 `dev-tests` owns coverage/acceptance, `dev-frontend` owns frontend journey scripts,
-the applicable source owner owns runner changes, and `ops-browser` owns live page
+the applicable source owner owns runner changes, and the browser operator owns live page
 operations. Official agent names do not transfer permissions or business authority.
 
 Resolve the authorized test workspace, its current worktree, locked Playwright

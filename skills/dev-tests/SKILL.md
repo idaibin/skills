@@ -49,8 +49,8 @@ Use [case-oracle checks](references/coverage.md#checking-the-case-itself) for ne
   semantics to `api-spec`. Test ambiguity cannot silently decide those contracts.
 - Select and run existing project tests within scope. Missing tests, harness changes,
   fixtures requiring source edits, and fixes belong to the matching implementation
-  owner. Browser page/DOM mechanics belong to `ops-browser`, desktop-client control
-  to `ops-client`, and mobile device/app lifecycle or native UI to `ops-device`.
+  owner. Browser page/DOM mechanics belong to the browser operator, desktop-client control
+  to the desktop client operator, and mobile device/app lifecycle or native UI to the device operator.
   These names are handoff targets, not automatic invocation or granted capabilities.
 - Read current project commands and their effects before execution. Use isolated test
   state and authorized resources; preserve safety stops, denied routes and scope limits.

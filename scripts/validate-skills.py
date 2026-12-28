@@ -180,33 +180,6 @@ ASK_AI_CLI_HANDOFF_TOKENS = (
     "process terminates without the required final result",
     "final result exists without terminal/session evidence",
 )
-OPS_BROWSER_WORKSPACE_TOKENS = (
-    "schema_version: ops-browser-defaults/v1",
-    '"schema_version": "ops-browser-routes/v1"',
-    "resolve-local-browser-route.py",
-    "skip_default_surface_probe",
-    "highest numeric priority wins",
-    "strategy: unified | by-operation",
-    "default_group: <user-selected native group name>",
-    "<exact operation type>: <user-selected native group name>",
-    "require_verified_placement: true",
-    "create_if_missing: true",
-    "reuse_existing: true",
-    "allow_unconfigured_groups: false",
-    "allow_ungrouped: false",
-    "close_task_tabs_after_use: true",
-    "max_open_tabs_per_domain: <positive integer>",
-    "explicit current-request instruction",
-    "existing-user-profile",
-    "connector: <Chrome plugin connector>",
-    "browser_selector: chrome",
-    "no_profile_creation: true",
-    "preflight-local-browser-workspace.py",
-    "stable group identity",
-    "selected browser identity",
-    "capability-unavailable",
-    "preserve unrelated valid fields, then read back",
-)
 UI_SPEC_DESIGN_COMPLETENESS_TOKENS = (
     "@google/design.md@0.4.0",
     "9bf8eae67128b6cc55ad9bf86665767deb4c11cd",
@@ -496,28 +469,6 @@ def ask_ai_defaults_errors(package: Path) -> list[str]:
     capture = package / "scripts" / "browser_capture_artifacts.py"
     if not capture.is_file():
         errors.append("ask-ai: missing scripts/browser_capture_artifacts.py")
-    return errors
-
-
-def ops_browser_workspace_errors(package: Path) -> list[str]:
-    """Keep user-owned local-browser grouping configurable and fail closed."""
-    if package.name != "ops-browser":
-        return []
-    profile = package / "references" / "local-browser-workspaces.md"
-    if not profile.is_file():
-        return ["ops-browser: missing references/local-browser-workspaces.md"]
-    text = normalized_contract_text(profile.read_text(encoding="utf-8"))
-    errors = [
-        f"ops-browser: local-browser-workspaces.md missing contract token: {token}"
-        for token in OPS_BROWSER_WORKSPACE_TOKENS
-        if token not in text
-    ]
-    preflight = package / "scripts" / "preflight-local-browser-workspace.py"
-    if not preflight.is_file():
-        errors.append("ops-browser: missing scripts/preflight-local-browser-workspace.py")
-    route_resolver = package / "scripts" / "resolve-local-browser-route.py"
-    if not route_resolver.is_file():
-        errors.append("ops-browser: missing scripts/resolve-local-browser-route.py")
     return errors
 
 
@@ -1122,7 +1073,6 @@ def package_errors(package: Path, all_names: set[str]) -> list[str]:
     errors.extend(ask_ai_mutual_review_errors(package))
     errors.extend(ask_ai_untrusted_content_errors(package))
     errors.extend(ask_ai_app_native_relay_errors(package))
-    errors.extend(ops_browser_workspace_errors(package))
     errors.extend(ui_spec_design_completeness_errors(package))
     eval_file = references / "eval-cases.md"
     if not eval_file.is_file():

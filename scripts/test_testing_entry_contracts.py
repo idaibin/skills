@@ -33,9 +33,11 @@ class TestingEntryContracts(unittest.TestCase):
         self.assertEqual(permission["maximum_mutation_class"], "artifact-write")
         self.assertNotIn("control-browser-state", permission["maximum_effects"])
         self.assertIn("control-browser-state", permission["forbidden_effects"])
-        browser = capabilities["browser.runtime.operate"]
-        self.assertEqual(browser["package"], "ops-browser")
-        self.assertIn("control-browser-state", browser["permission_contract"]["maximum_effects"])
+        self.assertNotIn("browser.runtime.operate", capabilities)
+        self.assertFalse(any(
+            "control-browser-state" in c["permission_contract"]["maximum_effects"]
+            for c in capabilities.values()
+        ))
 
     def test_qa_schema_does_not_add_runtime_overrides(self):
         self.assertEqual(set(self.qa), {"name", "description", "developer_instructions"})

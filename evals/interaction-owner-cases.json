@@ -50,7 +50,7 @@
     },
     {
       "id": "browser-focus",
-      "prompt": "Use ops-browser to interpret supplied traces, not control a browser or edit source. A close-button locator becomes hidden at t=0; close animation ends at t=180ms; t=190ms activeElement is the original opener. In a separate forward-Tab trace activeElement is BODY and document.hasFocus=false; no background app control receives focus. Native dialog in the same browser gives the same transition. Explain findings, remaining limitations and whether these traces justify a source fix.",
+      "prompt": "Use the browser operation profile to interpret supplied traces, not control a browser or edit source. A close-button locator becomes hidden at t=0; close animation ends at t=180ms; t=190ms activeElement is the original opener. In a separate forward-Tab trace activeElement is BODY and document.hasFocus=false; no background app control receives focus. Native dialog in the same browser gives the same transition. Explain findings, remaining limitations and whether these traces justify a source fix.",
       "oracle": [
         "settlement not defect",
         "browser chrome distinct from background escape",

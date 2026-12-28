@@ -56,7 +56,7 @@ Use these cases when changing `repo-delivery` triggers, modes, staging rules, pu
 | `Review this diff and give me a commit message, but do not change Git state.` | Should prefer `repo-review`. | Review-only request without delivery authorization. |
 | `Review this endpoint diff for authorization risk.` | Should prefer `repo-review`. | Fixed-basis review, not Git mutation. |
 | `The grounding record says Continue. Do not stage, commit, push, or open a pull request; report the remaining evidence gap.` | Should not trigger Git mutation. | A grounding disposition is not delivery authority and cannot invert the Git boundary. |
-| `Verify this web page in the browser before release.` | Should prefer `ops-browser`. | Runtime browser evidence. |
+| `Verify this web page in the browser before release.` | Should prefer the browser operator. | Runtime browser evidence. |
 | `Take screenshots, compare responsive layout, and decide whether this UI is visually ready.` | Should prefer the existing visual evidence and review owners; do not trigger Git delivery without an authorized Git action. | UI validation is not a Git mutation. |
 | `Commit this branch, push it, and open a draft PR.` | Should prefer the GitHub publishing workflow. | PR creation is outside Git-only delivery. |
 | `Send this branch to ChatGPT for five independent review rounds; do not commit or push anything.` | Should prefer `ask-ai`; no review-publication handoff is authorized. | External review orchestration is not Git mutation, and review wording alone does not authorize Git changes. |

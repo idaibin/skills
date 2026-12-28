@@ -14,7 +14,7 @@
 
 Use Gemini only when the user explicitly selects it or a valid Ask AI default selects
 it. The portable baseline is a verified Standard Chat browser route through
-ops-browser. A visible Gemini page, notebook, history item, or saved login is discovery
+the browser operator. A visible Gemini page, notebook, history item, or saved login is discovery
 context only.
 
 No host-native Gemini thread mapping is defined by this package. Do not relabel a

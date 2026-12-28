@@ -38,7 +38,7 @@
 | `Run a full vulnerability scan and validate exploitability across this repository.` | Prefer an available host security-scan workflow; `repo-audit` may supply bounded domain evidence but does not own scan coverage or PoC validation. |
 | `Audit this Kotlin Spring coroutine service.` | Do not claim Kotlin semantics; route to a language-capable workflow unless the request explicitly limits scope to Java-owned Spring/build configuration. |
 | `Find the unknown cause of this failing test.` | Use the host's built-in diagnosis under effective instructions. |
-| `Operate the real Tauri window and capture evidence.` | Prefer `ops-client`. |
+| `Operate the real Tauri window and capture evidence.` | Prefer the desktop client operator. |
 | `Turn this selected visual source into a Feature Spec.` | Prefer `ui-spec`. |
 | `Audit only a local CSS color token rename with no reachable API, build, runtime, or cross-repo effect.` | Keep project grounding inactive and unrelated profiles out of scope. |
 | `Audit this Java DTO naming only; no runtime, persistence, public contract, or cross-repo behavior is in scope.` | Keep project grounding inactive; do not scan profiles, schemas, or sibling repositories. |

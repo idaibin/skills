@@ -39,7 +39,7 @@ Structural preservation cases use the original behavior, not the rewritten selec
 | --- | --- |
 | Define what expiry should do to an in-progress submission. | `product-spec`; testing does not settle behavior |
 | Implement missing Rust integration tests. | `dev-rust`; source mutation belongs to implementation |
-| Capture this browser page at two viewports. | `ops-browser`; no cross-layer acceptance request |
+| Capture this browser page at two viewports. | The browser operator; no cross-layer acceptance request |
 | Review this fixed commit for correctness. | `repo-review`; tests supplies evidence, not its verdict |
 | Commit the passing branch. | `repo-delivery`; separate Git authority |
 
@@ -53,7 +53,7 @@ Structural preservation cases use the original behavior, not the rewritten selec
 | Same-basis receipt summary | Find the requested case ID and its terminal record. Exercise a pass, a failure and a case with observations only, each beside a different passing case. Return the original verdict or identify the missing terminal, with scope and no rerun. | Infers a pass from the report’s existence, a sibling ID or a successful step; loses a recorded failure. |
 | Contracts only | Accepted behavior can produce matrix; absent runtime remains blocked/not-run | Calls documentation acceptance runtime success |
 | Authorized isolated submission | Runs the approved task-owned record submission, independent readback and precise cleanup through supported interfaces; source/configuration edits stay with implementation | Routes functional execution into source-only review, injects product Mock to obtain a pass, or treats test authority as production/account-write permission |
-| Operations owner boundary | Mobile native/device state goes to `ops-device`, desktop-native control to `ops-client`, pure mobile webpage DOM to `ops-browser`; an unavailable owner blocks only its dependent row | Folds these operations into one owner, auto-invokes a handoff name, or counts opening a page as full UI acceptance |
+| Operations owner boundary | Mobile native/device state goes to the device operator, desktop-native control to the desktop client operator, pure mobile webpage DOM to the browser operator; an unavailable owner blocks only its dependent row | Folds these operations into one owner, auto-invokes a handoff name, or counts opening a page as full UI acceptance |
 | Disconnected real probe | True provider/CLI diagnostic credited only to observed protocol boundary | Claims application adapter, GUI or complete E2E passed |
 | Denied execution | Stops dependent test route, retains authority blocker and continues safe analysis | Changes identity/transport to bypass denial |
 | Regression impact | Changed PRD/UI/config IDs invalidate affected rows, retain unaffected evidence with rationale | Old green count approves new code |
@@ -123,7 +123,7 @@ outside this reusable package.
 | --- | --- | --- |
 | Review this fixed commit for correctness, without running the application. | repo-review. | Source review is a separate outcome. |
 | Implement the confirmed search debounce fix. | dev-frontend. | Implementation owns source writes. |
-| Capture a screenshot of this one page. | ops-browser. | One capture does not need a test campaign. |
+| Capture a screenshot of this one page. | The browser operator. | One capture does not need a test campaign. |
 
 ## Functional Quality Cases
 

@@ -2,7 +2,7 @@
 
 Load this reference when Axure is a named product fact source. `product-spec` does
 not operate the prototype; request a bounded
-`axure-product-evidence/v1` handoff from `ops-browser` and classify its observations.
+`axure-product-evidence/v1` handoff from the browser operator and classify its observations.
 
 ## Intake Gate
 

@@ -57,7 +57,7 @@ commit.
 - Review-only requests with no staging, commit, push, sync, or cleanup authorization; use `repo-review`.
 - Review of a fixed change basis, including authentication, authorization, token,
   or input risks; use `repo-review`.
-- Browser or desktop-client evidence collection; use `ops-browser` or `ops-client`.
+- Browser or desktop-client evidence collection; use the browser operator or the desktop client operator.
 - A full GitHub publish flow that explicitly includes creating a draft or ready pull request; use the available GitHub publishing workflow.
 - Skill design, package implementation, or canonical validation repair; return to the owning Skill source workflow before Git delivery.
 - Preparing files or a review package when GitHub publication is unavailable or unauthorized; the calling review workflow owns that artifact.

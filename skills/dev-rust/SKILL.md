@@ -40,7 +40,7 @@ Report basis, crate/toolchain/profile, changed files/contracts, focused validati
 
 - Read [checklist](references/checklist.md) and [best practices](references/best-practices.md) for the baseline.
 - Read [behavior first](references/behavior-first.md), [codebase design](references/codebase-design.md), [code quality](references/code-quality.md), and [project grounding](references/project-grounding.md) only when applicable.
-- Read [native UI](references/native-ui-profile.md) only for Rust-rendered desktop UI changes; technology comparison remains research/planning and native-window operations remain with `ops-client`.
+- Read [native UI](references/native-ui-profile.md) only for Rust-rendered desktop UI changes; technology comparison remains research/planning and native-window operations remain with the desktop client operator.
 - Read [agent runtime](references/agent-runtime-profile.md), [Bun patterns](references/bun-production-patterns.md), [protocol contracts](references/protocol-contracts.md), and [OpenAPI governance](references/openapi-contract-governance.md) only under their Route Map conditions.
 - Read [usage](references/usage.md) for triggers and nearest boundaries.
 - Maintainers only: read [eval cases](references/eval-cases.md); do not load it during ordinary runtime.

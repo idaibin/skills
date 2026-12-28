@@ -443,35 +443,6 @@ class ValidatorTests(unittest.TestCase):
             )
             self.assertEqual([], VALIDATOR.ask_ai_cli_monitor_errors(package))
 
-    def test_ops_browser_local_workspace_is_configurable_and_strict(self) -> None:
-        source = ROOT / "skills" / "ops-browser"
-        self.assertEqual([], VALIDATOR.ops_browser_workspace_errors(source))
-        with tempfile.TemporaryDirectory() as temporary:
-            package = Path(temporary) / "ops-browser"
-            (package / "references").mkdir(parents=True)
-            profile = package / "references" / "local-browser-workspaces.md"
-            profile.write_text("schema_version: ops-browser-defaults/v1\n", encoding="utf-8")
-            errors = VALIDATOR.ops_browser_workspace_errors(package)
-            self.assertTrue(any("unified | by-operation" in error for error in errors))
-            self.assertTrue(any("user-selected native group name" in error for error in errors))
-            self.assertTrue(any("create_if_missing" in error for error in errors))
-            self.assertTrue(any("reuse_existing" in error for error in errors))
-            self.assertTrue(any("allow_unconfigured_groups" in error for error in errors))
-            self.assertTrue(any("allow_ungrouped" in error for error in errors))
-            self.assertTrue(any("close_task_tabs_after_use" in error for error in errors))
-            self.assertTrue(any("max_open_tabs_per_domain" in error for error in errors))
-            self.assertTrue(any("existing-user-profile" in error for error in errors))
-            self.assertTrue(any("Chrome plugin connector" in error for error in errors))
-            self.assertTrue(any("browser_selector" in error for error in errors))
-            self.assertTrue(any("no_profile_creation" in error for error in errors))
-            self.assertTrue(any("preflight-local-browser-workspace.py" in error for error in errors))
-            self.assertTrue(any("ops-browser-routes/v1" in error for error in errors))
-            self.assertTrue(any("resolve-local-browser-route.py" in error for error in errors))
-            self.assertTrue(any("skip_default_surface_probe" in error for error in errors))
-            self.assertTrue(any("stable group identity" in error for error in errors))
-            self.assertTrue(any("selected browser identity" in error for error in errors))
-            self.assertTrue(any("capability-unavailable" in error for error in errors))
-
     def test_ui_spec_separates_format_from_completeness(self) -> None:
         source = ROOT / "skills" / "ui-spec"
         self.assertEqual([], VALIDATOR.ui_spec_design_completeness_errors(source))
@@ -901,7 +872,6 @@ class ValidatorTests(unittest.TestCase):
             self.assertIn(token, text)
         for relative in (
             "skills/ask-ai/references/browser-operation-protocol.md",
-            "skills/ops-browser/references/browser-operation-protocol.md",
         ):
             self.assertEqual(text, (ROOT / relative).read_text(encoding="utf-8"))
 
@@ -1314,8 +1284,9 @@ class ValidatorTests(unittest.TestCase):
         }
         self.assertEqual("2.0.0", versions["repository.asset.scan"])
         self.assertEqual("1.3.0", versions["ui.contract.specify"])
-        self.assertEqual("1.2.0", versions["browser.runtime.operate"])
-        self.assertEqual("1.1.0", versions["client.runtime.operate"])
+        self.assertNotIn("browser.runtime.operate", versions)
+        self.assertNotIn("client.runtime.operate", versions)
+        self.assertNotIn("device.runtime.operate", versions)
         self.assertEqual("2.0.0", versions["external.ai.collaborate"])
         self.assertEqual("1.4.0", versions["frontend.source.implement"])
         self.assertEqual("1.1.0", versions["task.ledger.maintain"])

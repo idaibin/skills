@@ -15,10 +15,8 @@
       "urn:skills:audit-findings:v1",
       "urn:skills:audit-request:v1",
       "urn:skills:browser-operation-request:v1",
-      "urn:skills:client-operation-request:v1",
       "urn:skills:delivery-receipt:v1",
       "urn:skills:delivery-request:v1",
-      "urn:skills:device-operation-request:v1",
       "urn:skills:domain-contract:v1",
       "urn:skills:frontend-change-request:v1",
       "urn:skills:java-change-request:v1",
@@ -68,10 +66,6 @@
     "specialist-audit": {
       "title": "Specialist Audit",
       "description": "Bounded read-only frontend, Java, and Rust assessment."
-    },
-    "runtime-operations": {
-      "title": "Runtime Operations",
-      "description": "Browser, desktop-client, and mobile-device operation with target-bound runtime evidence."
     },
     "collaboration": {
       "title": "External AI Collaboration",
@@ -633,8 +627,7 @@
       "related": [
         "product-spec",
         "ask-ai",
-        "dev-frontend",
-        "ops-browser"
+        "dev-frontend"
       ],
       "capability_ids": [
         "ui.contract.specify"
@@ -705,8 +698,7 @@
       ],
       "related": [
         "ui-spec",
-        "repo-audit",
-        "ops-browser"
+        "repo-audit"
       ],
       "capability_ids": [
         "frontend.source.implement"
@@ -901,8 +893,7 @@
       ],
       "related": [
         "repo-audit",
-        "repo-review",
-        "ops-client"
+        "repo-review"
       ],
       "capability_ids": [
         "rust.source.implement"
@@ -984,215 +975,6 @@
         "frontend.surface.audit",
         "java.surface.audit",
         "rust.surface.audit"
-      ]
-    },
-    {
-      "name": "ops-browser",
-      "category": "runtime-operations",
-      "owner": "ops-browser",
-      "mutation_class": "browser-control",
-      "required_capabilities": [
-        "filesystem-read",
-        "artifact-write",
-        "browser-control",
-        "visual-evidence",
-        "command-runner"
-      ],
-      "allowed_effects": [
-        "read-repository",
-        "write-artifact",
-        "control-browser-state",
-        "emit-findings",
-        "emit-handoff"
-      ],
-      "forbidden_effects": [
-        "write-source",
-        "write-git-state",
-        "control-client-state",
-        "invoke-external-provider"
-      ],
-      "stop_states": [
-        "missing-authorization",
-        "scope-ambiguous",
-        "capability-unavailable",
-        "evidence-incomplete",
-        "runtime-unverified"
-      ],
-      "intents": [
-        "operate or verify a specified browser page",
-        "capture same-state visual and computed browser evidence",
-        "record an authorized browser interaction with native browser capture",
-        "preserve a configurable unified or operation-mapped local-browser tab workspace",
-        "continue already-authorized local browser acceptance after implementation",
-        "verify an existing frontend page with explicitly authorized deterministic network Mock fixtures or contextual fallback",
-        "verify web content and requests in a mobile browser on a bound device"
-      ],
-      "keywords": [
-        "browser operation",
-        "runtime verification",
-        "screenshot",
-        "browser recording",
-        "WebM",
-        "computed style",
-        "viewport",
-        "web page",
-        "Playwright",
-        "browser-use",
-        "CDP",
-        "deterministic browser automation",
-        "agentic browser navigation",
-        "background browser operation",
-        "existing browser login state",
-        "foreground-safe browser control",
-        "local browser workspace",
-        "tab group",
-        "network mock",
-        "cached navigation request-count verification",
-        "performance capture",
-        "mobile browser page",
-        "phone browser DOM"
-      ],
-      "excludes": [
-        "desktop-client verification",
-        "frontend source implementation",
-        "ChatGPT orchestration",
-        "mobile device or installed app operation"
-      ],
-      "related": [
-        "ops-client",
-        "ui-spec",
-        "dev-frontend",
-        "ops-device"
-      ],
-      "capability_ids": [
-        "browser.runtime.operate"
-      ]
-    },
-    {
-      "name": "ops-client",
-      "category": "runtime-operations",
-      "owner": "ops-client",
-      "mutation_class": "client-control",
-      "required_capabilities": [
-        "filesystem-read",
-        "artifact-write",
-        "client-control",
-        "visual-evidence",
-        "command-runner"
-      ],
-      "allowed_effects": [
-        "read-repository",
-        "write-artifact",
-        "control-client-state",
-        "emit-findings",
-        "emit-handoff"
-      ],
-      "forbidden_effects": [
-        "write-source",
-        "write-git-state",
-        "control-browser-state",
-        "invoke-external-provider"
-      ],
-      "stop_states": [
-        "missing-authorization",
-        "scope-ambiguous",
-        "capability-unavailable",
-        "evidence-incomplete",
-        "runtime-unverified"
-      ],
-      "intents": [
-        "operate or verify a real desktop client",
-        "capture process and window evidence for Tauri, Electron, or native applications",
-        "Submit and inspect scoped background tasks through app-owned session protocols"
-      ],
-      "keywords": [
-        "desktop client",
-        "Tauri",
-        "Electron",
-        "native app",
-        "process",
-        "window verification",
-        "desktop foreground continuity",
-        "background client operation",
-        "AXValue",
-        "AXPress",
-        "session protocol",
-        "background delegation",
-        "progress query"
-      ],
-      "excludes": [
-        "browser-page verification",
-        "desktop source implementation",
-        "mobile physical-device or simulator operation"
-      ],
-      "related": [
-        "ops-browser",
-        "ops-device"
-      ],
-      "capability_ids": [
-        "client.runtime.operate"
-      ]
-    },
-    {
-      "name": "ops-device",
-      "category": "runtime-operations",
-      "owner": "ops-device",
-      "mutation_class": "client-control",
-      "required_capabilities": [
-        "filesystem-read",
-        "artifact-write",
-        "client-control",
-        "visual-evidence",
-        "command-runner"
-      ],
-      "allowed_effects": [
-        "read-repository",
-        "write-artifact",
-        "control-client-state",
-        "emit-findings",
-        "emit-handoff"
-      ],
-      "forbidden_effects": [
-        "write-source",
-        "write-git-state",
-        "control-browser-state",
-        "invoke-external-provider"
-      ],
-      "stop_states": [
-        "missing-authorization",
-        "scope-ambiguous",
-        "capability-unavailable",
-        "evidence-incomplete",
-        "runtime-unverified"
-      ],
-      "intents": [
-        "operate and verify a specified physical mobile device or virtual device",
-        "capture native mobile app, guest-state, and device-bound evidence",
-        "preserve device/app identity across mobile WebView and browser handoffs"
-      ],
-      "keywords": [
-        "mobile device",
-        "physical phone",
-        "Android Emulator",
-        "iOS Simulator",
-        "ADB serial",
-        "UDID",
-        "mobile app",
-        "headless emulator",
-        "WebView context",
-        "device recording"
-      ],
-      "excludes": [
-        "desktop-client window or app-owned session operation",
-        "browser-page DOM or network verification",
-        "mobile app source implementation"
-      ],
-      "related": [
-        "ops-browser",
-        "ops-client"
-      ],
-      "capability_ids": [
-        "device.runtime.operate"
       ]
     },
     {
@@ -1328,8 +1110,7 @@
         "cross-variant Qoder fallback"
       ],
       "related": [
-        "repo-review",
-        "ops-browser"
+        "repo-review"
       ],
       "capability_ids": [
         "external.ai.collaborate"
@@ -1561,9 +1342,6 @@
         "dev-typescript",
         "dev-java",
         "dev-rust",
-        "ops-browser",
-        "ops-client",
-        "ops-device",
         "repo-review",
         "repo-delivery",
         "repo-audit"
@@ -2817,243 +2595,6 @@
       ],
       "evidence_requirements": [
         "basis_or_scope_identity",
-        "runtime_observation_or_static_result"
-      ],
-      "adapter_binding": {
-        "policy": "runtime-only",
-        "portable_fields_forbidden": [
-          "provider",
-          "model",
-          "cli_path",
-          "executable"
-        ]
-      }
-    },
-    {
-      "capability_id": "browser.runtime.operate",
-      "capability_version": "1.2.0",
-      "package": "ops-browser",
-      "description": "Operate an authorized browser session and capture visual, computed, or native recording evidence.",
-      "accepts": [
-        {
-          "schema": "urn:skills:browser-operation-request:v1",
-          "kind": "portable"
-        }
-      ],
-      "produces": [
-        {
-          "schema": "urn:skills:runtime-observation:v1",
-          "kind": "portable"
-        }
-      ],
-      "preconditions": [
-        "SCOPE_RESOLVED",
-        "RUNTIME_TARGET_RESOLVED"
-      ],
-      "postconditions": [
-        "TYPED_OUTPUT_EMITTED"
-      ],
-      "permission_contract": {
-        "maximum_mutation_class": "browser-control",
-        "maximum_effects": [
-          "read-repository",
-          "write-artifact",
-          "emit-findings",
-          "emit-handoff",
-          "control-browser-state"
-        ],
-        "forbidden_effects": [
-          "write-source",
-          "write-git-state",
-          "control-client-state",
-          "invoke-external-provider"
-        ],
-        "required_confirmations": [
-          "explicit-user-authorization",
-          "host-runtime-confirmation"
-        ],
-        "symbolic_scope_constraints": [
-          "declared-task-scope",
-          "task-artifact-root"
-        ]
-      },
-      "failure_codes": [
-        {
-          "code": "CAPABILITY_MISSING",
-          "recoverable": true,
-          "recovery": "select-compatible-runtime-adapter"
-        },
-        {
-          "code": "SCOPE_AMBIGUOUS",
-          "recoverable": true,
-          "recovery": "resolve-symbolic-scope"
-        },
-        {
-          "code": "AUTHORIZATION_REQUIRED",
-          "recoverable": true,
-          "recovery": "obtain-explicit-user-authorization"
-        }
-      ],
-      "evidence_requirements": [
-        "basis_or_scope_identity",
-        "runtime_observation_or_static_result"
-      ],
-      "adapter_binding": {
-        "policy": "runtime-only",
-        "portable_fields_forbidden": [
-          "provider",
-          "model",
-          "cli_path",
-          "executable"
-        ]
-      }
-    },
-    {
-      "capability_id": "client.runtime.operate",
-      "capability_version": "1.1.0",
-      "package": "ops-client",
-      "description": "Operate an authorized desktop client and capture runtime evidence.",
-      "accepts": [
-        {
-          "schema": "urn:skills:client-operation-request:v1",
-          "kind": "portable"
-        }
-      ],
-      "produces": [
-        {
-          "schema": "urn:skills:runtime-observation:v1",
-          "kind": "portable"
-        }
-      ],
-      "preconditions": [
-        "SCOPE_RESOLVED",
-        "RUNTIME_TARGET_RESOLVED"
-      ],
-      "postconditions": [
-        "TYPED_OUTPUT_EMITTED"
-      ],
-      "permission_contract": {
-        "maximum_mutation_class": "client-control",
-        "maximum_effects": [
-          "read-repository",
-          "write-artifact",
-          "emit-findings",
-          "emit-handoff",
-          "control-client-state"
-        ],
-        "forbidden_effects": [
-          "write-source",
-          "write-git-state",
-          "control-browser-state",
-          "invoke-external-provider"
-        ],
-        "required_confirmations": [
-          "explicit-user-authorization",
-          "host-runtime-confirmation"
-        ],
-        "symbolic_scope_constraints": [
-          "declared-task-scope",
-          "task-artifact-root"
-        ]
-      },
-      "failure_codes": [
-        {
-          "code": "CAPABILITY_MISSING",
-          "recoverable": true,
-          "recovery": "select-compatible-runtime-adapter"
-        },
-        {
-          "code": "SCOPE_AMBIGUOUS",
-          "recoverable": true,
-          "recovery": "resolve-symbolic-scope"
-        },
-        {
-          "code": "AUTHORIZATION_REQUIRED",
-          "recoverable": true,
-          "recovery": "obtain-explicit-user-authorization"
-        }
-      ],
-      "evidence_requirements": [
-        "basis_or_scope_identity",
-        "runtime_observation_or_static_result"
-      ],
-      "adapter_binding": {
-        "policy": "runtime-only",
-        "portable_fields_forbidden": [
-          "provider",
-          "model",
-          "cli_path",
-          "executable"
-        ]
-      }
-    },
-    {
-      "capability_id": "device.runtime.operate",
-      "capability_version": "1.0.0",
-      "package": "ops-device",
-      "description": "Operate an authorized physical or virtual mobile device and capture installed-app and guest-state evidence.",
-      "accepts": [
-        {
-          "schema": "urn:skills:device-operation-request:v1",
-          "kind": "portable"
-        }
-      ],
-      "produces": [
-        {
-          "schema": "urn:skills:runtime-observation:v1",
-          "kind": "portable"
-        }
-      ],
-      "preconditions": [
-        "SCOPE_RESOLVED",
-        "RUNTIME_TARGET_RESOLVED"
-      ],
-      "postconditions": [
-        "TYPED_OUTPUT_EMITTED"
-      ],
-      "permission_contract": {
-        "maximum_mutation_class": "client-control",
-        "maximum_effects": [
-          "read-repository",
-          "write-artifact",
-          "emit-findings",
-          "emit-handoff",
-          "control-client-state"
-        ],
-        "forbidden_effects": [
-          "write-source",
-          "write-git-state",
-          "control-browser-state",
-          "invoke-external-provider"
-        ],
-        "required_confirmations": [
-          "explicit-user-authorization",
-          "host-runtime-confirmation"
-        ],
-        "symbolic_scope_constraints": [
-          "declared-task-scope",
-          "task-artifact-root"
-        ]
-      },
-      "failure_codes": [
-        {
-          "code": "CAPABILITY_MISSING",
-          "recoverable": true,
-          "recovery": "select-compatible-runtime-adapter"
-        },
-        {
-          "code": "SCOPE_AMBIGUOUS",
-          "recoverable": true,
-          "recovery": "resolve-symbolic-scope"
-        },
-        {
-          "code": "AUTHORIZATION_REQUIRED",
-          "recoverable": true,
-          "recovery": "obtain-explicit-user-authorization"
-        }
-      ],
-      "evidence_requirements": [
-        "device_and_app_identity",
         "runtime_observation_or_static_result"
       ],
       "adapter_binding": {

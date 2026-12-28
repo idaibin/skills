@@ -165,7 +165,7 @@ Rules:
 - Current explicit user viewport requirements override older specifications. Record
   conflicts instead of silently broadening or narrowing them.
 - `required` entries are acceptance gates: implementation must preserve their
-  contract, and `ops-browser` or `ops-client` must exercise them when runtime
+  contract, and the browser operator or the desktop client operator must exercise them when runtime
   verification is authorized. A missing required run remains `Not verified`; it is
   not silently satisfied by a screenshot at another size.
 - `optional` entries are exercised only when the task's agreed budget permits. State
@@ -176,7 +176,7 @@ Rules:
   support there.
 - Keep the matrix local to the affected slice. Do not hard-code a project's desktop
   sizes as a universal rule or duplicate this schema in `dev-frontend`,
-  `repo-audit`, `ops-browser`, or `ops-client`; those consumers receive this
+  `repo-audit`, the browser operator, or the desktop client operator; those consumers receive this
   matrix in the handoff and apply their own stage responsibilities.
 
 For example, an Admin surface may require `1920x1080`, make `1440x900` optional, and
@@ -244,7 +244,7 @@ interaction completeness, engineering fit, and evidence completeness. Emit one
 readiness verdict per slice and derive the multi-surface result from the
 [readiness checklist](evaluation-rubric.md#end-of-work-readiness-checklist).
 Hand the unchanged per-slice viewport matrix, accepted artifacts, and unresolved gaps
-to `dev-frontend`, `repo-audit`, and `ops-browser`/`ops-client`; include traceability
+to `dev-frontend`, `repo-audit`, and the appropriate browser or desktop client operator; include traceability
 and asset gates, and request runtime evidence from the operations owner after
 implementation.
 

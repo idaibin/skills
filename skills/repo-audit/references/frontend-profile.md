@@ -159,7 +159,7 @@ consistency, implementation drift from source, and residual risks.
 - `Change this button label in the known component.` — use `dev-frontend`.
 - `Find why this page crashes.` — use the host's built-in diagnosis under
   effective instructions until the cause is confirmed.
-- `Verify the page in a browser.` — use `ops-browser`.
+- `Verify the page in a browser.` — use the browser operator.
 - `Review the whole repository or a commit range and coordinate all domains.`
   — use `repo-review`, which may delegate a bounded frontend surface here.
 - `Turn this selected visual source into a Feature Spec.` — use `ui-spec`.

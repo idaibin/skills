@@ -47,7 +47,7 @@ regenerate normalized OpenAPI and the TS client, and prove compatibility and err
 ## Non-Triggers
 
 - Comparing GPUI/component kits or deciding whether to replace the UI stack; use research/planning before implementation authority exists.
-- Operating or accepting a real native window without source changes; use `ops-client`.
+- Operating or accepting a real native window without source changes; use the desktop client operator.
 - Repository orientation before the Rust surface is known; use `repo-map`.
 - Planning a cross-repository migration before implementation; use the host's built-in planning.
 - Diagnosis-only work for an unknown failing test or performance regression; use the host's built-in diagnosis under effective instructions.

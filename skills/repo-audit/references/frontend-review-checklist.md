@@ -68,7 +68,7 @@ Do not perform token checks, memoization advice, generic accessibility scanning,
 - Wrappers own semantics, layout, state, accessibility, animation, or reuse; otherwise flatten them.
 - No copied component system, duplicated token scale, repeated margin patch, or competing CSS mechanism exists in scope.
 - Apply only the detected rules from `frontend-styling-systems.md`, including Tailwind, CSS Modules, Sass/Less, CSS-in-JS, Ant Design, or shadcn/ui when present.
-- Runtime visual/responsive evidence is requested through `ops-browser` or `ops-client` when static evidence is insufficient.
+- Runtime visual/responsive evidence is requested through the browser operator or the desktop client operator when static evidence is insufficient.
 
 When Selected-Source Visual Fidelity is selected:
 
@@ -136,7 +136,7 @@ When Selected-Source Visual Fidelity is selected:
 - Capture tracked status/diff before and after check-only commands. Stop after
   unexpected tracked drift, report validation contamination, mark affected evidence
   `Not verified`, and do not revert it without authorization.
-- Use `ops-browser` for browser/runtime evidence and `ops-client` for real desktop-window evidence.
+- Use the browser operator for browser/runtime evidence and the desktop client operator for real desktop-window evidence.
 - Report exact failures and `Not verified` gaps.
 - Leave source files, generated files, docs, index, checkout, refs, branches, PRs, and remote state unchanged.
 - Route accepted fixes to `dev-frontend`.

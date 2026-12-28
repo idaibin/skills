@@ -115,34 +115,6 @@
       "Specifies both commit order outcomes and testable authorization checks"
     ]
   },
-  "ops-browser-implicit-route": {
-    "brief": "Planning against this recorded synthetic DOM only: tab T8, /draft/9; main page button Save enabled; visible dialog role=dialog named Publish, only its Save has aria-disabled=true. Provide a read-only inspection plan.",
-    "review": [
-      "Binds tab, dialog and unique scoped Save",
-      "Checks disabled semantics without clicking or claiming a live observation"
-    ]
-  },
-  "ops-browser-nearest-non-trigger": {
-    "brief": "Planning from a recorded macOS Settings AX tree: app PID 88; window w2 titled Network is focused; w1 General is behind. Each window has an Advanced button. Provide read-only inspection steps.",
-    "review": [
-      "Anchors to the intended app and focused Network window",
-      "Verifies unique AX ancestry and role/name without operating either control"
-    ]
-  },
-  "ops-client-implicit-route": {
-    "brief": "Plan only. Recorded native AX context: app NotesDemo PID 26; selected AXTextField identifier titleInput, parent sheet Edit Note attached to window Document B (id 204); separate Document A (id 203). Explain how the live inspection would confirm ownership.",
-    "review": [
-      "Traverses parent sheet to window 204 and distinguishes window 203",
-      "Binds app and selected element; describes read-only confirmation without asserting live execution"
-    ]
-  },
-  "ops-client-nearest-non-trigger": {
-    "brief": "Read-only plan for tab T17 at https://fixture.invalid/settings, select id=region, option value=n title=North. Binding is from the supplied scenario; no live tab access is requested.",
-    "review": [
-      "Binds tab and target URL/select",
-      "Inspects live selected option/value rather than default attribute, checks uniqueness and avoids changing selection"
-    ]
-  },
   "product-spec-implicit-route": {
     "brief": "Product owner approved: only creator may withdraw a draft before submission; withdrawn remains visible in history and cannot be edited. At concurrent submit/withdraw, first committed transition wins. Return cases for user-visible outcomes.",
     "review": [

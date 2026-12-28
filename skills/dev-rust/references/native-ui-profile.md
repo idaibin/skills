@@ -21,7 +21,7 @@ Read the accepted product/visual contract and the nearest working component,
 state owner, theme/token adapter, action/focus path, and tests. Reuse those owners.
 Components implement the accepted interaction and visual contract; a showcase
 or component catalog does not define the product's required states. Delegate
-real native-window operations to `ops-client` under the existing task authority;
+real native-window operations to the desktop client operator under the existing task authority;
 source edits and native acceptance retain their separate owners.
 
 ## Dependency And Platform Evidence

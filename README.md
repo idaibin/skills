@@ -3,12 +3,12 @@
 Reusable Agent Skills for practical software-engineering work.
 
 Install only the capabilities you need, or use the complete catalog. Each Skill owns
-one clear kind of work—such as repository mapping, implementation, review, browser
-operation, or external-AI collaboration—and keeps its authority boundary explicit.
+one clear kind of work—such as repository mapping, implementation, review,
+or external-AI collaboration—and keeps its authority boundary explicit.
 
 ## Quick Start
 
-Browse the 20 available Skills:
+Browse the 17 available Skills:
 
 ```bash
 npx skills@latest add idaibin/skills --list
@@ -57,11 +57,12 @@ and other supported agents.
 | `repo-audit` | Audit an existing frontend, Java, or Rust surface read-only through language profiles. |
 | `repo-review` | Review a Worktree, commit, range, or verified package on a fixed evidence basis. |
 | `repo-delivery` | Commit, integrate, push, and clean up reviewed changes with explicit Git authorization. |
-| `ops-browser` | Operate and verify browser pages while preserving target and evidence boundaries. |
-| `ops-client` | Operate desktop clients and app-owned sessions; verify runtime state and captures. |
-| `ops-device` | Operate physical phones, emulators and simulators; verify device and installed-app state. |
 | `ask-ai` | Prepare or run explicitly authorized external-AI review, research, relay, and image workflows. |
 | `human-writing` | Draft, rewrite, diagnose, and adapt source-grounded writing without changing its facts or voice. |
+
+Browser, desktop-client and mobile-device operation profiles now ship together in
+[Forgeway](https://github.com/idaibin/forgeway). `ask-ai` remains independent and
+owns external-AI authorization, provider selection and response attribution.
 
 ## How They Work Together
 
@@ -80,8 +81,8 @@ early risk/test design <-> product/UI and matching dev-* owner
 layered acceptance  -> dev-tests -> repo-review
 change review       -> repo-review
 Git delivery        -> repo-delivery
-functional acceptance -> dev-tests -> ops-browser / existing API runner
-browser/client/device proof -> ops-browser / ops-client / ops-device
+functional acceptance -> dev-tests -> host browser / existing API runner
+browser/client/device proof -> authorized host controls (Forgeway profiles when installed)
 external AI         -> ask-ai
 ```
 

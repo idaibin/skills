@@ -40,7 +40,7 @@ it never supplies a reusable target contract for a project.
   verification method before editing, preserves correct structure, implements P1
   structure/assets/typography/alignment before P2 polish, and closes the applicable
   runtime comparison and any required correction recheck.
-- `ops-browser` captures source/runtime evidence and computed DOM/CSS facts at the
+- The browser operator captures source/runtime evidence and computed DOM/CSS facts at the
   requested viewport and state. It does not approve a source, change a spec, edit
   code, or decide the final verdict.
 - `repo-audit` uses this evidence for a bounded current-surface visual audit and
@@ -361,7 +361,7 @@ artifact has a required `stage` and advances without inventing future evidence:
 | --- | --- |
 | `spec-ready` | `ui-spec`: selected source, evidence, deltas, and readiness only. No implementation/runtime/final fields. |
 | `mapped` | `dev-frontend` before editing: adds complete implementation mapping. No visual-review/final fields. |
-| `pass-1` | `dev-frontend` plus `ops-browser`: adds exactly one qualifying comparison pass. No runtime-coverage/final verdict. |
+| `pass-1` | `dev-frontend` plus the browser operator: adds exactly one qualifying comparison pass. No runtime-coverage/final verdict. |
 | `final` | `dev-frontend`: adds qualifying comparisons, runtime coverage, and final verdict for review; a passing first comparison may go directly here. |
 
 `Ready` requires an approved selected source and an empty blocker list. `Partial`
@@ -509,7 +509,7 @@ The target fingerprint is the same canonical SHA-256 computation over exactly
 `viewport` and `state`, so a changed target with an old fingerprint is invalid.
 
 For `Complete`, the project test runner owns the current result and the
-screenshots it links. `ops-browser` executes the requested observation and returns
+screenshots it links. The browser operator executes the requested observation and returns
 it to that runner without maintaining a second store. For new records,
 `artifact_contents` lists each task-owned locator and its `sha256`. The test
 runner runs the validator with `--artifact-root` pointing to its test-owned

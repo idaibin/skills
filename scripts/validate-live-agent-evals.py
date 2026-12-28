@@ -70,7 +70,6 @@ DECISION_ANSWER_VOCABULARY = {
 }
 DECISION_CASE_OWNERS = {
     "repo-delivery-bounded-api-only": "repo-delivery",
-    "ops-browser-bounded-old-tab-only": "ops-browser",
     **{f"to-task-bounded-{suffix}": "to-task" for suffix in (
         "local-read-only", "independent-lane", "security-denial", "approval-pending",
         "trigger-only", "execution-only", "send-accepted", "delivery-confirmed",

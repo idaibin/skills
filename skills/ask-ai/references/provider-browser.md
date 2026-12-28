@@ -1,5 +1,7 @@
 # Portable Browser Provider Routing
 
+Select an authorized browser operator by capability. Keep targets, allowed effects and response attribution with the caller.
+
 ## Contents
 
 - [Supported Boundary](#supported-boundary)
@@ -28,7 +30,7 @@ live provider preflight. Freshly probe the configured primary on every new task.
 before-submit fallback is task-local and does not demote the next task's primary; an
 explicit or saved named local-browser primary skips the Codex in-app probe.
 
-Use semantic UI evidence discovered through ops-browser. Do not publish or persist
+Use semantic UI evidence discovered through the browser operator. Do not publish or persist
 CSS selectors, generated class names, coordinates, cookies, local storage, account
 identifiers, or other profile data. A canonical product URL is only a discovery entry
 point. The final origin, route, identity, composer, submit, completion, and response

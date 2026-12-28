@@ -53,7 +53,7 @@ Record:
    then run frontend typecheck and focused tests from repository commands. Select any
    necessary build through the [validation boundary](checklist.md#validation); keep
    build, runtime and release evidence separate.
-3. When live web evidence is required and already authorized, `ops-browser` owns
+3. When live web evidence is required and already authorized, the browser operator owns
    opening the documented page and reading the real consumer through loading, success,
    and error; `dev-frontend` consumes and reports that result.
 4. Require clean-state CI reproduction for generation, contract validation,

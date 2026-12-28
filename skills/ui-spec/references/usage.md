@@ -25,7 +25,7 @@ candidate direction -> ui-spec candidate spec + complete prompt
 project-declared shared visual guidance + selected visual source + product facts -> ui-spec
   -> Feature Spec (references shared owners) -> dev-frontend
   -> Design System Spec (updates the existing shared contract) -> affected Feature Specs
-  -> ops-browser or ops-client -> repo-audit -> repo-review -> repo-delivery
+  -> the browser operator or the desktop client operator -> repo-audit -> repo-review -> repo-delivery
 ```
 
 A task with an already selected visual source may start directly with `ui-spec`. A
@@ -54,8 +54,8 @@ same slice ID as related product facts, and never add another shared visual auth
   accepted consumer. Keep token values in their declared source; the host adapter
   owns its own storage, traversal, and receipt protocol. Preserve a consumer's required
   Google-format or completeness contract rather than silently omitting its evidence.
-- `ops-browser`: target URL, viewport/state matrix, exact assertions, console/network expectations, and screenshot paths after implementation.
-- `ops-client`: launch command, expected app/window identity, target size, fixture, assertions, and screenshot path after implementation.
+- The browser operator: target URL, viewport/state matrix, exact assertions, console/network expectations, and screenshot paths after implementation.
+- The desktop client operator: launch command, expected app/window identity, target size, fixture, assertions, and screenshot path after implementation.
 - Product Design: only when no visual source is selected or the user requests new visual alternatives, image generation, critique, or prototype exploration.
 - `ask-ai`: frozen candidate-spec and complete-prompt paths/hashes, named external
   recipient, allowed inputs, output contract, and explicit one-send boundary.

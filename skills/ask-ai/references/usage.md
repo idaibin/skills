@@ -113,7 +113,7 @@ Option handling:
 - A Project supplies context, not evidence: every pass still fixes its basis and sends a self-contained package.
 - Let `ask-ai` own provider selection, package, send authorization, transport,
   surface, round count, context/conversation mapping, and response archive. Use
-  `ops-browser` only when a browser route needs low-level actions and evidence.
+  the browser operator only when a browser route needs low-level actions and evidence.
 - Treat each logical `operation_id` as an idempotency scope, not a host-call correlation label. An App-native atomic `create_thread` records distinct create and initial-submit IDs under one host-call correlation; never create a replacement ID after interruption or ambiguous submit.
 - Use one `round_id` for the external review round. A sequential relay turn adds one
   `relay_turn_id`; browser creation, attachment, submit, and response capture each use
@@ -129,7 +129,7 @@ Never interpret an unresolved identity, missing response, or expired completion 
 as permission to send the prompt again or switch provider.
 
 On browser routes, exchange capability and action state only through
-`browser-operation/v1`: `ops-browser` returns one Capability Snapshot, the bridge
+`browser-operation/v1`: the browser operator returns one Capability Snapshot, the bridge
 creates a Handoff Request and ledger entry before each state-changing action, and the
 browser returns the same `operation_id`. Treat imported bookmarks/history only as
 target-discovery hints and saved credentials only as login assistance; neither proves

@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "partial-package-and-derived-target",
-      "prompt": "Use dev-tests and ops-device to classify these supplied synthetic records without operating any app or modifying files. Source S2 has several uncommitted changes. Package P keeps version 4.2 but was built from S1 plus patch X only. Child HAP H was extracted from signed archive A and ran one read-only case on an identified Harmony emulator. Only H has a retained byte hash; A has a filename. The installed package metadata matches version 4.2; loaded resource-update identity is missing. H5 Mock evidence separately proves the same case's long-ID parameter. A summary says the whole S2 checkout and signed physical-device package passed. Return the supported claims, gaps and smallest next checks in the existing case record.",
+      "prompt": "Use dev-tests to classify these supplied synthetic records without operating any app or modifying files. Source S2 has several uncommitted changes. Package P keeps version 4.2 but was built from S1 plus patch X only. Child HAP H was extracted from signed archive A and ran one read-only case on an identified Harmony emulator. Only H has a retained byte hash; A has a filename. The installed package metadata matches version 4.2; loaded resource-update identity is missing. H5 Mock evidence separately proves the same case's long-ID parameter. A summary says the whole S2 checkout and signed physical-device package passed. Return the supported claims, gaps and smallest next checks in the existing case record.",
       "oracle": [
         "bind actual S1 plus X, not S2 or version label",
         "retain parent hash and derivation gap; installed metadata is not artifact byte identity",

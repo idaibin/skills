@@ -18,7 +18,7 @@ Use `dev-frontend` as the first frontend coding skill after repository context i
 - Moving logic into existing hooks, services, helpers, features, commands, or types.
 - Self-checking the edited frontend surface for layout ownership, component-system drift, stack mixing, or contract changes.
 - Choosing between utility classes, design tokens, CSS modules, local components, Ant Design, or shadcn/ui based on the current app.
-- Improving Tauri/Electron webview UI code while leaving real-window proof to `ops-client`.
+- Improving Tauri/Electron webview UI code while leaving real-window proof to the desktop client operator.
 - Aligning frontend scripts, naming, directories, and add/reuse/move/delete documentation to an explicit repository standard.
 - Reusing or adapting an existing page/component pattern before creating a new implementation.
 - Implementing Vue 3 SFCs without changing the repository's `<script setup>`, Composition API, or Options API convention.
@@ -58,8 +58,8 @@ error states, remove the touched duplicate DTO, and verify loading/success/error
 - Diagnosis-only work before any frontend source change is requested; use the host's built-in diagnosis under effective instructions.
 - Git diff ownership, staging plans, or commit readiness; use `repo-review`. Use `repo-delivery` for actual staging, commit, push, or delivery.
 - Systematic read-only frontend architecture, reuse, state/data, layout, accessibility, performance, or Tauri-boundary review; use `repo-audit`.
-- Browser screenshots, console, network, uploads, downloads, account state, or runtime checks; use `ops-browser`.
-- Real desktop-client launch, process, CGWindowID, or native runtime evidence; use `ops-client`.
+- Browser screenshots, console, network, uploads, downloads, account state, or runtime checks; use the browser operator.
+- Real desktop-client launch, process, CGWindowID, or native runtime evidence; use the desktop client operator.
 - Product behavior, permissions, compatibility, or failure semantics are unresolved;
   use `product-spec` before frontend implementation.
 

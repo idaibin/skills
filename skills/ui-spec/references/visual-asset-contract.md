@@ -99,7 +99,7 @@ such as `variant`, `density`, `motion`, and an asset identity/reference. It also
 
 `dev-frontend` reuses the declared component/style/animation owners, preserves the
 contracted safe area, and reports measured performance rather than promising it from
-format choice. `ops-browser` or `ops-client` supplies authorized runtime evidence.
+format choice. The browser operator or the desktop client operator supplies authorized runtime evidence.
 
 ## Target-Surface Acceptance
 

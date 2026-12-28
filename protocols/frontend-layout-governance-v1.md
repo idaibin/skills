@@ -118,7 +118,7 @@ disabled conditions, applicable mobile size, and expected observable result. Mar
 inapplicable fields rather than inventing requirements or project-specific values.
 
 `ui-spec` owns expected behavior in the existing UI contract; `dev-frontend` maps the
-changed cases to implementation and focused checks; `ops-browser` or `ops-client`
+changed cases to implementation and focused checks; the browser operator or the desktop client operator
 provides runtime evidence and `repo-audit` checks that evidence. This is not a new
 schema, viewport matrix, approval gate, or reason to reapprove an accepted contract.
 Keep business semantics and concrete dimensions in project documents.

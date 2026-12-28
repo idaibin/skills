@@ -34,21 +34,18 @@ PROTOCOLS = {
         Path("skills/dev-frontend/references/frontend-visual-evidence.md"),
         Path("skills/repo-audit/references/frontend-visual-evidence.md"),
         Path("skills/repo-review/references/frontend-visual-evidence.md"),
-        Path("skills/ops-browser/references/frontend-visual-evidence.md"),
     ),
     Path("protocols/frontend-visual-evidence-v1.schema.json"): (
         Path("skills/ui-spec/assets/frontend-visual-evidence.schema.json"),
         Path("skills/dev-frontend/assets/frontend-visual-evidence.schema.json"),
         Path("skills/repo-audit/assets/frontend-visual-evidence.schema.json"),
         Path("skills/repo-review/assets/frontend-visual-evidence.schema.json"),
-        Path("skills/ops-browser/assets/frontend-visual-evidence.schema.json"),
     ),
     Path("scripts/validate-frontend-visual-evidence.py"): (
         Path("skills/ui-spec/scripts/validate-frontend-visual-evidence.py"),
         Path("skills/dev-frontend/scripts/validate-frontend-visual-evidence.py"),
         Path("skills/repo-audit/scripts/validate-frontend-visual-evidence.py"),
         Path("skills/repo-review/scripts/validate-frontend-visual-evidence.py"),
-        Path("skills/ops-browser/scripts/validate-frontend-visual-evidence.py"),
     ),
     Path("protocols/frontend-layout-governance-v1.md"): (
         Path("skills/ui-spec/references/frontend-layout-governance.md"),
@@ -66,7 +63,6 @@ PROTOCOLS = {
     ),
     Path("protocols/browser-operation-v1.md"): (
         Path("skills/ask-ai/references/browser-operation-protocol.md"),
-        Path("skills/ops-browser/references/browser-operation-protocol.md"),
     ),
     Path("protocols/app-native-thread-operation-v3.md"): (
         Path("skills/ask-ai/references/app-native-thread-protocol.md"),

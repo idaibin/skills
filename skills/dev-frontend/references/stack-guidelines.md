@@ -94,5 +94,5 @@ Use these guidelines only after verifying the project actually uses the relevant
 - Treat Tauri/Electron frontend code as UI code plus a native boundary.
 - Keep shell, file, platform, and process access inside established IPC, command, or platform helper layers.
 - Validate inputs before invoking native commands and show native command errors in the UI.
-- Use `ops-client` for process, launch-command, CGWindowID, and real-window evidence.
+- Use the desktop client operator for process, launch-command, CGWindowID, and real-window evidence.
 - Treat frontend files and `src-tauri` as separate ownership boundaries; use `dev-rust` for Rust shell/backend changes.
