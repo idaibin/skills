@@ -17,8 +17,8 @@ tool does not establish task ownership, authorization, or app acceptance.
 | Request condition | Read | Result |
 | --- | --- | --- |
 | Any mobile device operation | [usage](references/usage.md) | Target, authority, capability and evidence boundary |
-| Android Emulator or other virtual device | [simulator operations](references/simulator-operations.md) | Guest-bound controls and qualified host/guest result |
-| Physical Android or iOS device | [physical devices](references/physical-devices.md) | Bound device/app operation with direct postcondition |
+| Android, iOS, HarmonyOS or other virtual device | [simulator operations](references/simulator-operations.md) | Guest-bound controls and qualified host/guest result |
+| Physical mobile device | [physical devices](references/physical-devices.md) | Bound device/app operation with direct postcondition |
 | Android collection, guarded device plan or short recording | [Android runner](references/android-debug-runner.md) | Explicit serial and bounded device evidence; no quiet-lifecycle certification |
 | Physical-phone app/store handoff diagnosis | [phone debugging](references/phone-debugging.md) | Device action and observed destination, separate from page acceptance |
 | Native base, resource bundle or plugin/runtime drift | [hybrid runtime debugging](references/hybrid-mobile-debugging.md) | Layered artifact/runtime evidence without implicit install or transport |
@@ -43,7 +43,9 @@ tool does not establish task ownership, authorization, or app acceptance.
 - Device control does not grant browser-session control, source edits, installation,
   account changes, external writes, or destructive cleanup. Route browser-page
   inspection to `ops-browser` with the bound device context; preserve this Skill's
-  ownership of app container, device and guest state.
+  ownership of mobile app containers, including embedded WebViews. Desktop
+  WebViews belong to `ops-client`. The caller owns the acceptance criteria and
+  final verdict. Return device observations against its existing cases.
 
 ## Output Map
 

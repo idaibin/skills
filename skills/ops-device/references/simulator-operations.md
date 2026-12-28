@@ -1,7 +1,6 @@
 # Simulator Operations
 
-Use for mobile apps inside an emulator or simulator. Select the guest-device control
-channel before desktop-window automation. Android Emulator headless mode uses the
+Use for mobile apps inside an emulator or simulator. Use the [background and focus contract](#background-and-focus-contract) for the entire lifecycle. Android Emulator headless mode uses the
 official emulator with no host window and ADB for guest operations; it is not a
 separate product or proof of physical-device, vendor-ROM or long-duration coverage.
 
@@ -61,7 +60,7 @@ Builds belong to separately authorized artifact production, not an implicit test
 
 ## Background and focus contract
 
-When background-only testing is requested, distinguish three independent claims:
+Default to device-bound background control from startup through cleanup. Prefer routes that continue under [host lock](#host-lock-and-sleep). Host foreground use requires explicit permission. For evidence, distinguish three independent claims:
 no emulator window is shown, device actions do not use host mouse/keyboard input,
 and the complete observed lifecycle preserves the user's foreground and focus.
 A CLI, guest screenshot, hidden window or successful test alone proves none of the

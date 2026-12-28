@@ -38,10 +38,9 @@ already valid task authority without asking again at a Skill handoff. Do not ope
 another task's active device, change shared tooling, or bypass a refusal by changing
 adapter.
 
-For a background-only request, read the [background and focus contract](simulator-operations.md#background-and-focus-contract)
-before launch or recovery. Keep headless display, host-input independence and full
-lifecycle focus preservation separate; an unqualified platform stops only its own
-quiet-dependent operations, not the other independently qualified targets.
+Apply the host's background and lock constraints when selecting any adapter.
+For every virtual device, apply the [background and focus contract](simulator-operations.md#background-and-focus-contract)
+before launch, attachment or recovery. Guest input must stay bound to the selected device.
 
 ## Operation and evidence loop
 

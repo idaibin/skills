@@ -30,7 +30,7 @@ background safety, or action authorization.
 | User local Chrome | The task requires an existing login, extension, download context, exact tab, or native group | Require a connected Chrome extension and direct foreground-safety evidence. |
 | Isolated managed browser | Repeatable isolation matters and user-profile state is unnecessary | It does not inherit user state or native groups. |
 
-An explicit current-request surface wins. Otherwise apply the configured default.
+Honor the requested surface and state. Among eligible routes prefer background control and result readback that remain available while locked, then apply the configured default. Never infer lock support from a browser name or a background tab.
 Authentication on one surface never transfers to another. A local preference does not
 authorize application activation, tab selection, GUI input, Profile creation, or
 browser launch. If the selected Chrome extension route is unavailable, stop or use only
