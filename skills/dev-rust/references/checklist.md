@@ -191,4 +191,4 @@ binary, migration, or shared surface, check:
 - When an applicable Porting/parity or Unsafe/FFI question benefits from a
   source-derived challenge, load `references/bun-production-patterns.md`; do not
   make it a mandatory gate or copy Bun-specific toolchain and architecture choices.
-- Route final dirty-tree ownership and commit grouping to `repo-review`.
+- Route final dirty-tree ownership and commit grouping to the review profile.

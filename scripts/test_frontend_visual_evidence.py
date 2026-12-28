@@ -601,7 +601,7 @@ class FrontendVisualEvidenceTests(unittest.TestCase):
                 VALIDATOR.validate_artifact(report_path, SCHEMA_PATH, approved_spec=basis_path)
             validate(artifact)
             # Exercise the packaged public entry, not only the internal validator.
-            packaged = ROOT / "skills" / "repo-review" / "scripts" / SCRIPT.name
+            packaged = ROOT / "skills" / "dev-frontend" / "scripts" / SCRIPT.name
             command = [sys.executable, str(packaged), str(report_path)]
             good = subprocess.run(command + ["--approved-spec", str(basis_path)],
                                   capture_output=True, text=True, check=False)

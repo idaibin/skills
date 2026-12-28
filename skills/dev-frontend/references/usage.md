@@ -56,8 +56,8 @@ error states, remove the touched duplicate DTO, and verify loading/success/error
 - Cross-repository or repository-wide asset/relationship graph queries; use `repo-map`. For a task-local fix with known source, the current `dev-frontend` owner discovers `package.json` test/lint commands directly.
 - Large future planning before implementation; use the host's built-in planning.
 - Diagnosis-only work before any frontend source change is requested; use the host's built-in diagnosis under effective instructions.
-- Git diff ownership, staging plans, or commit readiness; use `repo-review`. Use `repo-delivery` for actual staging, commit, push, or delivery.
-- Systematic read-only frontend architecture, reuse, state/data, layout, accessibility, performance, or Tauri-boundary review; use `repo-audit`.
+- Git diff ownership, staging plans, or commit readiness; use the review profile. Use the Git delivery profile for actual staging, commit, push, or delivery.
+- Systematic read-only frontend architecture, reuse, state/data, layout, accessibility, performance, or Tauri-boundary review; use the audit profile.
 - Browser screenshots, console, network, uploads, downloads, account state, or runtime checks; use the browser operator.
 - Real desktop-client launch, process, CGWindowID, or native runtime evidence; use the desktop client operator.
 - Product behavior, permissions, compatibility, or failure semantics are unresolved;

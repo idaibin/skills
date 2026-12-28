@@ -6,12 +6,20 @@ and output.
 
 ## Current Owners
 
+The catalog lists installable Skills under `packages`. Search also returns three
+`external_profiles` supplied by [Forgeway](https://github.com/idaibin/forgeway).
+`repository-audit` inspects existing code, `change-review` assesses fixed changes,
+and `git-delivery` handles authorized Git actions. These routing names identify
+profiles within one installation. They do not grant permissions or prove that
+a profile is installed. The capability contract's `package` field references the
+declared routing owner in either collection.
+
 This table is the human navigation view. `skills-index.json` v3 is the
 machine-readable Capability Registry authority: `packages[]` owns routing and maximum
 mutation boundaries, while `capabilities[]` provides stable IDs/versions and typed
 input/output, precondition, failure, evidence, and runtime adapter contracts. Portable
 activation remains in each `SKILL.md` description. A composed owner
-plan never transfers authorization: for example, `dev-frontend -> repo-delivery`
+plan never transfers authorization: for example, `dev-frontend -> git-delivery`
 means implementation finishes before separately authorized Git delivery.
 
 Capability selection is not permission. Runtime must intersect the explicit user scope,
@@ -31,13 +39,13 @@ identity, installed adapters, or completed evidence.
 | `ui-spec` | traceable selected-source UI specification, source/current/target deltas, with project-declared shared design/token/component owners and per-slice Feature Specs | specification artifacts only |
 | `dev-tests` | risk-based coverage, authorized functional acceptance, correlated API/UI/business evidence and existing checks | scoped test artifacts; no source/test implementation, browser/client mechanics or Git |
 | `to-task` | durable task-ledger creation and reconciliation from accepted contracts, findings, and evidence | named task artifact only |
-| `repo-review` | current Worktree/index or fixed revision review, including conditional selected-source visual completion and documentation-authority review | read-only |
+| `change-review` | current Worktree/index or fixed revision review, including conditional selected-source visual completion and documentation-authority review | read-only |
 | `dev-frontend` | requested frontend implementation and project-native UI guidance, plus selected-source mapping and risk-matched visual closure | source files |
 | `dev-typescript` | requested non-browser TypeScript/JavaScript implementation for Node.js, Bun, or Deno | source files |
 | `dev-java` | requested Java/Spring implementation and migration | source files |
 | `dev-rust` | requested Rust implementation | source files |
-| `repo-audit` | bounded existing frontend, Java, and Rust audit profiles, including selected-source visual fidelity | read-only |
-| `repo-delivery` | authorized execution-durability commits plus final history normalization, review-branch publication, integration, push, and cleanup | Git |
+| `repository-audit` | bounded existing frontend, Java, and Rust audit profiles, including selected-source visual fidelity | read-only |
+| `git-delivery` | authorized execution-durability commits plus final history normalization, review-branch publication, integration, push, and cleanup | Git |
 | `ask-ai` | local request packages and authorized named external-AI collaboration | local artifact or authorized external action |
 | `human-writing` | source-grounded drafting, rewriting, diagnosis, and adaptation | requested writing output |
 
@@ -77,8 +85,8 @@ reachability and semantics; owner Skills apply the stage meaning:
 
 | Owner | Quality question |
 | --- | --- |
-| `repo-review` | Did the fixed basis introduce, expand, expose, or directly depend on the issue? |
-| `repo-audit` | What currently exists inside the declared language profile and path scope? |
+| `change-review` | Did the fixed basis introduce, expand, expose, or directly depend on the issue? |
+| `repository-audit` | What currently exists inside the declared language profile and path scope? |
 | `dev-frontend` / `dev-typescript` / `dev-java` / `dev-rust` | How does the authorized change avoid the issue and remove only what it makes obsolete? |
 
 Duplication, dead/unused code, over-design, pass-through layers, and hidden
@@ -86,7 +94,7 @@ coupling are findings only after reachability, concrete impact, precise owner,
 stage attribution, and falsifiable verification are established. React, Vue,
 Vite/Rolldown, Java/Spring/Maven/Gradle, Rust/Clippy, async, FFI, and similar details stay in their domain
 profiles. They do not create a new public Skill or an unconstrained whole-repo
-scan inside `repo-review`.
+scan inside `change-review`.
 
 ## Composition
 
@@ -103,7 +111,7 @@ it neither grants new permissions nor makes the whole requested outcome complete
 Illustrative owner handoffs, not a waterfall or a required sequence:
 
 ```text
-repo-map -> domain-modeling/product-spec -> api-spec/ui-spec -> to-task -> dev-* -> dev-tests -> repo-review -> repo-delivery
+repo-map -> domain-modeling/product-spec -> api-spec/ui-spec -> to-task -> dev-* -> dev-tests -> change-review -> git-delivery
 ```
 
 `dev-tests` also participates during product/UI design and implementation: early risk,
@@ -140,7 +148,7 @@ geometry merely because the prototype displays them.
 
 For a large task, exact per-action authority or one bounded task-level commit plan may
 temporarily hand completed semantic slices, targeted fixups, or permitted exceptional
-safety checkpoints from the implementation owner to `repo-delivery` before final
+safety checkpoints from the implementation owner to `git-delivery` before final
 review. Matching plan events do not require repeated confirmation. This preserves work
 but does not transfer implementation ownership or imply review, merge, release, push,
 or remote-backup status. Completed branch history is normalized only with separate
@@ -149,7 +157,7 @@ before final integration.
 
 When an explicitly authorized external review needs a GitHub repository URL, branch,
 and immutable SHA, `ask-ai` may hand a locally reviewed basis to
-`repo-delivery` for review publication. This exception is limited to a verified
+`git-delivery` for review publication. This exception is limited to a verified
 GitHub-backed non-default, non-protected branch and separately authorized commit and
 push actions. Without those conditions, the external-review owner supplies only the
 necessary files or review package. Review publication never creates a pull request,
@@ -162,21 +170,21 @@ implementation; compose `dev-tests` when a separate layered acceptance result is
 Listing the capability does not certify any project or unobserved runtime layer.
 
 This is not mandatory ceremony. A known non-browser TypeScript/JavaScript, Java, or Rust implementation can start directly
-with `dev-typescript`, `dev-java`, or `dev-rust`. `repo-review` evaluates correctness, security, performance, and
+with `dev-typescript`, `dev-java`, or `dev-rust`. `change-review` evaluates correctness, security, performance, and
 maintainability together on its selected basis. Security risk does not create a new
 catalog Skill or mandatory external dependency.
 
 For security-sensitive review, keep three levels distinct:
 
-- ordinary change review stays inside `repo-review`;
-- `repo-audit` supplies bounded domain evidence only when its language/framework
+- ordinary change review stays inside `change-review`;
+- `repository-audit` supplies bounded domain evidence only when its language/framework
   semantics are independently necessary;
 - a security-only Git-backed review, vulnerability scan, complete security coverage,
   attack-path analysis, or PoC validation uses an available host security provider.
 
 The provider owns scan execution and its native artifacts; do not embed or partially
-recreate that workflow inside `repo-review`. When a broader review consumes a completed
-provider result, `repo-review` verifies its basis, maps evidence status, deduplicates
+recreate that workflow inside `change-review`. When a broader review consumes a completed
+provider result, `change-review` verifies its basis, maps evidence status, deduplicates
 findings, and owns only the broader review's P0-P3 readiness verdict. Provider absence
 or an unrun dynamic check is a named proof gap, not permission to claim equivalent
 coverage.
@@ -193,15 +201,15 @@ that format is explicitly adopted, and `ui-spec-design-completeness/1` plus its 
 approval binding only when that additional policy or an established consumer requires
 it. Preserve those requirements for adopted projects. Actual theme/token sources own
 values and references; component source/types own public APIs. A
-Component/Layout `repo-audit` frontend profile may trace that contract to adapters,
-components/consumers, and runtime evidence. `repo-review` keeps the sole
+Component/Layout `repository-audit` frontend profile may trace that contract to adapters,
+components/consumers, and runtime evidence. `change-review` keeps the sole
 change-basis gateway and adds this check only for visual or UI-contract changes.
 
 For authoritative documentation rebuilds, `product-spec` and `ui-spec` write only
 their owned current terminal contracts. `repo-map` may index those authorities but
 never authors repository guidance or product/design contracts. Git retains formal history;
 verified ignored `.codex/` locations own task reviews, handoffs, captures, comparison
-passes, and environment snapshots. `repo-review` activates its conditional
+passes, and environment snapshots. `change-review` activates its conditional
 Documentation Authority Review to verify index/link/deletion closure, authority
 separation, structured-artifact lifecycle, source-owner/runtime-identity separation,
 and absence of Skill-development reports from the product repository.

@@ -23,7 +23,7 @@ Use `domain-modeling` when shared business vocabulary, meaning, rules, lifecycle
 ```text
 domain-modeling (only when shared meaning/rules are unresolved)
   -> product-spec or host planning
-  -> dev-* -> repo-review -> repo-delivery
+  -> dev-* -> the review profile -> the Git delivery profile
 ```
 
 Do not invoke `repo-map` or every lifecycle step ceremonially. A clear feature or technical change may start at its direct owner.

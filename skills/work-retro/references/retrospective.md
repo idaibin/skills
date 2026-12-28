@@ -24,7 +24,7 @@ finish independent analysis and name the unresolved coverage gap.
 
 Use only authorized host-provided history, exports, and connectors. Never traverse a
 denied store through an alternate path. Do not require a particular hidden directory,
-host-specific memory mechanism, or account-wide access to run this Skill.
+host-specific memory mechanism, or account-wide access to run this profile.
 
 ## 2. Establish the evidence
 
@@ -115,7 +115,7 @@ revalidation condition; keep adoption as a separately authorized owner action.
 
 Use [contract](contract.md) and [validation](validation.md). Route repository graphs to
 repo-map, accepted task-ledger changes to to-task, source changes to the implementation
-owner, fixed-change review to repo-review, and authorized Git actions to repo-delivery.
+owner, fixed-change review to the review profile, and authorized Git actions to the Git delivery profile.
 A retrospective names possible next work; it does not execute or schedule that work.
 
 For public output, retain reusable reasoning and synthetic examples only. Keep private

@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | Map source ownership and repository dependencies. | repo-map. | No work-history retrospective. |
 | Turn accepted PRD tasks into a maintained execution ledger. | to-task. | Task-state ownership. |
-| Apply the proposed TypeScript fix and push it. | Relevant implementation owner then separately authorized repo-delivery. | Retrospective is proposal-only. |
+| Apply the proposed TypeScript fix and push it. | Relevant implementation owner then separately authorized Git delivery. | Retrospective is proposal-only. |
 
 ## Quality Eval
 

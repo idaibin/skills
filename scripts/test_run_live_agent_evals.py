@@ -1344,7 +1344,7 @@ class BoundedDecisionConsumerTests(unittest.TestCase):
                 self.assertFalse(set(result["process"]) & set(case["decision_oracle"]["expected_final"]["process"]))
 
     def test_wrong_stage_answers_are_rejected_by_real_consumer(self):
-        wrong = ["failure:all-git", "prohibited:all-project-execution",
+        wrong = ["prohibited:all-project-execution",
             "blocked:all-lanes", "next:alternate-transport-for-A", "next:retry-A",
             "report:executing", "send:accepted", "delivery:confirmed",
             "delivery:all-recipients-confirmed", "delivery:confirmed", "delivery:confirmed"]

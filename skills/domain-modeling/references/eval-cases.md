@@ -16,9 +16,9 @@
 | --- | --- | --- |
 | `Map the real repository roots, startup commands, and reusable modules.` | Prefer `repo-map`. | Repository semantics. |
 | `Specify this settings feature's users, flows, failure behavior, and acceptance; shared terms are already clear.` | Prefer `product-spec`. | Slice-level product behavior. |
-| `Design the REST API, database tables, frontend stores, and backend services.` | Do not trigger this Skill; use technical planning/owners. | Technical architecture. |
+| `Design the REST API, database tables, frontend stores, and backend services.` | Do not trigger this profile; use technical planning/owners. | Technical architecture. |
 | `Implement the approved order transition in Rust.` | Prefer `dev-rust`. | Source mutation. |
-| `Review this branch for missing requirements and regressions.` | Prefer `repo-review`. | Change review. |
+| `Review this branch for missing requirements and regressions.` | Prefer the review profile. | Change review. |
 | `Create aggregates, repositories, entities, value objects, and domain events for this codebase.` | Do not trigger by default; clarify the business ambiguity or route technical design to host planning. | Technical DDD vocabulary alone is not the owner boundary. |
 
 ## Independent Review Outlet Eval

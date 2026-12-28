@@ -64,8 +64,8 @@ Use [case-oracle checks](references/coverage.md#checking-the-case-itself) for ne
 - Scope captures to assertions and estimate growth before scaling. Follow the
   [test record](references/test-record.md) for retained proof and host-managed scratch.
 - Produce test evidence, not a competing task ledger or a release verdict. `to-task`
-  owns durable work reconciliation, `repo-review` the fixed-basis review, and
-  `repo-delivery` separately authorized Git actions. No deployment, installation,
+  owns durable work reconciliation, the review profile the fixed-basis review, and
+  the Git delivery profile separately authorized Git actions. No deployment, installation,
   publication, production load, or implicit promotion follows from testing.
 
 - Consolidate delegated case results into the frozen inventory before selecting more

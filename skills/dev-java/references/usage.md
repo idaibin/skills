@@ -24,12 +24,12 @@
 
 - `Map all Maven/Gradle roots and dependencies.` Use `repo-map`.
 - `Why did this one test start failing?` Use the host diagnosis flow until a fix is authorized.
-- `Audit current Spring Security and transaction risks without edits.` Use `repo-audit`.
-- `Review this Worktree or commit.` Use `repo-review`.
+- `Audit current Spring Security and transaction risks without edits.` Use the audit profile.
+- `Review this Worktree or commit.` Use the review profile.
 - `Implement this Kotlin/Scala/Groovy service.` Use the matching host capability; this
   Skill does not claim non-Java JVM language ownership.
 - `Scan the repository for exploitable vulnerabilities.` Use a security workflow.
-- `Commit and push these changes.` Use `repo-delivery` after review.
+- `Commit and push these changes.` Use the Git delivery profile after review.
 
 ## Overlay Examples
 

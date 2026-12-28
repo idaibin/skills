@@ -574,7 +574,7 @@ def ask_ai_authority_errors(package: Path) -> list[str]:
                 "Review and research default to no persistent mutation",
                 "matching implementation owner",
                 "source write authority belongs to the implementation",
-                "repo-delivery",
+                "the Git delivery profile",
             ),
         ),
         "references/provider-cli.md": (
@@ -585,7 +585,7 @@ def ask_ai_authority_errors(package: Path) -> list[str]:
                 "CLI provider presence",
                 "not authorize source writes",
                 "matching implementation owner",
-                "repo-delivery",
+                "the Git delivery profile",
             ),
         ),
         "references/eval-cases.md": (
@@ -1385,15 +1385,17 @@ def skill_index_errors(root: Path, names: set[str]) -> list[str]:
     if schema_errors:
         return errors
 
-    entries = payload["packages"]
+    packages = payload["packages"]
+    profiles = payload.get("external_profiles", [])
+    entries = packages + profiles
     errors.extend(skill_contract_errors(entries))
     indexed_names = [entry["name"] for entry in entries]
     if len(indexed_names) != len(set(indexed_names)):
         errors.append("skills-index.json: duplicate Skill names")
-    if set(indexed_names) != names:
+    if {entry["name"] for entry in packages} != names:
         errors.append(
             "skills-index.json package set differs: "
-            f"expected {sorted(names)}, found {sorted(set(indexed_names))}"
+            f"expected {sorted(names)}, found {sorted(entry['name'] for entry in packages)}"
         )
 
     errors.extend(capability_contract_errors(payload, entries))
@@ -1425,7 +1427,7 @@ def skill_index_errors(root: Path, names: set[str]) -> list[str]:
         related = set(entry["related"])
         if name in related:
             errors.append(f"skills-index.json: {name} cannot relate to itself")
-        unknown_related = related - names
+        unknown_related = related - set(indexed_names)
         if unknown_related:
             errors.append(
                 f"skills-index.json: {name} references unknown related Skills "
@@ -1456,7 +1458,7 @@ def skill_index_errors(root: Path, names: set[str]) -> list[str]:
             f"expected {sorted(grouped_by_title)}, found {sorted(category_titles.values())}"
         )
     for category, title in category_titles.items():
-        expected = {entry["name"] for entry in entries if entry["category"] == category}
+        expected = {entry["name"] for entry in packages if entry["category"] == category}
         found = grouped_by_title.get(title)
         if found is not None and found != expected:
             errors.append(

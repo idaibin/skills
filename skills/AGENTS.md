@@ -27,7 +27,7 @@ effective repository instructions.
   that provider documents a real machine-readable contract that this catalog ships.
 - Do not put installation, update, changelog, or repository-maintenance guidance in
   published packages.
-- Preserve unrelated changes and keep Git mutation in `repo-delivery`.
+- Preserve unrelated changes and keep Git mutation in the Git delivery profile.
 
 Shared package protocols are authored under `protocols/` and synchronized with
 `python3 scripts/sync-shared-protocols.py`; do not hand-edit generated copies.

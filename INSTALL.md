@@ -2,7 +2,7 @@
 
 Use the standard `skills` CLI with the published catalog `idaibin/skills`.
 
-For browser, desktop-client or mobile-device operations, see
+For repository audit, change review, Git delivery, or browser, client and device operations, see
 [Forgeway](https://github.com/idaibin/forgeway). Verify the installed Forgeway
 entry and the needed profile before removing any previous standalone installation.
 Keep existing browser settings. Installing `ask-ai` alone does not require Forgeway.
@@ -23,14 +23,11 @@ domain-modeling
 product-spec
 api-spec
 to-task
-repo-review
-repo-delivery
 ui-spec
 dev-frontend
 dev-typescript
 dev-java
 dev-rust
-repo-audit
 ask-ai
 human-writing
 ```
@@ -53,14 +50,11 @@ The publishable source directories are:
 - `skills/product-spec`
 - `skills/api-spec`
 - `skills/to-task`
-- `skills/repo-review`
-- `skills/repo-delivery`
 - `skills/ui-spec`
 - `skills/dev-frontend`
 - `skills/dev-typescript`
 - `skills/dev-java`
 - `skills/dev-rust`
-- `skills/repo-audit`
 - `skills/ask-ai`
 - `skills/human-writing`
 
@@ -86,7 +80,7 @@ Install selected Skills into the current project for Codex:
 
 ```bash
 npx skills@latest add idaibin/skills \
-  --skill repo-map repo-review \
+  --skill repo-map \
   --agent codex
 ```
 
@@ -94,7 +88,7 @@ Install selected Skills globally for Codex and Claude Code:
 
 ```bash
 npx skills@latest add idaibin/skills \
-  --skill repo-map domain-modeling product-spec to-task repo-review repo-delivery \
+  --skill repo-map domain-modeling product-spec to-task \
   --global --agent codex claude-code
 ```
 
@@ -102,7 +96,7 @@ Install one Skill globally:
 
 ```bash
 npx skills@latest add idaibin/skills \
-  --skill repo-audit \
+  --skill repo-map \
   --global --agent codex
 ```
 
@@ -120,7 +114,7 @@ Core read-only repository work:
 
 ```bash
 npx skills@latest add idaibin/skills \
-  --skill repo-map domain-modeling repo-review
+  --skill repo-map domain-modeling
 ```
 
 Product definition:
@@ -132,7 +126,7 @@ npx skills@latest add idaibin/skills --skill product-spec to-task
 API contract design and implementation:
 
 ```bash
-npx skills@latest add idaibin/skills --skill api-spec dev-java repo-review
+npx skills@latest add idaibin/skills --skill api-spec dev-java
 ```
 
 Choose the implementation owner for the target stack. `api-spec` owns the contract,
@@ -146,19 +140,19 @@ Frontend specification and implementation:
 
 ```bash
 npx skills@latest add idaibin/skills \
-  --skill ui-spec dev-frontend repo-audit repo-review
+  --skill ui-spec dev-frontend
 ```
 
 This set covers the shared `frontend-visual-evidence/v1` handoff: `ui-spec` owns
 traceable targets, `dev-frontend` owns implementation and runtime comparison closure,
-The browser operator owns capture/computed evidence, `repo-audit` owns current-surface
-findings, and `repo-review` owns fixed-basis completion review.
+The browser operator owns capture/computed evidence, `repository-audit` owns current-surface
+findings, and `change-review` owns fixed-basis completion review.
 
 TypeScript service, CLI, worker, or engineering-tool implementation:
 
 ```bash
 npx skills@latest add idaibin/skills \
-  --skill dev-typescript repo-review
+  --skill dev-typescript
 ```
 
 Node.js, Bun, and Deno are runtime profiles inside `dev-typescript`, not separate packages.
@@ -167,14 +161,14 @@ Rust implementation and audit:
 
 ```bash
 npx skills@latest add idaibin/skills \
-  --skill dev-rust repo-audit repo-review
+  --skill dev-rust
 ```
 
 Java implementation and audit:
 
 ```bash
 npx skills@latest add idaibin/skills \
-  --skill dev-java repo-audit repo-review
+  --skill dev-java
 ```
 
 These are documentation shortcuts, not custom CLI bundles or quality claims.
@@ -182,7 +176,7 @@ These are documentation shortcuts, not custom CLI bundles or quality claims.
 ## Use Without Installing
 
 ```bash
-npx skills@latest use idaibin/skills@repo-audit
+npx skills@latest use idaibin/skills@repo-map
 ```
 
 ## Inspect, Update, and Remove
@@ -192,7 +186,7 @@ npx skills list
 npx skills list --global
 npx skills update --project
 npx skills update --global
-npx skills remove repo-audit --global --agent codex
+npx skills remove repo-map --global --agent codex
 ```
 
 Updates depend on source metadata recorded by `skills add`. Manually copied

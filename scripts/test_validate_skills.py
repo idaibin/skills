@@ -461,7 +461,7 @@ class ValidatorTests(unittest.TestCase):
 
     def test_repo_delivery_requires_human_conflict_selection(self) -> None:
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
-        package = next(item for item in index["packages"] if item["name"] == "repo-delivery")
+        package = next(item for item in index["external_profiles"] if item["name"] == "git-delivery")
         capability = next(
             item
             for item in index["capabilities"]
@@ -697,17 +697,9 @@ class ValidatorTests(unittest.TestCase):
         product_usage = (ROOT / "skills" / "product-spec" / "references" / "usage.md").read_text(
             encoding="utf-8"
         )
-        repo_audit = (ROOT / "skills" / "repo-audit" / "SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        repo_audit_evals = (ROOT / "skills" / "repo-audit" / "references" / "eval-cases.md").read_text(
-            encoding="utf-8"
-        )
         self.assertIn("next owner", product_spec)
         self.assertIn("matching `dev-*`", product_usage)
         self.assertNotIn("use `dev-frontend`\n  or `dev-rust`", product_spec)
-        self.assertIn("matching `dev-*` owner", repo_audit_evals)
-        self.assertNotIn("backend-only Rust", repo_audit)
 
     def test_ask_ai_app_native_relay_keeps_atomic_call_and_logical_operations_distinct(self) -> None:
         package = ROOT / "skills" / "ask-ai"
@@ -885,11 +877,9 @@ class ValidatorTests(unittest.TestCase):
         text = source.read_text(encoding="utf-8")
         for relative in (
             "skills/repo-map/references/project-grounding.md",
-            "skills/repo-review/references/project-grounding.md",
             "skills/dev-frontend/references/project-grounding.md",
             "skills/dev-java/references/project-grounding.md",
             "skills/dev-rust/references/project-grounding.md",
-            "skills/repo-audit/references/project-grounding.md",
         ):
             self.assertEqual(text, (ROOT / relative).read_text(encoding="utf-8"))
         evidence_and_status = text.split("## Evidence And Status\n", 1)[1].split(
@@ -969,11 +959,9 @@ class ValidatorTests(unittest.TestCase):
     def test_project_grounding_owner_skills_disclose_activation_and_reference(self) -> None:
         for skill in (
             "repo-map",
-            "repo-review",
             "dev-frontend",
             "dev-java",
             "dev-rust",
-            "repo-audit",
         ):
             with self.subTest(skill=skill):
                 text = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
@@ -988,12 +976,6 @@ class ValidatorTests(unittest.TestCase):
                 "Trigger Repo Map with project grounding for stable routing facts.",
                 "List the top-level directories and owning manifests; do not map runtime, data, integration, compatibility, or delivery authorities.",
                 "Keep project grounding inactive and return the bounded navigation answer.",
-            ),
-            "repo-review": (
-                "Review this fixed range that adds requirements, schema, implementation, tests, and a replacement route together.",
-                "Trigger project grounding; treat same-basis artifacts as intent and require independent compatibility/migration evidence before readiness.",
-                "Review this Markdown typo-only range; no executable contract changed.",
-                "Keep runtime, schema, integration, and migration grounding `Not applicable`; do not inflate the review.",
             ),
             "dev-frontend": (
                 "Wire this page to the real backend route; the dev proxy, production gateway context path, auth source, and loading/error/permission states differ.",
@@ -1014,28 +996,8 @@ class ValidatorTests(unittest.TestCase):
                 "Keep project-grounding risk classes `Not applicable`; do not scan deployment or consumer repositories.",
             ),
 }
-        repo_audit_expected = (
-            (
-                "Audit this Vue app's client route against the backend controller, gateway context, auth scope, production config, and failure states.",
-                "Trigger State/Data plus Build/Tooling and project grounding for the bounded provider/consumer chain.",
-                "Audit only a local CSS color token rename with no reachable API, build, runtime, or cross-repo effect.",
-                "Keep project grounding inactive and unrelated profiles out of scope.",
-            ),
-            (
-                "Audit whether this Java service's source profiles, packaged resources, startup exclusions, and target service registration resolve consistently.",
-                "Trigger Build/Migration plus project grounding; keep source, artifact, and runtime evidence distinct.",
-                "Audit this Java DTO naming only; no runtime, persistence, public contract, or cross-repo behavior is in scope.",
-                "Keep project grounding inactive; do not scan profiles, schemas, or sibling repositories.",
-            ),
-            (
-                "Audit this Rust service's packaged configuration, startup registration, durable migration compatibility, and consumer handoff.",
-                "Trigger `repo-audit` with project grounding; keep source, artifact, and runtime evidence distinct.",
-                "Audit only a private Rust naming cleanup with no reachable runtime, packaging, API, persistence, or cross-repository effect.",
-                "Keep project grounding inactive and unrelated profiles out of scope.",
-            ),
-        )
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
-        indexed = {item["name"]: item for item in index["packages"]}
+        indexed = {item["name"]: item for item in index["packages"] + index["external_profiles"]}
 
         def table_rows(section: str) -> dict[str, str]:
             rows: dict[str, str] = {}
@@ -1066,38 +1028,17 @@ class ValidatorTests(unittest.TestCase):
                 self.assertEqual(trigger_expected, trigger[trigger_prompt])
                 self.assertEqual(non_trigger_expected, non_trigger[non_trigger_prompt])
                 self.assertTrue(indexed[skill]["intents"])
-        audit_evals = (
-            ROOT / "skills" / "repo-audit" / "references" / "eval-cases.md"
-        ).read_text(encoding="utf-8")
-        audit_trigger = table_rows(
-            audit_evals.split("## Trigger Eval", 1)[1].split("## Non-Trigger Eval", 1)[0]
-        )
-        audit_non_trigger = table_rows(
-            audit_evals.split("## Non-Trigger Eval", 1)[1].split("## ", 1)[0]
-        )
-        for (
-            trigger_prompt,
-            trigger_expected,
-            non_trigger_prompt,
-            non_trigger_expected,
-        ) in repo_audit_expected:
-            with self.subTest(skill="repo-audit", prompt=trigger_prompt):
-                self.assertEqual(trigger_expected, audit_trigger[trigger_prompt])
-                self.assertEqual(
-                    non_trigger_expected, audit_non_trigger[non_trigger_prompt]
-                )
-        self.assertTrue(indexed["repo-audit"]["intents"])
 
     def test_project_grounding_index_is_owner_qualified_and_not_literal_routing(self) -> None:
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
-        indexed = {item["name"]: item for item in index["packages"]}
+        indexed = {item["name"]: item for item in index["packages"] + index["external_profiles"]}
         owners = (
             "repo-map",
-            "repo-review",
+            "change-review",
             "dev-frontend",
             "dev-java",
             "dev-rust",
-            "repo-audit",
+            "repository-audit",
         )
         for owner in owners:
             with self.subTest(owner=owner):
@@ -1108,38 +1049,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertIn("repository asset graph", indexed["repo-map"]["keywords"])
         self.assertNotIn("AGENTS.md", indexed["repo-map"]["keywords"])
         self.assertIn("repository-guidance authoring", indexed["repo-map"]["excludes"])
-        self.assertIn("grounded fixed-basis review", indexed["repo-review"]["keywords"])
-
-    def test_repo_delivery_grounding_record_never_inverts_git_authority(self) -> None:
-        skill = (ROOT / "skills" / "repo-delivery" / "SKILL.md").read_text(encoding="utf-8")
-        checklist = (ROOT / "skills" / "repo-delivery" / "references" / "checklist.md").read_text(encoding="utf-8")
-        evals = (ROOT / "skills" / "repo-delivery" / "references" / "eval-cases.md").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn(
-            "A grounding record may identify evidence gaps, but it never authorizes stage, commit, push,\n  integration, cleanup, or pull-request actions.",
-            checklist,
-        )
-        self.assertIn("references/checklist.md", skill)
-        trigger = evals.split("## Trigger Eval\n", 1)[1].split("\n## Non-Trigger Eval", 1)[0]
-        non_trigger = evals.split("## Non-Trigger Eval\n", 1)[1].split("\n## Quality Eval", 1)[0]
-        quality = evals.split("## Quality Eval\n", 1)[1]
-        self.assertIn("grounding record", trigger.lower())
-        self.assertIn("stage and commit", trigger.lower())
-        self.assertIn("grounding record", non_trigger.lower())
-        self.assertIn("do not stage, commit, push, or open a pull request", non_trigger.lower())
-        self.assertIn("Grounding-record authority", quality)
-        self.assertIn("requires independent Git-delivery authority", quality)
-
-    def test_repo_delivery_durability_is_not_a_baseline_commit_requirement(self) -> None:
-        skill = (ROOT / "skills" / "repo-delivery" / "SKILL.md").read_text(encoding="utf-8")
-        route_map = VALIDATOR.h2_section_text(skill, "## Route Map")
-        reference_map = VALIDATOR.h2_section_text(skill, "## Reference Map")
-        baseline = next(line for line in route_map.splitlines() if line.startswith("| Commit, push"))
-        durability = next(line for line in route_map.splitlines() if "large authorized task" in line)
-        self.assertNotIn("execution durability", baseline)
-        self.assertIn("execution durability", durability)
-        self.assertIn("ordinary completed-change commit/push does not load it", reference_map)
+        self.assertIn("grounded fixed-basis review", indexed["change-review"]["keywords"])
 
     def test_repo_map_separates_normal_operations_from_ambiguity_resolution(self) -> None:
         skill = (ROOT / "skills" / "repo-map" / "SKILL.md").read_text(encoding="utf-8")
@@ -1274,7 +1184,7 @@ class ValidatorTests(unittest.TestCase):
             },
             set(repo_map["capability_ids"]),
         )
-        self.assertEqual([], VALIDATOR.capability_contract_errors(index, index["packages"]))
+        self.assertEqual([], VALIDATOR.capability_contract_errors(index, index["packages"] + index["external_profiles"]))
 
     def test_changed_capability_contracts_have_new_versions(self) -> None:
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
@@ -1322,12 +1232,12 @@ class ValidatorTests(unittest.TestCase):
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
         duplicate = json.loads(json.dumps(index["capabilities"][0]))
         index["capabilities"].append(duplicate)
-        errors = VALIDATOR.capability_contract_errors(index, index["packages"])
+        errors = VALIDATOR.capability_contract_errors(index, index["packages"] + index["external_profiles"])
         self.assertTrue(any("duplicate capability ID" in error for error in errors))
 
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
         index["capabilities"][0]["package"] = "missing-package"
-        errors = VALIDATOR.capability_contract_errors(index, index["packages"])
+        errors = VALIDATOR.capability_contract_errors(index, index["packages"] + index["external_profiles"])
         self.assertTrue(any("unknown package" in error for error in errors))
 
     def test_v3_capability_contract_rejects_unknown_local_schema_and_version(self) -> None:
@@ -1337,7 +1247,7 @@ class ValidatorTests(unittest.TestCase):
             "schema": "urn:skills:not-registered:v1",
             "kind": "local",
         }
-        errors = VALIDATOR.capability_contract_errors(index, index["packages"])
+        errors = VALIDATOR.capability_contract_errors(index, index["packages"] + index["external_profiles"])
         self.assertTrue(any("unknown local schema" in error for error in errors))
 
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
@@ -1353,7 +1263,7 @@ class ValidatorTests(unittest.TestCase):
         capability = next(item for item in index["capabilities"] if item["capability_id"] == "repository.asset.query")
         capability["permission_contract"]["maximum_effects"].append("write-source")
         capability["permission_contract"]["symbolic_scope_constraints"].append("../../repo")
-        errors = VALIDATOR.capability_contract_errors(index, index["packages"])
+        errors = VALIDATOR.capability_contract_errors(index, index["packages"] + index["external_profiles"])
         self.assertTrue(any("read-only maximum" in error for error in errors))
         self.assertTrue(any("may not escape" in error for error in errors))
 

@@ -11,55 +11,40 @@ from pathlib import Path
 PROTOCOLS = {
     Path("protocols/frontend-ui-regression-v1.md"): (
         Path("skills/dev-frontend/references/frontend-ui-regression.md"),
-        Path("skills/repo-review/references/frontend-ui-regression.md"),
     ),
     Path("scripts/replay-ui-regression.py"): (
         Path("skills/dev-frontend/scripts/replay-ui-regression.py"),
-        Path("skills/repo-review/scripts/replay-ui-regression.py"),
     ),
     Path("protocols/frontend-css-governance-v1.md"): (
         Path("skills/dev-frontend/references/frontend-css-governance.md"),
-        Path("skills/repo-audit/references/frontend-css-governance.md"),
-        Path("skills/repo-review/references/frontend-css-governance.md"),
     ),
     Path("protocols/openapi-contract-governance-v1.md"): (
         Path("skills/dev-frontend/references/openapi-contract-governance.md"),
         Path("skills/dev-java/references/openapi-contract-governance.md"),
         Path("skills/dev-rust/references/openapi-contract-governance.md"),
-        Path("skills/repo-audit/references/openapi-contract-governance.md"),
-        Path("skills/repo-review/references/openapi-contract-governance.md"),
     ),
     Path("protocols/frontend-visual-evidence-v1.md"): (
         Path("skills/ui-spec/references/frontend-visual-evidence.md"),
         Path("skills/dev-frontend/references/frontend-visual-evidence.md"),
-        Path("skills/repo-audit/references/frontend-visual-evidence.md"),
-        Path("skills/repo-review/references/frontend-visual-evidence.md"),
     ),
     Path("protocols/frontend-visual-evidence-v1.schema.json"): (
         Path("skills/ui-spec/assets/frontend-visual-evidence.schema.json"),
         Path("skills/dev-frontend/assets/frontend-visual-evidence.schema.json"),
-        Path("skills/repo-audit/assets/frontend-visual-evidence.schema.json"),
-        Path("skills/repo-review/assets/frontend-visual-evidence.schema.json"),
     ),
     Path("scripts/validate-frontend-visual-evidence.py"): (
         Path("skills/ui-spec/scripts/validate-frontend-visual-evidence.py"),
         Path("skills/dev-frontend/scripts/validate-frontend-visual-evidence.py"),
-        Path("skills/repo-audit/scripts/validate-frontend-visual-evidence.py"),
-        Path("skills/repo-review/scripts/validate-frontend-visual-evidence.py"),
     ),
     Path("protocols/frontend-layout-governance-v1.md"): (
         Path("skills/ui-spec/references/frontend-layout-governance.md"),
         Path("skills/dev-frontend/references/frontend-layout-governance.md"),
-        Path("skills/repo-audit/references/frontend-layout-governance.md"),
     ),
     Path("protocols/visual-direction-and-anti-slop-v1.md"): (
         Path("skills/ui-spec/references/visual-direction-and-anti-slop.md"),
         Path("skills/dev-frontend/references/visual-direction-and-anti-slop.md"),
-        Path("skills/repo-audit/references/visual-direction-and-anti-slop.md"),
     ),
     Path("protocols/specification-authorities-v1.md"): (
         Path("skills/dev-frontend/references/specification-authorities.md"),
-        Path("skills/repo-audit/references/specification-authorities.md"),
     ),
     Path("protocols/browser-operation-v1.md"): (
         Path("skills/ask-ai/references/browser-operation-protocol.md"),
@@ -78,20 +63,15 @@ PROTOCOLS = {
         Path("skills/dev-java/references/codebase-design.md"),
         Path("skills/dev-rust/references/codebase-design.md"),
         Path("skills/dev-typescript/references/codebase-design.md"),
-        Path("skills/repo-audit/references/codebase-design.md"),
-        Path("skills/repo-review/references/codebase-design.md"),
     ),
     Path("protocols/code-quality-v1.md"): (
         Path("skills/dev-frontend/references/code-quality.md"),
         Path("skills/dev-java/references/code-quality.md"),
         Path("skills/dev-rust/references/code-quality.md"),
         Path("skills/dev-typescript/references/code-quality.md"),
-        Path("skills/repo-audit/references/code-quality.md"),
-        Path("skills/repo-review/references/code-quality.md"),
     ),
     Path("protocols/java-engineering-v1.md"): (
         Path("skills/dev-java/references/java-engineering.md"),
-        Path("skills/repo-audit/references/java-engineering.md"),
     ),
     Path("protocols/project-grounding-v1.md"): (
         Path("skills/repo-map/references/project-grounding.md"),
@@ -99,8 +79,6 @@ PROTOCOLS = {
         Path("skills/dev-frontend/references/project-grounding.md"),
         Path("skills/dev-rust/references/project-grounding.md"),
         Path("skills/dev-typescript/references/project-grounding.md"),
-        Path("skills/repo-audit/references/project-grounding.md"),
-        Path("skills/repo-review/references/project-grounding.md"),
     ),
 }
 

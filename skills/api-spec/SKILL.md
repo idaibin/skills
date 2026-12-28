@@ -21,7 +21,7 @@ affected definition; return the exact gap to the product or domain owner. Eviden
 | Author or validate OpenAPI fields, security, or compatibility | Applicable [OpenAPI authoring](references/openapi-authoring.md) sections | Wire definitions and separate validation evidence |
 | Confirm an already accepted contract without changes | [Existing baseline](references/contract-design.md#existing-baseline) | Bounded no-op evidence |
 | Feature behavior or shared business meaning is undecided | `product-spec` or `domain-modeling` | Owner decision before the dependent contract |
-| Implement source or review a fixed change | Matching `dev-*` owner or `repo-review` | No implementation or independent review inside API authoring |
+| Implement source or review a fixed change | Matching `dev-*` owner or the review profile | No implementation or independent review inside API authoring |
 
 ## Invariants
 

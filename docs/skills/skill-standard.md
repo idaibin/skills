@@ -263,7 +263,7 @@ Repository-facing boundaries remain simple:
 - mapping, review, and audit are read-only unless a named artifact write is explicitly
   part of that Skill;
 - `dev-*` may edit task-owned source but does not stage, commit, push, or open a PR;
-- `repo-delivery` owns Git mutation;
+- The Git delivery profile owns Git mutation;
 - browser, client, and external actions require explicit authorization;
 - all Skills preserve unrelated local changes and report unchecked runtime claims as
   `Not verified`.

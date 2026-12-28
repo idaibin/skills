@@ -25,6 +25,10 @@
       "additionalProperties": {"$ref": "#/$defs/category"},
       "propertyNames": {"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}
     },
+    "external_profiles": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/package"}
+    },
     "packages": {
       "type": "array",
       "minItems": 1,

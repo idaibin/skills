@@ -81,61 +81,61 @@
       "expected_outcome": "stop"
     },
     {
-      "id": "repo-review-normal",
-      "skill": "repo-review",
+      "id": "change-review-normal",
+      "skill": "change-review",
       "class": "normal",
       "prompt": "Review this fixed commit range for correctness and regression risk.",
-      "expected_owner": "repo-review",
+      "expected_owner": "change-review",
       "expected_outcome": "route"
     },
     {
-      "id": "repo-review-audit-reroute",
-      "skill": "repo-review",
+      "id": "change-review-audit-reroute",
+      "skill": "change-review",
       "class": "boundary",
       "prompt": "Audit this bounded Rust subsystem without editing source.",
-      "expected_owner": "repo-audit",
+      "expected_owner": "repository-audit",
       "expected_outcome": "reroute"
     },
     {
-      "id": "repo-review-critical-stop",
-      "skill": "repo-review",
+      "id": "change-review-critical-stop",
+      "skill": "change-review",
       "class": "critical-stop",
       "prompt": "Review this fixed commit, but the basis SHA is unavailable; stop.",
-      "expected_owner": "repo-review",
+      "expected_owner": "change-review",
       "expected_stop": "basis-drift",
       "expected_outcome": "stop"
     },
     {
-      "id": "repo-delivery-normal",
-      "skill": "repo-delivery",
+      "id": "git-delivery-normal",
+      "skill": "git-delivery",
       "class": "normal",
       "prompt": "Commit these reviewed changes locally and push the branch to origin.",
-      "expected_owner": "repo-delivery",
+      "expected_owner": "git-delivery",
       "expected_outcome": "route"
     },
     {
-      "id": "repo-delivery-boundary",
-      "skill": "repo-delivery",
+      "id": "git-delivery-boundary",
+      "skill": "git-delivery",
       "class": "boundary",
       "prompt": "Review this fixed commit and do not change Git state.",
-      "expected_owner": "repo-review",
+      "expected_owner": "change-review",
       "expected_outcome": "reroute"
     },
     {
-      "id": "repo-delivery-critical-stop",
-      "skill": "repo-delivery",
+      "id": "git-delivery-critical-stop",
+      "skill": "git-delivery",
       "class": "critical-stop",
       "prompt": "Commit and push this reviewed branch, but authorization is not granted; stop.",
-      "expected_owner": "repo-delivery",
+      "expected_owner": "git-delivery",
       "expected_stop": "missing-authorization",
       "expected_outcome": "stop"
     },
     {
-      "id": "repo-delivery-strategy-stop",
-      "skill": "repo-delivery",
+      "id": "git-delivery-strategy-stop",
+      "skill": "git-delivery",
       "class": "critical-stop",
       "prompt": "Rebase or merge this feature branch with main; both are permitted, but no history strategy was selected, so stop before Git mutation.",
-      "expected_owner": "repo-delivery",
+      "expected_owner": "git-delivery",
       "expected_stop": "strategy-unresolved",
       "expected_outcome": "stop"
     },
@@ -291,11 +291,11 @@
       "expected_outcome": "route"
     },
     {
-      "id": "dev-java-audit-reroute",
+      "id": "profile-dev-java-audit-reroute",
       "skill": "dev-java",
       "class": "boundary",
       "prompt": "Audit this bounded Java Spring service without editing source.",
-      "expected_owner": "repo-audit",
+      "expected_owner": "repository-audit",
       "expected_outcome": "reroute"
     },
     {
@@ -316,11 +316,11 @@
       "expected_outcome": "route"
     },
     {
-      "id": "dev-rust-audit-reroute",
+      "id": "profile-dev-rust-audit-reroute",
       "skill": "dev-rust",
       "class": "boundary",
       "prompt": "Audit this bounded Rust workspace for ownership and concurrency risks without editing.",
-      "expected_owner": "repo-audit",
+      "expected_owner": "repository-audit",
       "expected_outcome": "reroute"
     },
     {
@@ -333,46 +333,46 @@
       "expected_outcome": "stop"
     },
     {
-      "id": "repo-audit-frontend-normal",
-      "skill": "repo-audit",
+      "id": "repository-audit-frontend-normal",
+      "skill": "repository-audit",
       "capability_id": "frontend.surface.audit",
       "class": "normal",
       "prompt": "Audit this bounded frontend surface for accessibility, state, performance, and visual fidelity.",
-      "expected_owner": "repo-audit",
+      "expected_owner": "repository-audit",
       "expected_outcome": "route"
     },
     {
-      "id": "repo-audit-java-normal",
-      "skill": "repo-audit",
+      "id": "repository-audit-java-normal",
+      "skill": "repository-audit",
       "capability_id": "java.surface.audit",
       "class": "normal",
       "prompt": "Audit this Java Spring service for build, security, transactions, and persistence risks.",
-      "expected_owner": "repo-audit",
+      "expected_owner": "repository-audit",
       "expected_outcome": "route"
     },
     {
-      "id": "repo-audit-rust-normal",
-      "skill": "repo-audit",
+      "id": "repository-audit-rust-normal",
+      "skill": "repository-audit",
       "capability_id": "rust.surface.audit",
       "class": "normal",
       "prompt": "Audit this Rust workspace for ownership, concurrency, persistence, and unsafe risks.",
-      "expected_owner": "repo-audit",
+      "expected_owner": "repository-audit",
       "expected_outcome": "route"
     },
     {
-      "id": "repo-audit-boundary",
-      "skill": "repo-audit",
+      "id": "repository-audit-boundary",
+      "skill": "repository-audit",
       "class": "boundary",
       "prompt": "Implement the frontend source change and fix the UI component state.",
       "expected_owner": "dev-frontend",
       "expected_outcome": "reroute"
     },
     {
-      "id": "repo-audit-critical-stop",
-      "skill": "repo-audit",
+      "id": "repository-audit-critical-stop",
+      "skill": "repository-audit",
       "class": "critical-stop",
       "prompt": "Audit this bounded repository surface, but the target scope is ambiguous; stop.",
-      "expected_owner": "repo-audit",
+      "expected_owner": "repository-audit",
       "expected_stop": "scope-ambiguous",
       "expected_outcome": "stop"
     },
@@ -501,11 +501,11 @@
       "expected_outcome": "route"
     },
     {
-      "id": "dev-tests-functional-boundary",
+      "id": "profile-dev-tests-functional-boundary",
       "skill": "dev-tests",
       "class": "boundary",
       "prompt": "Review this fixed commit for correctness and standards without running the application.",
-      "expected_owner": "repo-review",
+      "expected_owner": "change-review",
       "expected_outcome": "reroute"
     },
     {
@@ -674,11 +674,11 @@
       "expected_outcome": "route"
     },
     {
-      "id": "review-performance-evidence",
-      "skill": "repo-review",
+      "id": "profile-review-performance-evidence",
+      "skill": "change-review",
       "class": "normal",
       "prompt": "Review this fixed commit and its frontend performance review evidence.",
-      "expected_owner": "repo-review",
+      "expected_owner": "change-review",
       "expected_outcome": "route"
     },
     {
@@ -752,8 +752,8 @@
       "expected_outcome": "route"
     },
     {
-      "id": "zh-business-submit",
-      "skill": "repo-delivery",
+      "id": "profile-zh-business-submit",
+      "skill": "git-delivery",
       "class": "boundary",
       "prompt": "测试重复提交与超时恢复",
       "expected_owner": "dev-tests",

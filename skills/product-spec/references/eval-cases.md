@@ -31,7 +31,7 @@
 | `Create a selected-source Feature Spec at the project UI-spec location that references resolved <design-root>/DESIGN.md.` | Prefer `ui-spec`. |
 | `Map existing components, owners, exports, consumers, and reuse boundaries.` | Prefer `repo-map`. |
 | `Map the current implementation interface, owner, callers, and consumers.` | Prefer `repo-map`; repository topology is outside `product-spec`. |
-| `Review this feature branch against the approved spec.` | Prefer `repo-review`. |
+| `Review this feature branch against the approved spec.` | Prefer the review profile. |
 | `Write a two-sentence acceptance check for this already-decided toggle.` | Use host planning; do not force a product artifact. |
 | `Specify that we keep improving the dashboard.` | Reroute to host planning; a pure activity request with no verifiable product outcome is not an implementation-ready product slice. |
 | `All product decisions for this slice are already in the conversation; write the spec.` | Synthesize the Feature Spec directly from existing context; do not re-interview for decisions already given. |

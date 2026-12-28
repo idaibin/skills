@@ -16,7 +16,7 @@ applicable project gate on the assembled final basis. Before an authorized merge
 verify the actual integration candidate through its applicable integration gate. Reuse
 unchanged evidence only with a basis/impact rationale and when project rules permit;
 “complete” neither means every unrelated suite nor waives required blocked gates.
-Return these gate results to `repo-delivery`; testing grants no commit or merge authority.
+Return these gate results to the Git delivery profile; testing grants no commit or merge authority.
 
 1. Resolve commands from the current repository configuration and instructions. Inspect
    scripts, setup, dependency/runtime versions and likely side effects before execution.

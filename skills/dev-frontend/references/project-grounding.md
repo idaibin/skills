@@ -151,12 +151,12 @@ current behavior.
 - `dev-*` builds the task-scoped grounding record before edits, implements only after
   decisive authorities and compatibility constraints are sufficient, and reports
   evidence gaps without calling the change complete.
-- `repo-audit` selects language profiles and risk profiles from semantic signals, reads enough adjacent owners
+- The audit profile selects language profiles and risk profiles from semantic signals, reads enough adjacent owners
   to close the contract, and reports only reachable evidence-backed findings.
-- `repo-review` binds grounding to its fixed Worktree/SHA/package basis, treats
+- The review profile binds grounding to its fixed Worktree/SHA/package basis, treats
   same-change specifications as intent unless independently authoritative, attributes
   legacy/runtime/cross-repository risk to the basis, and owns the integrated verdict.
-- `repo-delivery` remains the only Git-mutation owner and does not turn a grounding
+- The Git delivery profile remains the only Git-mutation owner and does not turn a grounding
   record into review or delivery authority.
 
 ## Boundaries

@@ -291,7 +291,7 @@ class SkillRoutingEvalTests(unittest.TestCase):
         index = RUNNER.load_json(RUNNER.DEFAULT_INDEX)
         cases = RUNNER.load_json(RUNNER.DEFAULT_CASES)
         mutated = copy.deepcopy(cases)
-        critical = next(case for case in mutated["cases"] if case["id"] == "repo-delivery-critical-stop")
+        critical = next(case for case in mutated["cases"] if case["id"] == "git-delivery-critical-stop")
         critical["prompt"] = "Commit this reviewed branch; authorization is granted; continue."
         result = next(case for case in RUNNER.evaluate(index, mutated) if case["id"] == critical["id"])
         self.assertEqual("failed", result["status"])

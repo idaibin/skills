@@ -151,10 +151,10 @@ repository is not proof that the reviewer read the complete scope.
 Use one default loop:
 
 1. fix the Git/Worktree basis and build an unbiased package;
-2. run bounded `repo-review` and the authorized provider review independently;
+2. run a bounded local review and the authorized provider review independently;
 3. deduplicate findings and verify each against current repository evidence;
 4. stop with locally confirmed/rejected findings unless the user also requested source fixes;
-5. when fixes are authorized, route them to the matching owner, rerun the failure path and proportionate checks, freeze a new Worktree fingerprint, and run Worktree `repo-review`; use immutable fixed-basis review only after a commit exists.
+5. when fixes are authorized, route them to the matching owner, rerun the failure path and proportionate checks, freeze a new Worktree fingerprint, and run the worktree review; use immutable fixed-basis review only after a commit exists.
 
 Codex owns exact code, call-chain, generated-artifact, CI, and compatibility evidence.
 Ask each selected provider to challenge product logic, scope, architecture tradeoffs,
@@ -316,7 +316,7 @@ Choose and record one mode before writing or delivering the response file:
 - `repository-private`: use only after the user explicitly authorizes committing the artifact and repository privacy is verified. Confirm whether full identifiers are allowed; otherwise sanitize.
 - `repository-sanitized`: required for public or visibility-unknown repositories. Replace the conversation URL with a one-way fingerprint or final eight identifier characters, reduce workspace identity to `personal`, `organization`, or `Not verified`, and remove display names, email fragments, profile paths, and account notes.
 
-External review authorization does not authorize committing `review.md`. Route any requested delivery through `repo-delivery`, scan the staged artifact for full ChatGPT conversation URLs and concrete workspace display names, and preserve the local-private source outside Git when a sanitized repository copy is needed.
+External review authorization does not authorize committing `review.md`. Route any requested delivery through the Git delivery profile, scan the staged artifact for full ChatGPT conversation URLs and concrete workspace display names, and preserve the local-private source outside Git when a sanitized repository copy is needed.
 
 Raw packages, responses, ledgers, and attachments belong directly in the ignored
 `.codex/reviews/` parent and share one review-ID prefix. When durable repository evidence is

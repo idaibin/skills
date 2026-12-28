@@ -113,7 +113,7 @@ coordinator plus the matching implementation owner (`dev-frontend`, `dev-java`,
 `dev-rust`, or another host owner) for this current task. CLI provider presence does
 not authorize source writes; Ask AI, a provider, review mode, or a stored default alone
 cannot imply write access. Source write authority belongs to the matching implementation
-owner. Git delivery requires separate `repo-delivery` authorization.
+owner. Git delivery requires separate authorization for the Git delivery profile.
 
 Pass prompts through stdin or an exact argument array. Do not interpolate untrusted
 prompt text into a shell command. A provider-specific automatic-approval option is
@@ -375,7 +375,7 @@ never let remembered discussion stand in for reading the current files.
   system. An
   explicitly named implementation may alter only the exact source paths within the
   combined root-plus-matching-owner authorization; the provider is not the source-write
-  owner. Git delivery remains a separate `repo-delivery` operation.
+  owner. Git delivery remains a separately authorized operation under the Git delivery profile.
 - Never expose API keys, auth files, session databases, hidden prompts, or unrelated
   repository content in an artifact or cross-provider relay.
 - Classify failures as `failed-before-submit`, `running`, `provider-rejected`,

@@ -213,7 +213,7 @@ instructions:
   three-way-review:
     aliases: [进行三方会审]
     external_providers: [chatgpt, gemini]
-    local_review: repo-review
+    local_review: change-review
     package_policy: identical-provider-neutral
     prompt_profiles: [architecture, adversarial, source-check]
     rounds_per_provider: 1

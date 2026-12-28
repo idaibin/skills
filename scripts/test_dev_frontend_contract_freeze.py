@@ -76,10 +76,10 @@ class DevFrontendContractFreezeTests(unittest.TestCase):
             line for line in self.skill.splitlines() if line.startswith("description:")
         )
         with self.subTest(request="Audit existing React architecture/state without a diff or edits"):
-            self.assertIn("change-based reviews to repo-review", description)
-            self.assertIn("audits without a change basis to repo-audit", description)
-            self.assertNotIn("Use repo-review for review-only requests", description)
-            self.assertIn("review; use `repo-audit`", self.usage)
+            self.assertIn("change-based reviews to the review profile", description)
+            self.assertIn("audits without a change basis to the audit profile", description)
+            self.assertNotIn("Use the review profile for review-only requests", description)
+            self.assertIn("review; use the audit profile", self.usage)
 
     def test_known_frontend_fix_discovers_its_own_package_test_commands(self) -> None:
         non_triggers = self.usage.split("## Non-Triggers", 1)[1].split("## Output", 1)[0]

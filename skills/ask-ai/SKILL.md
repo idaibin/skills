@@ -26,7 +26,7 @@ Coordinate one explicitly requested, attributable external-AI result. First appl
 
 ## Invariants
 
-- Review and research default to no persistent mutation. The source write authority belongs to the implementation owner; route accepted fixes to the matching implementation owner and Git delivery to `repo-delivery`.
+- Review and research default to no persistent mutation. The source write authority belongs to the implementation owner; route accepted fixes to the matching implementation owner and Git delivery to the Git delivery profile.
 - A named provider is a hard recipient constraint; never silently fall back or broadcast.
 - Resolve current scoped authority before each external effect; a newer valid authorization replaces only the matching older restriction, while a latest pause and applicable policy refusal remain effective across sessions.
 - Every send/upload/submit/capture has its own idempotent operation identity; capture is read-only.

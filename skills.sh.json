@@ -8,9 +8,7 @@
       "skills": [
         "repo-map",
         "domain-modeling",
-        "dev-tests",
-        "repo-review",
-        "repo-delivery"
+        "dev-tests"
       ]
     },
     {
@@ -50,13 +48,6 @@
         "dev-typescript",
         "dev-java",
         "dev-rust"
-      ]
-    },
-    {
-      "title": "Specialist Audit",
-      "description": "Read-only specialist skill for bounded frontend, Java, and Rust assessment, including selected-source visual fidelity findings.",
-      "skills": [
-        "repo-audit"
       ]
     },
     {

@@ -8,7 +8,7 @@ or external-AI collaboration—and keeps its authority boundary explicit.
 
 ## Quick Start
 
-Browse the 17 available Skills:
+Browse the 14 available Skills:
 
 ```bash
 npx skills@latest add idaibin/skills --list
@@ -24,7 +24,7 @@ Install selected Skills globally for Codex:
 
 ```bash
 npx skills@latest add idaibin/skills \
-  --skill repo-map repo-review ask-ai \
+  --skill repo-map ask-ai \
   --global --agent codex
 ```
 
@@ -54,13 +54,10 @@ and other supported agents.
 | `dev-typescript` | Implement non-browser TypeScript and JavaScript services, CLIs, workers, MCP servers, libraries, and scripts across Node.js, Bun, and Deno. |
 | `dev-java` | Implement Java and Spring changes against the repository's real build and runtime contracts. |
 | `dev-rust` | Implement Rust features and refactors with ownership, safety, and behavior evidence. |
-| `repo-audit` | Audit an existing frontend, Java, or Rust surface read-only through language profiles. |
-| `repo-review` | Review a Worktree, commit, range, or verified package on a fixed evidence basis. |
-| `repo-delivery` | Commit, integrate, push, and clean up reviewed changes with explicit Git authorization. |
 | `ask-ai` | Prepare or run explicitly authorized external-AI review, research, relay, and image workflows. |
 | `human-writing` | Draft, rewrite, diagnose, and adapt source-grounded writing without changing its facts or voice. |
 
-Browser, desktop-client and mobile-device operation profiles now ship together in
+Repository audit, change review, Git delivery and application operations are available in
 [Forgeway](https://github.com/idaibin/forgeway). `ask-ai` remains independent and
 owns external-AI authorization, provider selection and response attribution.
 
@@ -76,11 +73,11 @@ API contract        -> api-spec -> matching implementation owner
 UI contract         -> ui-spec -> dev-frontend
 accepted contracts  -> to-task -> matching implementation owner
 source change       -> matching dev-* owner (`dev-typescript` for non-browser TS/JS)
-bounded audit       -> repo-audit (frontend / Java / Rust profile)
+bounded audit       -> repository-audit (frontend / Java / Rust profile)
 early risk/test design <-> product/UI and matching dev-* owner
-layered acceptance  -> dev-tests -> repo-review
-change review       -> repo-review
-Git delivery        -> repo-delivery
+layered acceptance  -> dev-tests -> change-review
+change review       -> change-review
+Git delivery        -> git-delivery
 functional acceptance -> dev-tests -> host browser / existing API runner
 browser/client/device proof -> authorized host controls (Forgeway profiles when installed)
 external AI         -> ask-ai
@@ -91,6 +88,14 @@ not authorize a commit, and an external review does not authorize source changes
 Every package is self-contained at runtime and can be installed independently.
 
 ## Find the Right Skill
+
+The catalog lists installable Skills under `packages`. Search also returns three
+`external_profiles` supplied by [Forgeway](https://github.com/idaibin/forgeway).
+`repository-audit` inspects existing code, `change-review` assesses fixed changes,
+and `git-delivery` handles authorized Git actions. These routing names identify
+profiles within one installation. They do not grant permissions or prove that
+a profile is installed. The capability contract's `package` field references the
+declared routing owner in either collection.
 
 From a source checkout, search by task, stack, capability, or boundary:
 

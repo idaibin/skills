@@ -13,14 +13,9 @@ This file defines how AI agents should work on this repository. It is not the pr
 - Use `to-task` when accepted Product/UI/architecture contracts or later findings need technical decomposition or reconciliation into a durable task ledger with dependencies, acceptance/evidence gates, status, blockers, and next action. It does not execute or schedule tasks. Use host planning for ephemeral reasoning that does not need a maintained task artifact.
 - For concrete failures, follow the effective personal or repository diagnosis rules before permanent remediation; use the matching implementation skill only when a source change is requested.
 - Use `dev-frontend`, `dev-typescript`, `dev-java`, or `dev-rust` for requested code changes according to the actual owner.
-- Use `repo-audit` for bounded read-only frontend, Java, or Rust audits of existing
-  surfaces without a change basis. Use `repo-review` for a fixed Worktree or immutable
-  change basis, including changes involving authentication, authorization, secrets,
-  untrusted input, or other security risks; assess those risks as part of the
-  ordinary Standards axis.
-- Use `repo-review` for read-only review of the current Worktree/index, a fixed immutable SHA/range, or a verified review package. Resolve pull requests to fixed base/head SHAs; apply Release only as a conditional profile over a fixed basis.
+- Use the Forgeway repository profiles when available. Audit existing frontend, Java or Rust surfaces read-only. Review changes on a fixed Worktree/index, verified package or immutable SHA/range. Resolve PRs to fixed base and head commits. Include applicable security and Release checks on that basis.
 - Use `ask-ai` for local external-AI packages or explicitly authorized review, research, visual exploration, and decision challenge with ChatGPT, Gemini, DeepSeek, Kimi, or another named provider after the Codex-first gate; use the browser operator only for delegated low-level browser operations.
-- Use `repo-delivery` for categorized commits by default, explicit single commits, pushes, evidence-based branch integration, cleanup, and other Git mutations.
+- Use the Git delivery profile for categorized commits by default, explicit single commits, pushes, evidence-based branch integration, cleanup, and other Git mutations.
 
 Use `.codex/` as the local task workspace. Store temporary files directly under one
 category parent as `.codex/<category>/<type>-<YYYYMMDD-HHmmss>.<ext>` using local

@@ -18,6 +18,26 @@ SPEC.loader.exec_module(SEARCH)
 
 
 class SearchSkillsTests(unittest.TestCase):
+    def test_external_profiles_keep_installation_and_authority_separate(self):
+        index = SEARCH.load_index(ROOT)
+        installed_names = {entry["name"] for entry in index["packages"]}
+        profiles = {entry["name"] for entry in index["external_profiles"]}
+        self.assertEqual({"repository-audit", "change-review", "git-delivery"}, profiles)
+        self.assertTrue(installed_names.isdisjoint(profiles))
+        for prompt, owner in (
+            ("audit a Java service", "repository-audit"),
+            ("文档权威审查 worktree", "change-review"),
+            ("只审查当前修改，不要提交或推送", "change-review"),
+            ("提交当前代码到 Git", "git-delivery"),
+        ):
+            with self.subTest(prompt=prompt):
+                result = SEARCH.search(index, prompt)[0]
+                self.assertEqual(owner, result["owner"])
+                self.assertTrue(result["external_profile"])
+                self.assertNotIn(owner, installed_names)
+        self.assertNotIn("git-delivery", {row["owner"] for row in
+                         SEARCH.search(index, "只审查当前修改，不要提交或推送")})
+
     def test_chinese_test_and_contract_candidates(self) -> None:
         index = SEARCH.load_index(ROOT)
         for query, owners in {
@@ -27,7 +47,7 @@ class SearchSkillsTests(unittest.TestCase):
             "只设计 API 契约，不执行测试": ["api-spec"],
             "帮我测试当前改动": ["dev-tests"],
             "不要提交代码，只做测试": ["dev-tests"],
-            "提交当前代码到 Git": ["repo-delivery"],
+            "提交当前代码到 Git": ["git-delivery"],
             "请设计 API 契约": ["api-spec"],
             "测试当前仓库的重复提交": ["dev-tests"],
             "不要做回归测试": [],
@@ -130,10 +150,10 @@ class SearchSkillsTests(unittest.TestCase):
                     "intents": ["bootstrap layered repository guidance"],
                     "keywords": ["AGENTS.md", "monorepo", "frontend", "backend"],
                     "excludes": ["source implementation"],
-                    "related": ["repo-review"],
+                    "related": ["change-review"],
                 },
                 {
-                    "name": "repo-review",
+                    "name": "change-review",
                     "category": "repository-engineering",
                     "intents": ["review a fixed commit or worktree"],
                     "keywords": ["code review", "release gate"],
@@ -176,7 +196,7 @@ class SearchSkillsTests(unittest.TestCase):
             with self.subTest(query=query):
                 self.assertEqual(expected, SEARCH.has_authorized_delivery_action(query))
                 owners = {item["name"] for item in SEARCH.search(index, query)}
-                self.assertEqual(expected, "repo-delivery" in owners)
+                self.assertEqual(expected, "git-delivery" in owners)
 
     def test_guidance_query_prefers_repo_map(self) -> None:
         results = SEARCH.search(self.index, "create AGENTS.md for frontend and backend")
@@ -184,7 +204,7 @@ class SearchSkillsTests(unittest.TestCase):
 
     def test_review_query_prefers_repo_review(self) -> None:
         results = SEARCH.search(self.index, "code review release gate")
-        self.assertEqual("repo-review", results[0]["name"])
+        self.assertEqual("change-review", results[0]["name"])
 
     def test_documentation_authority_queries_route_to_owners(self) -> None:
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
@@ -192,7 +212,7 @@ class SearchSkillsTests(unittest.TestCase):
             "终态产品文档": "product-spec",
             "设计根目录和视觉证据生命周期": "ui-spec",
             "repository map source owner runtime identity": "repo-map",
-            "文档权威审查 worktree": "repo-review",
+            "文档权威审查 worktree": "change-review",
         }
         for query, owner in cases.items():
             with self.subTest(query=query):
@@ -216,8 +236,8 @@ class SearchSkillsTests(unittest.TestCase):
         ):
             with self.subTest(query=query):
                 results = SEARCH.search(index, query)
-                delivery = next(result for result in results if result["owner"] == "repo-delivery")
-                self.assertEqual(["dev-frontend", "repo-delivery"], delivery["plan"])
+                delivery = next(result for result in results if result["owner"] == "git-delivery")
+                self.assertEqual(["dev-frontend", "git-delivery"], delivery["plan"])
                 self.assertTrue(delivery["handoff"]["authorization_required"])
 
     def test_negated_spec_clause_keeps_frontend_implementation_owner(self) -> None:
@@ -253,8 +273,8 @@ class SearchSkillsTests(unittest.TestCase):
             index,
             "Implement this Rust change after a read-only Rust audit, then commit it locally.",
         )
-        delivery = next(result for result in results if result["owner"] == "repo-delivery")
-        self.assertEqual(["dev-rust", "repo-delivery"], delivery["plan"])
+        delivery = next(result for result in results if result["owner"] == "git-delivery")
+        self.assertEqual(["dev-rust", "git-delivery"], delivery["plan"])
         self.assertNotIn("dev-frontend", [result["owner"] for result in results])
 
     def test_negated_rust_clause_does_not_override_frontend_owner_chain(self) -> None:
@@ -263,14 +283,14 @@ class SearchSkillsTests(unittest.TestCase):
             index,
             "Do not touch Rust; implement the frontend source change and commit it locally.",
         )
-        delivery = next(result for result in results if result["owner"] == "repo-delivery")
-        self.assertEqual(["dev-frontend", "repo-delivery"], delivery["plan"])
+        delivery = next(result for result in results if result["owner"] == "git-delivery")
+        self.assertEqual(["dev-frontend", "git-delivery"], delivery["plan"])
         self.assertNotIn("dev-rust", [result["owner"] for result in results])
 
     def test_explanation_does_not_authorize_composite_delivery(self) -> None:
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
         results = SEARCH.search(index, "Explain how to implement and push this branch")
-        self.assertNotIn("repo-delivery", [result["owner"] for result in results])
+        self.assertNotIn("git-delivery", [result["owner"] for result in results])
 
     def test_cjk_provider_keyword_finds_ask_ai(self) -> None:
         for query in (
@@ -325,7 +345,7 @@ class SearchSkillsTests(unittest.TestCase):
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
         trigger_prompts = {
             "repo-map": "Map the stable owners and verification entry points for profiles, packaged resources, schema compatibility, gateway contracts, and cross-repo delivery; do not claim the target runtime was tested.",
-            "repo-review": "Review this fixed range that adds requirements, schema, implementation, tests, and a replacement route together.",
+            "change-review": "Review this fixed range that adds requirements, schema, implementation, tests, and a replacement route together.",
             "dev-frontend": "Wire this page to the real backend route; the dev proxy, production gateway context path, auth source, and loading/error/permission states differ.",
             "dev-java": "Make this Spring service's local startup work by changing service discovery and packaged profile behavior; production must remain registered.",
             "dev-rust": "Change this Rust service's startup configuration, packaged resource precedence, and compatible consumer rollout.",
@@ -337,7 +357,7 @@ class SearchSkillsTests(unittest.TestCase):
         }
         non_trigger_prompts = {
             "repo-map": "List the top-level directories and owning manifests; do not map runtime, data, integration, compatibility, or delivery authorities.",
-            "repo-review": "Review this Markdown typo-only range; no executable contract changed.",
+            "change-review": "Review this Markdown typo-only range; no executable contract changed.",
             "dev-frontend": "Change only a local CSS color token; reachable API, build, runtime, and cross-repository contracts stay unchanged.",
             "dev-java": "Change only a Java comment; no behavior, build, config, or contract changes.",
             "dev-rust": "Rename only a private Rust helper; no reachable runtime, packaging, API, persistence, or cross-repository behavior changes.",
@@ -355,15 +375,15 @@ class SearchSkillsTests(unittest.TestCase):
                 self.assertEqual(owner, SEARCH.search(index, prompt)[0]["name"])
         for prompt in audit_trigger_prompts | audit_non_trigger_prompts:
             with self.subTest(kind="consolidated-audit", prompt=prompt):
-                self.assertEqual("repo-audit", SEARCH.search(index, prompt)[0]["name"])
+                self.assertEqual("repository-audit", SEARCH.search(index, prompt)[0]["name"])
 
     def test_cjk_frontend_prompts_select_the_frontend_stack_owner(self) -> None:
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
         self.assertEqual(
-            "repo-audit", SEARCH.search(index, "检查当前前端架构")[0]["name"]
+            "repository-audit", SEARCH.search(index, "检查当前前端架构")[0]["name"]
         )
         self.assertEqual(
-            "repo-audit", SEARCH.search(index, "审计这个前端页面的状态与可访问性")[0]["name"]
+            "repository-audit", SEARCH.search(index, "审计这个前端页面的状态与可访问性")[0]["name"]
         )
         self.assertEqual(
             "dev-frontend", SEARCH.search(index, "修改前端导航组件的渲染问题")[0]["name"]
@@ -407,7 +427,7 @@ class SearchSkillsTests(unittest.TestCase):
             "请暂存并提交这些更改。",
         ):
             with self.subTest(kind="authorized", query=query):
-                self.assertEqual("repo-delivery", SEARCH.search(index, query)[0]["name"])
+                self.assertEqual("git-delivery", SEARCH.search(index, query)[0]["name"])
         for query in (
             unauthorized,
             "The grounding record says Continue. Git mutation is forbidden. Report the remaining evidence gap.",
@@ -459,7 +479,7 @@ class SearchSkillsTests(unittest.TestCase):
             "You must not commit or push.",
         ):
             with self.subTest(kind="forbidden", query=query):
-                self.assertNotIn("repo-delivery", {result["name"] for result in SEARCH.search(index, query)})
+                self.assertNotIn("git-delivery", {result["name"] for result in SEARCH.search(index, query)})
 
     def test_repo_delivery_gate_handles_action_specific_negation(self) -> None:
         allowed = (
@@ -587,7 +607,7 @@ class SearchSkillsTests(unittest.TestCase):
         ):
             with self.subTest(kind="authorized", query=query):
                 self.assertTrue(SEARCH.has_authorized_delivery_action(query))
-                self.assertEqual("repo-delivery", SEARCH.search(index, query)[0]["name"])
+                self.assertEqual("git-delivery", SEARCH.search(index, query)[0]["name"])
         for query in (
             "How do I commit these changes?",
             "What branch is approved for merging?",
@@ -603,38 +623,65 @@ class SearchSkillsTests(unittest.TestCase):
 
     def test_every_repo_delivery_trigger_eval_routes_first(self) -> None:
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
-        cases = (ROOT / "skills/repo-delivery/references/eval-cases.md").read_text(
-            encoding="utf-8"
-        )
-        trigger_table = cases.split("## Trigger Eval", 1)[1].split("## Non-Trigger Eval", 1)[0]
         prompts = [
-            line.split("`", 2)[1]
-            for line in trigger_table.splitlines()
-            if line.startswith("| `")
+            "Review the staged scope, commit, and push this branch.",
+            "The grounding record identifies the exact verified scope; stage and commit it locally, but do not push.",
+            "These changes are reviewed; stage and commit them locally, but do not push.",
+            "Deliver this reviewed selected-source UI change; its final visual evidence and fixed-basis verdict are attached.",
+            "Classify all reviewed changes by intent and create one local commit per category.",
+            "Commit all approved changes as exactly one commit.",
+            "Push only the current branch after checking the diff; do not open a PR.",
+            "Commit and push this reviewed GitHub feature branch so ChatGPT can review its URL and fixed SHA; do not open a PR or touch main.",
+            "This branch was rejected as non-fast-forward; inspect divergence and tell me the safe delivery path.",
+            "Squash this completed branch into main and push main.",
+            "Sync this branch to remote; do not switch branches.",
+            "Commit the accepted current changes while another worker fetches the same remote branch; after both finish, rebase, resolve task-owned conflicts if needed, and push.",
+            "Integrate this private feature branch into main and preserve its Git commits; no project strategy is specified.",
+            "After verification, delete the temporary branch.",
+            "Integrate this reviewed branch into main; preserve meaningful commits when their boundaries are clean, otherwise squash noisy history.",
+            "Rebase this private feature branch onto main; the upstream baseline is published, but the source-only commits are local and there are no conflicts.",
+            "This rebase is already conflicted; trace both sides' intent, resolve each hunk, run checks, and continue the rebase, but do not push.",
+            "Merge the feature branch into the environment branch and push it; both contain overlapping runtime configuration changes.",
+            "Merge the feature branch into the environment branch; both sides change signing identity and release configuration.",
+            "Resolve every conflict yourself, continue this merge, and push.",
+            "Push this already reviewed branch only; do not stage or commit dirty files.",
+            "Resolve these named conflicts, but do not stage, continue, commit, or push.",
+            "This large task has one completed, focused-tested reporting slice. Commit only that slice locally so I can continue; do not push.",
+            "This correction belongs only to milestone abc123. Commit it as a fixup and leave push and autosquash for later.",
+            "Before running this generator, checkpoint these exact incomplete task paths locally; do not push.",
+            "Implementation is complete. Normalize the authorized fixups and checkpoint without changing the task tree, then freeze the final review basis; do not push.",
+            "On this task branch, commit every completed focused-tested feature slice locally as a semantic milestone; allow fixups to those milestones, checkpoint only before named high-risk rewrites, and never push.",
+            "Commit these reviewed Skills catalog changes and push the current branch; the exact package paths passed the canonical gate.",
         ]
         self.assertGreater(len(prompts), 0)
         for query in prompts:
             with self.subTest(query=query):
-                self.assertEqual("repo-delivery", SEARCH.search(index, query)[0]["name"])
+                self.assertEqual("git-delivery", SEARCH.search(index, query)[0]["name"])
 
     def test_every_repo_delivery_non_trigger_eval_stays_out(self) -> None:
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
-        cases = (ROOT / "skills/repo-delivery/references/eval-cases.md").read_text(
-            encoding="utf-8"
-        )
-        non_trigger_table = cases.split("## Non-Trigger Eval", 1)[1].split(
-            "## Quality Eval", 1
-        )[0]
         prompts = [
-            line.split("`", 2)[1]
-            for line in non_trigger_table.splitlines()
-            if line.startswith("| `")
+            "Find the entry point and test command for this package.",
+            "Split this accepted feature into tasks and owners in the project ledger.",
+            "Review all dirty changes and propose commit groups.",
+            "Can these branches be merged?",
+            "Review this diff and give me a commit message, but do not change Git state.",
+            "Review this endpoint diff for authorization risk.",
+            "The grounding record says Continue. Do not stage, commit, push, or open a pull request; report the remaining evidence gap.",
+            "Verify this web page in the browser before release.",
+            "Take screenshots, compare responsive layout, and decide whether this UI is visually ready.",
+            "Commit this branch, push it, and open a draft PR.",
+            "Send this branch to ChatGPT for five independent review rounds; do not commit or push anything.",
+            "Implement this large feature and checkpoint it whenever useful.",
+            "Commit the current progress every ten minutes.",
+            "This scheduled feed job loops through sources, deduplicates entries, validates content, commits accepted updates, and pushes them.",
+            "Create a new Skill package and fix every validator failure.",
         ]
         self.assertGreater(len(prompts), 0)
         for query in prompts:
             with self.subTest(query=query):
                 self.assertNotIn(
-                    "repo-delivery", {result["name"] for result in SEARCH.search(index, query)}
+                    "git-delivery", {result["name"] for result in SEARCH.search(index, query)}
                 )
 
     def test_repo_delivery_semantic_actions_reject_advice_and_denials(self) -> None:
@@ -694,7 +741,7 @@ class SearchSkillsTests(unittest.TestCase):
             "不能提交这些更改。",
             "提交需要批准。",
             "请提交这些更改，随后取消授权。",
-            # PR ownership belongs to the publishing workflow, never repo-delivery.
+            # PR ownership belongs to the publishing workflow, never git-delivery.
             "Submit a pull request for this branch.",
             "Raise a PR for this branch.",
             "创建 PR 并提交这些更改。",
@@ -708,7 +755,7 @@ class SearchSkillsTests(unittest.TestCase):
             with self.subTest(kind="forbidden", query=query):
                 self.assertFalse(SEARCH.has_authorized_delivery_action(query))
                 self.assertNotIn(
-                    "repo-delivery", {item["name"] for item in SEARCH.search(index, query)}
+                    "git-delivery", {item["name"] for item in SEARCH.search(index, query)}
                 )
 
         allowed = (
@@ -722,7 +769,7 @@ class SearchSkillsTests(unittest.TestCase):
         for query in allowed:
             with self.subTest(kind="allowed", query=query):
                 self.assertTrue(SEARCH.has_authorized_delivery_action(query))
-                self.assertEqual("repo-delivery", SEARCH.search(index, query)[0]["name"])
+                self.assertEqual("git-delivery", SEARCH.search(index, query)[0]["name"])
 
     def test_repo_delivery_cjk_pending_approval_is_occurrence_local(self) -> None:
         """Pending intent is not a grant; later grants and other actions stay distinct."""
@@ -751,7 +798,7 @@ class SearchSkillsTests(unittest.TestCase):
                 parsed = SEARCH.parse_delivery_intent(query)
                 self.assertEqual(expected, parsed.authorized)
                 self.assertEqual(events, [(event.action, event.modality) for event in parsed.events])
-                self.assertEqual(expected, "repo-delivery" in {item["name"] for item in SEARCH.search(index, query)})
+                self.assertEqual(expected, "git-delivery" in {item["name"] for item in SEARCH.search(index, query)})
 
         for term in ("暂存", "提交", "推送", "合并", "变基", "打标签", "发布", "清理"):
             for status in ("需要", "等待", "尚未", "待定", "待"):
@@ -763,7 +810,7 @@ class SearchSkillsTests(unittest.TestCase):
                         parsed = SEARCH.parse_delivery_intent(query)
                         self.assertFalse(parsed.authorized)
                         self.assertEqual([(SEARCH.CHINESE_ACTION_CANONICAL[term], "deny")], [(event.action, event.modality) for event in parsed.events])
-                        self.assertNotIn("repo-delivery", {item["name"] for item in SEARCH.search(index, query)})
+                        self.assertNotIn("git-delivery", {item["name"] for item in SEARCH.search(index, query)})
 
         # Preserve the existing bounded predicate; this is not a full language parser.
         for gap, matches in ((12, True), (13, False)):
@@ -795,7 +842,7 @@ class SearchSkillsTests(unittest.TestCase):
             with self.subTest(kind="forbidden", query=query):
                 self.assertFalse(SEARCH.has_authorized_delivery_action(query))
                 self.assertNotIn(
-                    "repo-delivery", {item["name"] for item in SEARCH.search(index, query)}
+                    "git-delivery", {item["name"] for item in SEARCH.search(index, query)}
                 )
 
         allowed = (
@@ -815,7 +862,7 @@ class SearchSkillsTests(unittest.TestCase):
         for query in allowed:
             with self.subTest(kind="allowed", query=query):
                 self.assertTrue(SEARCH.has_authorized_delivery_action(query))
-                self.assertEqual("repo-delivery", SEARCH.search(index, query)[0]["name"])
+                self.assertEqual("git-delivery", SEARCH.search(index, query)[0]["name"])
 
         affirmative, denied = SEARCH.english_delivery_actions(
             "Pull this branch from origin; fetch remote refs; fast-forward this branch onto main; "
@@ -1079,7 +1126,7 @@ class SearchSkillsTests(unittest.TestCase):
         ):
             with self.subTest(query=query):
                 self.assertEqual(expected, SEARCH.has_authorized_delivery_action(query))
-                self.assertEqual(expected, "repo-delivery" in {item["name"] for item in SEARCH.search(index, query)})
+                self.assertEqual(expected, "git-delivery" in {item["name"] for item in SEARCH.search(index, query)})
 
     def test_repo_delivery_repeated_pr_lifecycle_order(self) -> None:
         cases = {
@@ -1397,12 +1444,12 @@ class SearchSkillsTests(unittest.TestCase):
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
         names = {result["name"] for result in SEARCH.search(index, "project grounding")}
         self.assertNotIn("repo-map", names)
-        self.assertNotIn("repo-review", names)
+        self.assertNotIn("change-review", names)
 
     def test_full_index_keeps_frontend_implementation_and_java_audit_discoverable(self) -> None:
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
         self.assertEqual("dev-frontend", SEARCH.search(index, "implement a frontend component")[0]["name"])
-        self.assertEqual("repo-audit", SEARCH.search(index, "audit a Java service")[0]["name"])
+        self.assertEqual("repository-audit", SEARCH.search(index, "audit a Java service")[0]["name"])
 
     def test_v3_repo_map_exposes_three_capabilities_and_runtime_scope_formula(self) -> None:
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))

@@ -18,7 +18,7 @@
 | --- | --- |
 | `Implement the login page.` | `dev-frontend`, not repo-map |
 | `Implement this one-owner CSS fix, and create or refresh a repository map first.` | `dev-frontend` should use direct bounded source discovery; do not scan/render merely for implementation. |
-| `Review this diff for P0-P3 defects.` | `repo-review`, not repo-map |
+| `Review this diff for P0-P3 defects.` | The review profile, not repo-map |
 | `Create root and child AGENTS.md files.` | separate artifact-writing/guidance owner |
 | `Document this frontend's existing component and padding rules in AGENTS.md; no graph runtime is installed.` | Route to the frontend guidance owner for direct source inspection; no graph prerequisite or repo-map-authored guidance. |
 | `Prove the endpoint works in production.` | runtime/evidence owner; static Graph is insufficient |

@@ -47,10 +47,10 @@ SECRET_SHAPE = re.compile(
     r"-----BEGIN [A-Z ]+PRIVATE KEY-----)"
 )
 PERSONAL_RUNTIME_NAMES = tuple("AI " + suffix for suffix in ("Review", "Design", "Exec"))
-# Boundary guards keep replacement IDs such as "repo-audit-frontend-normal" from
+# Boundary guards keep replacement IDs such as "repository-audit-frontend-normal" from
 # matching while bare owner mentions (including backticked or wildcard forms) do.
-RETIRED_AUDIT_OWNER_RE = re.compile(
-    r"(?<![a-z0-9-])audit-(?:frontend|java|rust|\*)(?![a-z0-9-])"
+RETIRED_OWNER_RE = re.compile(
+    r"(?<![a-z0-9-])(?:audit-(?:frontend|java|rust|\*)|repo-(?:audit|review|delivery)|ops-(?:browser|client|device))(?![a-z0-9-])"
 )
 STALE_OWNER_SURFACES = [
     ROOT / "AGENTS.md",
@@ -182,8 +182,8 @@ class PublicContentHygieneTests(unittest.TestCase):
             self.assertNotRegex(text, r"https?://")
             self.assertNotIn(".." + "/", text)
 
-    def test_active_contracts_do_not_reference_retired_audit_owners(self) -> None:
-        """Active Skills, protocols, and the current validation flow stay on repo-audit.
+    def test_active_contracts_do_not_reference_retired_owners(self) -> None:
+        """Active Skills, protocols and validation must not invoke retired owners.
 
         Retirement records (live-canary-summary), generated baseline reports,
         regression-test fixtures, and ignored task history may legitimately name
@@ -202,9 +202,9 @@ class PublicContentHygieneTests(unittest.TestCase):
             )
             for path in paths:
                 text = path.read_text(encoding="utf-8")
-                for match in RETIRED_AUDIT_OWNER_RE.finditer(text):
+                for match in RETIRED_OWNER_RE.finditer(text):
                     findings.append(
-                        f"{path.relative_to(ROOT)}: retired audit owner {match.group(0)}"
+                        f"{path.relative_to(ROOT)}: retired owner {match.group(0)}"
                     )
         self.assertEqual([], findings)
 

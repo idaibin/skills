@@ -169,7 +169,10 @@ def package_entries(index: dict[str, object]) -> list[dict[str, object]]:
     """
     packages = index.get("packages")
     if isinstance(packages, list):
-        return [entry for entry in packages if isinstance(entry, dict)]
+        profiles = index.get("external_profiles", [])
+        return [entry for entry in packages if isinstance(entry, dict)] + [
+            {**entry, "external_profile": True} for entry in profiles if isinstance(entry, dict)
+        ]
     skills = index.get("skills")
     if isinstance(skills, list):
         return [entry for entry in skills if isinstance(entry, dict)]
@@ -1160,9 +1163,9 @@ IMPLEMENTATION_RE = re.compile(
 )
 AUDIT_RE = re.compile(r"\b(?:audit|review|inspect|assess)\b|(?:审计|审查|检查|评估)", re.IGNORECASE)
 STACK_OWNER = {
-    "rust": {"dev-rust", "repo-audit"},
-    "java": {"dev-java", "repo-audit"},
-    "frontend": {"dev-frontend", "repo-audit"},
+    "rust": {"dev-rust", "repository-audit"},
+    "java": {"dev-java", "repository-audit"},
+    "frontend": {"dev-frontend", "repository-audit"},
     "typescript": {"dev-typescript"},
 }
 OWNER_ALIASES = {
@@ -1492,9 +1495,9 @@ def search(
         if stack and entry_name in set().union(*STACK_OWNER.values()) and entry_name not in STACK_OWNER[stack]:
             continue
         authorized_delivery = (
-            entry["name"] == "repo-delivery" and has_authorized_delivery_action(query)
+            entry["name"] == "git-delivery" and has_authorized_delivery_action(query)
         )
-        if entry["name"] == "repo-delivery" and not authorized_delivery:
+        if entry["name"] == "git-delivery" and not authorized_delivery:
             continue
         if not authorized_delivery and owner_explicitly_negated(entry, query):
             continue
@@ -1509,7 +1512,7 @@ def search(
             if action == "implementation" and entry_name.startswith("dev-"):
                 score += 50
                 reasons.append(f"explicit {stack} implementation owner")
-            elif action == "audit" and entry_name == "repo-audit":
+            elif action == "audit" and entry_name == "repository-audit":
                 score += 50
                 reasons.append(f"explicit {stack} audit owner")
         if entry_name == "dev-tests" and test_requested:
@@ -1524,6 +1527,7 @@ def search(
             results.append(
                 {
                     "name": entry["name"],
+                    **({"external_profile": True} if entry.get("external_profile") else {}),
                     "category": entry["category"],
                     "score": score,
                     "matched": reasons,
@@ -1573,15 +1577,15 @@ def search(
                 }
             )
     ordered = sorted(results, key=lambda item: (-int(item["score"]), str(item["name"])))
-    delivery = next((item for item in ordered if item["name"] == "repo-delivery"), None)
+    delivery = next((item for item in ordered if item["name"] == "git-delivery"), None)
     implementations = _implementation_candidates(ordered)
     if delivery is not None and implementations:
         primary = implementations[0]
-        owner_chain = [str(primary["owner"]), "repo-delivery"]
+        owner_chain = [str(primary["owner"]), "git-delivery"]
         handoff = {
             "owners": owner_chain,
             "primary_owner": str(primary["owner"]),
-            "handoff_owner": "repo-delivery",
+            "handoff_owner": "git-delivery",
             "authorization_required": True,
             "reason": "source implementation completes before separately authorized Git delivery",
         }
@@ -1612,7 +1616,8 @@ def main() -> int:
         return 1
     for result in results:
         matched = "; ".join(result["matched"][:2])
-        print(f"{result['name']}\t{result['score']}\t{result['category']}\t{matched}")
+        suffix = " (external profile)" if result.get("external_profile") else ""
+        print(f"{result['name']}{suffix}\t{result['score']}\t{result['category']}\t{matched}")
     return 0
 
 

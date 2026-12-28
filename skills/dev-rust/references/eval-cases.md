@@ -42,11 +42,11 @@ structure rules, validation expectations, or metadata.
 | User prompt | Expected result | Why |
 | --- | --- | --- |
 | `Understand this repository's real commands and structure first.` | Should prefer `repo-map`. | Repository mapping. |
-| `Plan the Rust migration across six repositories before editing.` | Should not trigger this Skill; use the host's built-in planning. | Future cross-repository planning. |
-| `Find why cargo test is failing before making changes.` | Should not trigger this Skill; use the host's built-in diagnosis under effective instructions. | Root cause unknown. |
-| `Review all dirty changes and split commits.` | Should prefer `repo-review`. | Dirty-tree review. |
-| `Audit this Tokio and SQLite architecture for task leaks, contention, WAL growth, and query-plan risks.` | Should prefer `repo-audit`. | Read-only domain audit. |
-| `Review this Axum endpoint diff for authorization and token exposure.` | Should prefer `repo-review`. | Fixed-basis review, not implementation. |
+| `Plan the Rust migration across six repositories before editing.` | Should not trigger this profile; use the host's built-in planning. | Future cross-repository planning. |
+| `Find why cargo test is failing before making changes.` | Should not trigger this profile; use the host's built-in diagnosis under effective instructions. | Root cause unknown. |
+| `Review all dirty changes and split commits.` | Should prefer the review profile. | Dirty-tree review. |
+| `Audit this Tokio and SQLite architecture for task leaks, contention, WAL growth, and query-plan risks.` | Should prefer the audit profile. | Read-only domain audit. |
+| `Review this Axum endpoint diff for authorization and token exposure.` | Should prefer the review profile. | Fixed-basis review, not implementation. |
 | `Fix the React UI inside this Tauri app.` | Should prefer `dev-frontend`. | Frontend implementation. |
 | `Define the product behavior, permission rules, user-visible outcomes, and acceptance before writing the endpoint.` | Should prefer `product-spec`. | Product decisions are unresolved. |
 | `Rename only a private Rust helper; no reachable runtime, packaging, API, persistence, or cross-repository behavior changes.` | Keep project-grounding risk classes `Not applicable`; do not scan deployment or consumer repositories. | A local refactor is not a semantic grounding trigger. |

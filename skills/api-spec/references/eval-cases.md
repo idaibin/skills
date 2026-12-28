@@ -15,7 +15,7 @@
 | Decide who can approve the feature and what rejection means | product-spec owns the unresolved feature decision |
 | Resolve a shared term used differently by two services | domain-modeling owns the shared meaning |
 | Implement the accepted Java controller and DTO | dev-java owns implementation |
-| Independently review a fixed API contract change | repo-review owns the findings |
+| Independently review a fixed API contract change | The review profile owns the findings |
 
 ## Quality Eval
 

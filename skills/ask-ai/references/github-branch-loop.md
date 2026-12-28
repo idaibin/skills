@@ -17,12 +17,12 @@ Use local `git` first. Use `gh` or GitHub tooling only when PR, CI, compare URL,
 
 1. Fix the branch/commit/diff basis and write an unbiased `<review-id>-package.md`.
 2. Stop for package-only requests.
-3. Run a bounded `repo-review` and, only when authorized, independent selected-provider review. Neither receives another reviewer's conclusions before reporting.
+3. Run a bounded local review and, only when authorized, independent selected-provider review. Neither receives another reviewer's conclusions before reporting.
 4. Append attributed external-provider output to `<review-id>-response.md`; locally verify and deduplicate all finding sets.
 5. Stop with locally confirmed/rejected findings unless the user also requested source fixes.
-6. When fixes are authorized, route confirmed issues to the matching owner, rerun the original failure path and proportionate validation, freeze a new Worktree fingerprint, and run Worktree `repo-review`; use immutable fixed-basis review only after a commit exists.
+6. When fixes are authorized, route confirmed issues to the matching owner, rerun the original failure path and proportionate validation, freeze a new Worktree fingerprint, and run the worktree review; use immutable fixed-basis review only after a commit exists.
 7. Repeat a provider only with explicit authorization and an independently useful result; apply any task-defined high-risk gate.
-8. If delivery is requested, hand exact verified paths to `repo-delivery`; this skill never stages, commits, or pushes.
+8. If delivery is requested, hand exact verified paths to the Git delivery profile; this skill never stages, commits, or pushes.
 
 Codex is strongest at exact code, call-chain, generated-artifact, CI, and compatibility evidence. External providers challenge product logic, scope, architecture tradeoffs, alternatives, and cross-domain blind spots. Codex locally validates every layer. Local confirmation is not source-change authorization.
 
@@ -37,13 +37,13 @@ these are true:
 - the exact review commit can be created and pushed without force.
 
 Hand the exact paths, commit requirement, target remote/branch, and validation evidence
-to `repo-delivery`. After it reports a successful push, record the canonical
+to the Git delivery profile. After it reports a successful push, record the canonical
 repository URL, branch, and full SHA as the immutable provider basis. This skill never
 stages, commits, pushes, opens a PR, merges, or force-pushes. If any condition is
 missing, send or package only the necessary files and bounded plan instead; do not
 expand Git authority to make repository review possible.
 
-Before handing off to `repo-delivery`:
+Before handing off to the Git delivery profile:
 
 - inspect changed paths and diff stat
 - identify the exact related paths for delivery
@@ -51,7 +51,7 @@ Before handing off to `repo-delivery`:
 - never stage the raw `.codex/reviews/` workspace
 - state that broad staging is forbidden
 
-`repo-delivery` owns staging, cached-diff verification, commit creation, and push.
+The Git delivery profile owns staging, cached-diff verification, commit creation, and push.
 Preserve exact user-supplied commit text; otherwise let that skill apply the
 repository's commit convention.
 
@@ -84,7 +84,7 @@ Each pass should include:
 ## Stop Conditions
 
 Complete when the post-fix basis is stable, required validation passes, and final
-`repo-review` has no actionable finding. Stop earlier when validation needs user
+The review profile has no actionable finding. Stop earlier when validation needs user
 input, browser/account state is wrong, unrelated dirty work cannot be separated,
 content would expose secrets, or the next external/delivery action lacks authorization.
 External-provider agreement is neither necessary nor sufficient for completion.

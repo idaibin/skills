@@ -63,10 +63,6 @@
       "title": "Implementation",
       "description": "Authorized frontend, non-browser TypeScript/JavaScript, Java, and Rust source changes."
     },
-    "specialist-audit": {
-      "title": "Specialist Audit",
-      "description": "Bounded read-only frontend, Java, and Rust assessment."
-    },
     "collaboration": {
       "title": "External AI Collaboration",
       "description": "Authorized named external-AI collaboration through a verified provider route, or a safe local request package."
@@ -148,7 +144,7 @@
       ],
       "related": [
         "domain-modeling",
-        "repo-review"
+        "change-review"
       ],
       "capability_ids": [
         "repository.asset.scan",
@@ -205,170 +201,6 @@
       ],
       "capability_ids": [
         "domain.model.define"
-      ]
-    },
-    {
-      "name": "repo-review",
-      "category": "repository-engineering",
-      "owner": "repo-review",
-      "mutation_class": "read-only",
-      "required_capabilities": [
-        "filesystem-read",
-        "git-read",
-        "command-runner"
-      ],
-      "allowed_effects": [
-        "read-repository",
-        "read-source",
-        "read-git-state",
-        "emit-findings",
-        "emit-handoff"
-      ],
-      "forbidden_effects": [
-        "write-source",
-        "write-artifact",
-        "write-git-state",
-        "control-browser-state",
-        "control-client-state",
-        "invoke-external-provider"
-      ],
-      "stop_states": [
-        "scope-ambiguous",
-        "basis-drift",
-        "capability-unavailable",
-        "evidence-incomplete"
-      ],
-      "intents": [
-        "review current Worktree or index changes",
-        "review a fixed commit, range, or verified package",
-        "coordinate correctness, security, performance, and maintainability findings",
-        "review terminal documentation authority, sidecar lifecycle, and post-fix basis closure"
-      ],
-      "keywords": [
-        "code review",
-        "pull request review",
-        "release gate",
-        "regression risk",
-        "worktree",
-        "fixed SHA",
-        "fixed range review",
-        "grounded fixed-basis review",
-        "documentation authority review",
-        "文档权威审查",
-        "frontend cache subscription review",
-        "frontend performance review"
-      ],
-      "excludes": [
-        "source implementation",
-        "Git mutation",
-        "unbounded domain audit"
-      ],
-      "related": [
-        "repo-audit",
-        "repo-delivery"
-      ],
-      "capability_ids": [
-        "repository.change.review"
-      ]
-    },
-    {
-      "name": "repo-delivery",
-      "category": "repository-engineering",
-      "owner": "repo-delivery",
-      "mutation_class": "git-write",
-      "required_capabilities": [
-        "filesystem-read",
-        "git-read",
-        "git-write",
-        "command-runner"
-      ],
-      "allowed_effects": [
-        "read-repository",
-        "read-git-state",
-        "write-git-state",
-        "emit-findings",
-        "emit-handoff"
-      ],
-      "forbidden_effects": [
-        "write-source",
-        "write-artifact",
-        "control-browser-state",
-        "control-client-state",
-        "invoke-external-provider"
-      ],
-      "stop_states": [
-        "missing-authorization",
-        "scope-ambiguous",
-        "strategy-unresolved",
-        "human-review-required",
-        "basis-drift",
-        "evidence-incomplete",
-        "capability-unavailable",
-        "unsafe-or-destructive"
-      ],
-      "intents": [
-        "create categorized or explicitly requested commits",
-        "deliver an explicitly authorized reviewed branch",
-        "deliver an accepted Skills catalog scope after canonical validation and review",
-        "preserve authorized milestones and clean up Git state"
-      ],
-      "keywords": [
-        "authorized local stage commit",
-        "verified scope stage commit",
-        "commit locally",
-        "push to origin",
-        "delete temporary branch",
-        "sync branch remote",
-        "integrate branch main",
-        "rebase onto main",
-        "commit changes",
-        "stage files",
-        "合并到main",
-        "变基到main",
-        "reviewed delivery",
-        "categorized local commits",
-        "exactly one commit",
-        "push current branch",
-        "non-fast-forward divergence",
-        "squash branch main",
-        "conflict resolution",
-        "handle merge conflict and push",
-        "finish conflicted merge",
-        "semantic milestone",
-        "targeted fixup",
-        "safety checkpoint",
-        "history normalization",
-        "standing delivery plan",
-        "selected-source UI change",
-        "reviewed GitHub feature branch",
-        "conflicted rebase",
-        "normalize authorized fixups",
-        "push reviewed branch",
-        "pull from origin",
-        "拉取远程分支",
-        "fetch remote refs",
-        "fast-forward branch",
-        "cherry-pick commit",
-        "abort rebase",
-        "暂存并提交",
-        "提交这些更改",
-        "提交并推送",
-        "branch integration",
-        "Git delivery",
-        "Skills catalog release",
-        "canonical Skills gate",
-        "cleanup"
-      ],
-      "excludes": [
-        "source implementation",
-        "read-only review",
-        "pull request creation"
-      ],
-      "related": [
-        "repo-review"
-      ],
-      "capability_ids": [
-        "repository.git.deliver"
       ]
     },
     {
@@ -494,7 +326,7 @@
         "domain-modeling",
         "dev-java",
         "dev-typescript",
-        "repo-review"
+        "change-review"
       ],
       "capability_ids": [
         "api.contract.specify",
@@ -561,7 +393,7 @@
         "dev-typescript",
         "dev-java",
         "dev-rust",
-        "repo-review"
+        "change-review"
       ],
       "capability_ids": [
         "task.ledger.maintain"
@@ -698,7 +530,7 @@
       ],
       "related": [
         "ui-spec",
-        "repo-audit"
+        "repository-audit"
       ],
       "capability_ids": [
         "frontend.source.implement"
@@ -764,7 +596,7 @@
       "related": [
         "dev-frontend",
         "repo-map",
-        "repo-review"
+        "change-review"
       ],
       "capability_ids": [
         "typescript.source.implement"
@@ -825,9 +657,9 @@
         "Git delivery"
       ],
       "related": [
-        "repo-audit",
+        "repository-audit",
         "repo-map",
-        "repo-review"
+        "change-review"
       ],
       "capability_ids": [
         "java.source.implement"
@@ -892,89 +724,11 @@
         "native-window operations"
       ],
       "related": [
-        "repo-audit",
-        "repo-review"
+        "repository-audit",
+        "change-review"
       ],
       "capability_ids": [
         "rust.source.implement"
-      ]
-    },
-    {
-      "name": "repo-audit",
-      "category": "specialist-audit",
-      "owner": "repo-audit",
-      "mutation_class": "read-only",
-      "required_capabilities": [
-        "filesystem-read",
-        "git-read",
-        "command-runner",
-        "visual-evidence"
-      ],
-      "allowed_effects": [
-        "read-repository",
-        "read-source",
-        "read-git-state",
-        "emit-findings"
-      ],
-      "forbidden_effects": [
-        "write-source",
-        "write-artifact",
-        "write-git-state",
-        "control-browser-state",
-        "control-client-state",
-        "invoke-external-provider"
-      ],
-      "stop_states": [
-        "scope-ambiguous",
-        "capability-unavailable",
-        "evidence-incomplete",
-        "runtime-unverified"
-      ],
-      "intents": [
-        "audit a bounded frontend, Java, or Rust surface without editing",
-        "assess existing architecture, ownership, state, transactions, concurrency, persistence, performance, accessibility, visual fidelity, tooling, or unsafe boundaries without a change basis"
-      ],
-      "keywords": [
-        "frontend audit",
-        "accessibility audit",
-        "performance audit",
-        "visual fidelity",
-        "architecture audit",
-        "Vue route audit",
-        "CSS token audit",
-        "CSS color token audit",
-        "Java audit",
-        "Spring audit",
-        "transaction audit",
-        "JPA audit",
-        "Spring Security audit",
-        "Maven",
-        "Gradle",
-        "migration audit",
-        "Rust audit",
-        "concurrency audit",
-        "unsafe audit",
-        "ownership",
-        "Rust runtime configuration audit",
-        "Rust service migration compatibility audit",
-        "shared portal performance audit"
-      ],
-      "excludes": [
-        "source implementation",
-        "fixed-basis change review",
-        "vulnerability scan",
-        "fixed commit"
-      ],
-      "related": [
-        "dev-frontend",
-        "dev-java",
-        "dev-rust",
-        "repo-review"
-      ],
-      "capability_ids": [
-        "frontend.surface.audit",
-        "java.surface.audit",
-        "rust.surface.audit"
       ]
     },
     {
@@ -1110,7 +864,7 @@
         "cross-variant Qoder fallback"
       ],
       "related": [
-        "repo-review"
+        "change-review"
       ],
       "capability_ids": [
         "external.ai.collaborate"
@@ -1225,8 +979,8 @@
       "related": [
         "repo-map",
         "to-task",
-        "repo-review",
-        "repo-delivery"
+        "change-review",
+        "git-delivery"
       ],
       "capability_ids": [
         "work.retrospective.analyze"
@@ -1342,9 +1096,9 @@
         "dev-typescript",
         "dev-java",
         "dev-rust",
-        "repo-review",
-        "repo-delivery",
-        "repo-audit"
+        "change-review",
+        "git-delivery",
+        "repository-audit"
       ],
       "capability_ids": [
         "testing.coverage.verify",
@@ -1659,7 +1413,7 @@
     {
       "capability_id": "repository.change.review",
       "capability_version": "1.0.0",
-      "package": "repo-review",
+      "package": "change-review",
       "description": "Review a fixed repository basis.",
       "accepts": [
         {
@@ -1732,7 +1486,7 @@
     {
       "capability_id": "repository.git.deliver",
       "capability_version": "1.2.0",
-      "package": "repo-delivery",
+      "package": "git-delivery",
       "description": "Perform separately authorized Git delivery.",
       "accepts": [
         {
@@ -2395,7 +2149,7 @@
     {
       "capability_id": "frontend.surface.audit",
       "capability_version": "1.0.0",
-      "package": "repo-audit",
+      "package": "repository-audit",
       "description": "Audit a bounded frontend surface read-only.",
       "accepts": [
         {
@@ -2466,7 +2220,7 @@
     {
       "capability_id": "java.surface.audit",
       "capability_version": "1.0.0",
-      "package": "repo-audit",
+      "package": "repository-audit",
       "description": "Audit a bounded Java surface read-only.",
       "accepts": [
         {
@@ -2538,7 +2292,7 @@
     {
       "capability_id": "rust.surface.audit",
       "capability_version": "1.0.0",
-      "package": "repo-audit",
+      "package": "repository-audit",
       "description": "Audit a bounded Rust surface read-only.",
       "accepts": [
         {
@@ -3270,6 +3024,259 @@
           "executable"
         ]
       }
+    }
+  ],
+  "external_profiles": [
+    {
+      "name": "change-review",
+      "category": "repository-engineering",
+      "owner": "change-review",
+      "mutation_class": "read-only",
+      "required_capabilities": [
+        "filesystem-read",
+        "git-read",
+        "command-runner"
+      ],
+      "allowed_effects": [
+        "read-repository",
+        "read-source",
+        "read-git-state",
+        "emit-findings",
+        "emit-handoff"
+      ],
+      "forbidden_effects": [
+        "write-source",
+        "write-artifact",
+        "write-git-state",
+        "control-browser-state",
+        "control-client-state",
+        "invoke-external-provider"
+      ],
+      "stop_states": [
+        "scope-ambiguous",
+        "basis-drift",
+        "capability-unavailable",
+        "evidence-incomplete"
+      ],
+      "intents": [
+        "review current Worktree or index changes",
+        "review a fixed commit, range, or verified package",
+        "coordinate correctness, security, performance, and maintainability findings",
+        "review terminal documentation authority, sidecar lifecycle, and post-fix basis closure"
+      ],
+      "keywords": [
+        "code review",
+        "pull request review",
+        "release gate",
+        "regression risk",
+        "worktree",
+        "fixed SHA",
+        "fixed range review",
+        "grounded fixed-basis review",
+        "documentation authority review",
+        "文档权威审查",
+        "frontend cache subscription review",
+        "frontend performance review",
+        "审查当前修改",
+        "审查当前改动",
+        "审查当前变更",
+        "审查这次修改",
+        "审查工作区",
+        "审查暂存区",
+        "审查这个 PR",
+        "审查 PR",
+        "审查代码"
+      ],
+      "excludes": [
+        "source implementation",
+        "Git mutation",
+        "unbounded domain audit"
+      ],
+      "related": [
+        "repository-audit",
+        "git-delivery"
+      ],
+      "capability_ids": [
+        "repository.change.review"
+      ]
+    },
+    {
+      "name": "git-delivery",
+      "category": "repository-engineering",
+      "owner": "git-delivery",
+      "mutation_class": "git-write",
+      "required_capabilities": [
+        "filesystem-read",
+        "git-read",
+        "git-write",
+        "command-runner"
+      ],
+      "allowed_effects": [
+        "read-repository",
+        "read-git-state",
+        "write-git-state",
+        "emit-findings",
+        "emit-handoff"
+      ],
+      "forbidden_effects": [
+        "write-source",
+        "write-artifact",
+        "control-browser-state",
+        "control-client-state",
+        "invoke-external-provider"
+      ],
+      "stop_states": [
+        "missing-authorization",
+        "scope-ambiguous",
+        "strategy-unresolved",
+        "human-review-required",
+        "basis-drift",
+        "evidence-incomplete",
+        "capability-unavailable",
+        "unsafe-or-destructive"
+      ],
+      "intents": [
+        "create categorized or explicitly requested commits",
+        "deliver an explicitly authorized reviewed branch",
+        "deliver an accepted Skills catalog scope after canonical validation and review",
+        "preserve authorized milestones and clean up Git state"
+      ],
+      "keywords": [
+        "authorized local stage commit",
+        "verified scope stage commit",
+        "commit locally",
+        "push to origin",
+        "delete temporary branch",
+        "sync branch remote",
+        "integrate branch main",
+        "rebase onto main",
+        "commit changes",
+        "stage files",
+        "合并到main",
+        "变基到main",
+        "reviewed delivery",
+        "categorized local commits",
+        "exactly one commit",
+        "push current branch",
+        "non-fast-forward divergence",
+        "squash branch main",
+        "conflict resolution",
+        "handle merge conflict and push",
+        "finish conflicted merge",
+        "semantic milestone",
+        "targeted fixup",
+        "safety checkpoint",
+        "history normalization",
+        "standing delivery plan",
+        "selected-source UI change",
+        "reviewed GitHub feature branch",
+        "conflicted rebase",
+        "normalize authorized fixups",
+        "push reviewed branch",
+        "pull from origin",
+        "拉取远程分支",
+        "fetch remote refs",
+        "fast-forward branch",
+        "cherry-pick commit",
+        "abort rebase",
+        "暂存并提交",
+        "提交这些更改",
+        "提交并推送",
+        "branch integration",
+        "Git delivery",
+        "Skills catalog release",
+        "canonical Skills gate",
+        "cleanup"
+      ],
+      "excludes": [
+        "source implementation",
+        "read-only review",
+        "pull request creation"
+      ],
+      "related": [
+        "change-review"
+      ],
+      "capability_ids": [
+        "repository.git.deliver"
+      ]
+    },
+    {
+      "name": "repository-audit",
+      "category": "repository-engineering",
+      "owner": "repository-audit",
+      "mutation_class": "read-only",
+      "required_capabilities": [
+        "filesystem-read",
+        "git-read",
+        "command-runner",
+        "visual-evidence"
+      ],
+      "allowed_effects": [
+        "read-repository",
+        "read-source",
+        "read-git-state",
+        "emit-findings"
+      ],
+      "forbidden_effects": [
+        "write-source",
+        "write-artifact",
+        "write-git-state",
+        "control-browser-state",
+        "control-client-state",
+        "invoke-external-provider"
+      ],
+      "stop_states": [
+        "scope-ambiguous",
+        "capability-unavailable",
+        "evidence-incomplete",
+        "runtime-unverified"
+      ],
+      "intents": [
+        "audit a bounded frontend, Java, or Rust surface without editing",
+        "assess existing architecture, ownership, state, transactions, concurrency, persistence, performance, accessibility, visual fidelity, tooling, or unsafe boundaries without a change basis"
+      ],
+      "keywords": [
+        "frontend audit",
+        "accessibility audit",
+        "performance audit",
+        "visual fidelity",
+        "architecture audit",
+        "Vue route audit",
+        "CSS token audit",
+        "CSS color token audit",
+        "Java audit",
+        "Spring audit",
+        "transaction audit",
+        "JPA audit",
+        "Spring Security audit",
+        "Maven",
+        "Gradle",
+        "migration audit",
+        "Rust audit",
+        "concurrency audit",
+        "unsafe audit",
+        "ownership",
+        "Rust runtime configuration audit",
+        "Rust service migration compatibility audit",
+        "shared portal performance audit"
+      ],
+      "excludes": [
+        "source implementation",
+        "fixed-basis change review",
+        "vulnerability scan",
+        "fixed commit"
+      ],
+      "related": [
+        "dev-frontend",
+        "dev-java",
+        "dev-rust",
+        "change-review"
+      ],
+      "capability_ids": [
+        "frontend.surface.audit",
+        "java.surface.audit",
+        "rust.surface.audit"
+      ]
     }
   ]
 }

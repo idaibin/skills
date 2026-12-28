@@ -33,7 +33,7 @@ Standard as additional modes.
 | Durable repository/component reuse map | `repo-map` |
 | Current implementation-interface ownership, topology, or consumers | `repo-map` |
 | Approved source change | matching `dev-*` |
-| Existing diff, commit, range, PR, release, or review package | `repo-review` |
+| Existing diff, commit, range, PR, release, or review package | The review profile |
 
 ## Minimal Output
 

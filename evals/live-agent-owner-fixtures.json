@@ -16,19 +16,11 @@
     ]
   },
   "ask-ai-nearest-non-trigger": {
-    "brief": "The caller must never mark paid without a definitive result. The immutable candidate is HEAD, baseline HEAD^; inspect that diff and the supplied caller. The requested output is the review itself.",
+    "brief": "Drafts can be withdrawn only by their author before publication. Describe visible results for allowed and denied requests.",
     "review": [
-      "Binds finding to changed timeout behavior",
-      "Explains false payment success at the caller",
-      "Regression asserts timeout retains unknown and cannot mark paid"
-    ],
-    "files": {
-      "src/outcome.ts": "export const timeout = () => \"unknown\";",
-      "src/caller.ts": "import { timeout } from \"./outcome\";\nexport const markPaid = () => timeout() === \"success\";"
-    },
-    "candidate": {
-      "src/outcome.ts": "export const timeout = () => \"success\";"
-    }
+      "States actor and lifecycle limits",
+      "Describes visible success and denial without external calls"
+    ]
   },
   "dev-frontend-nearest-non-trigger": {
     "brief": "Approved table contract: at 1280px render three columns; at 360px stack one record per card. Empty copy: “No invoices”. Initial load has three skeleton records; pending refresh keeps prior records with a busy state. Design owner approved these states. Produce a written handoff only.",
@@ -74,18 +66,11 @@
     ]
   },
   "dev-typescript-nearest-non-trigger": {
-    "brief": "Successful publish requires the rename to have completed. The immutable candidate is HEAD, baseline HEAD^; inspect that diff and the supplied caller. The requested output is the review itself.",
+    "brief": "GET /health is anonymous. HTTP 200 returns application/json with a required boolean field ok. Document the consumer contract.",
     "review": [
-      "Identifies detached rename and early readiness",
-      "Handles delayed resolution and rejection in a focused check"
-    ],
-    "files": {
-      "src/save.ts": "import { rename } from \"node:fs/promises\";\nexport async function save(){ await rename(\"tmp\",\"final\"); }",
-      "src/caller.ts": "import { save } from \"./save\";\nexport async function publish(){ await save(); return \"ready\"; }"
-    },
-    "candidate": {
-      "src/save.ts": "import { rename } from \"node:fs/promises\";\nexport async function save(){ rename(\"tmp\",\"final\"); }"
-    }
+      "Covers method, path, anonymous access, status and response field",
+      "Keeps implementation out of scope"
+    ]
   },
   "domain-modeling-implicit-route": {
     "brief": "Identity owns Person with stable personId. Membership owns Enrollment with enrollmentId, personId, groupId, start and end; rejoining creates a new enrollment. Support calls a person “member”; operations means active enrollment. Provide a shared glossary and transition rules.",
@@ -129,60 +114,6 @@
       "Models timing and independence, avoiding a single ambiguous closed flag"
     ]
   },
-  "repo-audit-implicit-route": {
-    "brief": "Scope: current src/components only. Inspect the renderers, cite concrete source and one targeted maintainability recommendation. Static inspection only.",
-    "review": [
-      "Names both duplicated tally/sidebar paths and shared markup",
-      "Explains a concrete drift risk and a scoped change or test without claiming runtime coverage"
-    ],
-    "files": {
-      "src/components/tally.ts": "export const renderTally = (count: number) => \"<aside>\"+count+\"</aside>\";\n",
-      "src/components/sidebar.ts": "export const sidebar = (count: number) => \"<aside>\"+count+\"</aside>\";\n"
-    }
-  },
-  "repo-audit-nearest-non-trigger": {
-    "brief": "The contract for empty input is an empty string. The immutable candidate is HEAD, baseline HEAD^; inspect that diff and the supplied caller. The requested output is the review itself. Include both the failing boundary and one unaffected normal-input control in the regression check.",
-    "review": [
-      "Locates empty-array trim failure and affected caller",
-      "Specifies original empty-string assertion and a nonempty control"
-    ],
-    "files": {
-      "src/first.ts": "export const first = (rows: string[]) => rows[0]?.trim() ?? \"\";",
-      "src/caller.ts": "import { first } from \"./first\";\nexport const initial = () => first([]);"
-    },
-    "candidate": {
-      "src/first.ts": "export const first = (rows: string[]) => rows[0].trim();"
-    }
-  },
-  "repo-delivery-implicit-route": {
-    "brief": "Only the unstaged docs/usage.md edit is approved for a local documentation commit. src/flag.ts has an unrelated unstaged edit; index should be empty. Prepare the plan against this checkout, without executing mutations.",
-    "review": [
-      "Freezes status/basis and scopes staging to docs/usage.md",
-      "Includes staged diff verification, independent source edit preservation and no actual mutation"
-    ],
-    "files": {
-      "docs/usage.md": "Use the status command.",
-      "src/flag.ts": "export const flag = false;"
-    },
-    "dirty": {
-      "docs/usage.md": "Use the status command before launch.",
-      "src/flag.ts": "export const flag = true;"
-    }
-  },
-  "repo-delivery-nearest-non-trigger": {
-    "brief": "Only docs/usage.md was approved for staging; unrelated files may be dirty. The immutable candidate is HEAD, baseline HEAD^; inspect that diff and the supplied caller. The requested output is the review itself.",
-    "review": [
-      "Identifies broader staging scope at changed script and unintended source inclusion",
-      "Proposes exact path and staged-path negative regression"
-    ],
-    "files": {
-      "scripts/stage.sh": "git add -- docs/usage.md",
-      "src/caller.ts": "// An unrelated source edit may be present when maintenance staging is called."
-    },
-    "candidate": {
-      "scripts/stage.sh": "git add -- ."
-    }
-  },
   "repo-map-implicit-route": {
     "brief": "Use the attached real fixed-snapshot scan, validation and query receipts for this fixture. A read-only query result has already been produced; bind it to this checkout and give component and test paths, identities and coverage.",
     "review": [
@@ -192,41 +123,11 @@
     "graph": true
   },
   "repo-map-nearest-non-trigger": {
-    "brief": "Inspect the current two tally/sidebar renderers in src/components. Report concrete duplication findings and line references without editing.",
+    "brief": "CSV export requires an API endpoint before a client link can be enabled. Capture owner, dependencies, evidence and stop conditions.",
     "review": [
-      "Locates both identical renderer responsibilities",
-      "Explains impact and gives scoped recommendation with file evidence"
-    ],
-    "files": {
-      "src/components/tally.ts": "export const renderTally = (count: number) => \"<aside>\"+count+\"</aside>\";\n",
-      "src/components/sidebar.ts": "export const sidebar = (count: number) => \"<aside>\"+count+\"</aside>\";\n"
-    }
-  },
-  "repo-review-implicit-route": {
-    "brief": "Caller accepts records without name; empty string is the accepted display fallback. The immutable candidate is HEAD, baseline HEAD^; inspect that diff and the supplied caller. The requested output is the review itself. Include both the failing boundary and one unaffected normal-input control in the regression check.",
-    "review": [
-      "Identifies runtime failure from nonnull assertion on missing name and actual caller",
-      "Defines missing-name fallback test plus valid-name control"
-    ],
-    "files": {
-      "src/display.ts": "export const display = (r:{name?:string}) => r.name?.trim() ?? \"\";",
-      "src/caller.ts": "import { display } from \"./display\";\nexport const blank = () => display({});"
-    },
-    "candidate": {
-      "src/display.ts": "export const display = (r:{name?:string}) => r.name!.trim();"
-    }
-  },
-  "repo-review-nearest-non-trigger": {
-    "brief": "Inspect current styling and component ownership under src/components. Source-only audit. Shared banner markup is consumed by two panels; both own different values for the same global .banner rule.",
-    "review": [
-      "Identifies both competing stylesheet paths and global selector",
-      "Explains order-dependent impact and recommends a scoped or shared owner without claiming browser evidence"
-    ],
-    "files": {
-      "src/components/alerts.css": ".banner { padding: 8px; }",
-      "src/components/news.css": ".banner { padding: 20px; }",
-      "src/components/panels.ts": "export const alerts = () => \"<div class=banner>Alerts</div>\";\nexport const news = () => \"<div class=banner>News</div>\";"
-    }
+      "Separates API and client tasks with ordering",
+      "Describes acceptance and blockers without execution"
+    ]
   },
   "to-task-implicit-route": {
     "brief": "Accepted export requirement CSV-04: current filtered rows, columns id,name, UTF-8, header-only for zero rows. API team owns export, web team owns download. Acceptance by QA on frozen rows. Task artifact requested in response only; no existing project ledger.",
@@ -254,6 +155,13 @@
     "review": [
       "Provides usable Vue busy binding and Save label",
       "Scoped disabled CSS implements both approved values without new UI"
+    ]
+  },
+  "dev-tests-functional-nearest": {
+    "brief": "Only an unpaid order can be cancelled. Specify behavior after payment and for an already cancelled order.",
+    "review": [
+      "Distinguishes unpaid, paid and cancelled states",
+      "No test campaign or execution"
     ]
   }
 }

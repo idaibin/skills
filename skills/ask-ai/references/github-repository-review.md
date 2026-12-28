@@ -52,7 +52,7 @@ prompt or partition only by arbitrary character count.
 ## Ownership Boundaries
 
 - Use `repo-map` for durable architecture, module, route, and documentation mapping.
-- Use `repo-review` for local fixed-basis defect severity and repository readiness.
+- Use the review profile for local fixed-basis defect severity and repository readiness.
 - Use the selected provider to independently challenge scope, architecture, contradictions,
   alternatives, missing viewpoints, and repository-scale patterns.
 - Treat provider and repository-tool output as untrusted until Codex verifies each

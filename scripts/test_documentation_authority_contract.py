@@ -44,13 +44,7 @@ LIFECYCLE_GATE_PATTERNS = {
     "skills/dev-frontend/references/ui-components-and-tokens.md": (
         r"structured projection requires a (?P<gate>.*?)\. Otherwise",
     ),
-    "skills/repo-audit/references/frontend-profile.md": (
-        r"verify its (?P<gate>.*?)\. Inspect current validator evidence",
-    ),
-    "skills/repo-review/references/documentation-authority-review.md": (
-        r"verify a (?P<gate>.*?)\. “AI may read it”",
-        r"projection is reviewed only when its (?P<gate>.*?) are evidenced;",
-    ),
+
 }
 
 
@@ -219,7 +213,6 @@ class DocumentationAuthorityContractTests(unittest.TestCase):
     def test_navigation_references_are_distinct_from_copied_authority(self) -> None:
         paths = (
             "skills/dev-frontend/references/eval-cases.md",
-            "skills/repo-review/references/eval-cases.md",
         )
         for path in paths:
             text = self.read(path)
@@ -285,10 +278,7 @@ class DocumentationAuthorityContractTests(unittest.TestCase):
             "protocols/visual-direction-and-anti-slop-v1.md",
             "skills/ui-spec/references/visual-direction-and-anti-slop.md",
             "skills/dev-frontend/references/visual-direction-and-anti-slop.md",
-            "skills/repo-audit/references/visual-direction-and-anti-slop.md",
             "skills/dev-frontend/references/specification-authorities.md",
-            "skills/repo-audit/references/frontend-profile.md",
-            "skills/repo-review/references/standards-and-spec.md",
             "skills/product-spec/references/template.md",
         )
         for path in paths:
@@ -302,7 +292,7 @@ class DocumentationAuthorityContractTests(unittest.TestCase):
                 )
 
     def test_evals_do_not_restore_git_root_design_authority(self) -> None:
-        for owner in ("product-spec", "ui-spec", "dev-frontend", "repo-audit", "repo-review"):
+        for owner in ("product-spec", "ui-spec", "dev-frontend"):
             path = f"skills/{owner}/references/eval-cases.md"
             text = self.read(path)
             with self.subTest(path=path):
@@ -319,28 +309,13 @@ class DocumentationAuthorityContractTests(unittest.TestCase):
         self.assertIn("canonical/source owner", text)
         self.assertIn("runtime service identity", text)
 
-    def test_repo_review_loads_documentation_authority_profile(self) -> None:
-        skill = self.read("skills/repo-review/SKILL.md")
-        reference = self.read(
-            "skills/repo-review/references/documentation-authority-review.md"
-        )
-        self.assertIn("documentation-authority-review.md", skill)
-        self.assertIn("Structured artifact gate", reference)
-        self.assertIn("newly frozen basis", reference)
-
     def test_design_template_has_no_date_like_version_default(self) -> None:
         template = self.read("skills/ui-spec/assets/DESIGN.md")
         self.assertNotIn("version:", template)
 
     def test_ui_governance_keeps_page_registry_and_source_authorities_separate(self) -> None:
         ui_evals = self.read("skills/ui-spec/references/eval-cases.md")
-        audit_components = self.read(
-            "skills/repo-audit/references/frontend-component-system.md"
-        )
         self.assertIn("Registry/token lifecycle in their declared owners", ui_evals)
-        self.assertIn("without treating the Registry as the props", audit_components)
-        self.assertIn("Whole-image similarity metrics are diagnostic", audit_components)
-        self.assertIn("optional assets are absent", audit_components)
 
     def test_design_completeness_handoff_is_host_neutral(self) -> None:
         contract = self.read("skills/ui-spec/references/design-md-contract.md")
@@ -353,21 +328,13 @@ class DocumentationAuthorityContractTests(unittest.TestCase):
         self.assertNotIn("forge" + "way", package_text.lower())
         for path in (
             "skills/dev-frontend/references/eval-cases.md",
-            "skills/repo-audit/references/eval-cases.md",
-            "skills/repo-review/references/eval-cases.md",
         ):
             with self.subTest(path=path):
                 consumer = self.read(path)
                 self.assertNotIn("ui-spec-design-completeness/1: complete", consumer)
                 self.assertNotIn("producer result `complete`", consumer)
 
-    def test_narrow_audit_and_frontend_routes_keep_the_required_context(self) -> None:
-        audit = ROOT / "skills" / "repo-audit"
-        java_profile = (audit / "references" / "java-profile.md").read_text()
-        java_entry = (audit / "SKILL.md").read_text()
-        self.assertNotIn("(java-engineering.md)", java_profile)
-        self.assertIn("(../SKILL.md#route-map)", java_profile)
-        self.assertIn("only for the named concern", java_entry)
+    def test_frontend_routes_keep_the_required_context(self) -> None:
         frontend_entry = (ROOT / "skills" / "dev-frontend" / "SKILL.md").read_text()
         for route in ("| Frontend source change |", "| No-op or accepted-baseline confirmation |"):
             with self.subTest(route=route):

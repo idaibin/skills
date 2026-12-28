@@ -1,6 +1,6 @@
 # UI Specification Usage
 
-## Use this Skill for
+## Use this profile for
 
 - turning a selected Product Design result, screenshot, mockup, frame, or accepted current UI into an implementation-ready contract;
 - grounding an unapproved candidate direction in current product/source facts and
@@ -25,7 +25,7 @@ candidate direction -> ui-spec candidate spec + complete prompt
 project-declared shared visual guidance + selected visual source + product facts -> ui-spec
   -> Feature Spec (references shared owners) -> dev-frontend
   -> Design System Spec (updates the existing shared contract) -> affected Feature Specs
-  -> the browser operator or the desktop client operator -> repo-audit -> repo-review -> repo-delivery
+  -> the browser operator or the desktop client operator -> the audit profile -> the review profile -> the Git delivery profile
 ```
 
 A task with an already selected visual source may start directly with `ui-spec`. A

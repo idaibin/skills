@@ -59,7 +59,7 @@ UI outcomes exist, prefer the current host mode's native structured-choice affor
 put the recommendation first and describe the visible consequence or principal
 trade-off. If that affordance is unavailable, identify the limitation at its actual
 scope and use concise numbered options; do not claim that the client as a whole lacks
-the capability or that this Skill created a native control. Record the selected visual
+the capability or that this profile created a native control. Record the selected visual
 outcome and its exact contract mapping before recomputing the affected frontier.
 
 Stop when the slice passes its UI contract gates; do not traverse its product decision
@@ -176,7 +176,7 @@ Rules:
   support there.
 - Keep the matrix local to the affected slice. Do not hard-code a project's desktop
   sizes as a universal rule or duplicate this schema in `dev-frontend`,
-  `repo-audit`, the browser operator, or the desktop client operator; those consumers receive this
+  the audit profile, the browser operator, or the desktop client operator; those consumers receive this
   matrix in the handoff and apply their own stage responsibilities.
 
 For example, an Admin surface may require `1920x1080`, make `1440x900` optional, and
@@ -244,7 +244,7 @@ interaction completeness, engineering fit, and evidence completeness. Emit one
 readiness verdict per slice and derive the multi-surface result from the
 [readiness checklist](evaluation-rubric.md#end-of-work-readiness-checklist).
 Hand the unchanged per-slice viewport matrix, accepted artifacts, and unresolved gaps
-to `dev-frontend`, `repo-audit`, and the appropriate browser or desktop client operator; include traceability
+to `dev-frontend`, the audit profile, and the appropriate browser or desktop client operator; include traceability
 and asset gates, and request runtime evidence from the operations owner after
 implementation.
 

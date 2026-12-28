@@ -7,9 +7,9 @@ Use `dev-typescript` for authorized non-browser TypeScript or JavaScript impleme
 ## Route Elsewhere
 
 - React/Vue/Svelte components, DOM, CSS, browser state, accessibility, and visual work: `dev-frontend`.
-- Read-only fixed-basis assessment: `repo-review` or the applicable audit owner.
+- Read-only fixed-basis assessment: the review profile or the applicable audit owner.
 - Unknown root cause with no edit authorization: host diagnosis flow.
-- Git commit, push, merge, or cleanup: `repo-delivery`.
+- Git commit, push, merge, or cleanup: the Git delivery profile.
 
 ## Examples
 

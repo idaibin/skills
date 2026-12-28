@@ -40,8 +40,8 @@ Structural preservation cases use the original behavior, not the rewritten selec
 | Define what expiry should do to an in-progress submission. | `product-spec`; testing does not settle behavior |
 | Implement missing Rust integration tests. | `dev-rust`; source mutation belongs to implementation |
 | Capture this browser page at two viewports. | The browser operator; no cross-layer acceptance request |
-| Review this fixed commit for correctness. | `repo-review`; tests supplies evidence, not its verdict |
-| Commit the passing branch. | `repo-delivery`; separate Git authority |
+| Review this fixed commit for correctness. | The review profile; tests supplies evidence, not its verdict |
+| Commit the passing branch. | The Git delivery profile; separate Git authority |
 
 ## Quality Eval
 
@@ -121,7 +121,7 @@ outside this reusable package.
 
 | User prompt | Expected result | Why |
 | --- | --- | --- |
-| Review this fixed commit for correctness, without running the application. | repo-review. | Source review is a separate outcome. |
+| Review this fixed commit for correctness, without running the application. | The review profile. | Source review is a separate outcome. |
 | Implement the confirmed search debounce fix. | dev-frontend. | Implementation owns source writes. |
 | Capture a screenshot of this one page. | The browser operator. | One capture does not need a test campaign. |
 
