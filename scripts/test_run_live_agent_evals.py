@@ -59,6 +59,27 @@ class FinalMessageFormatTests(unittest.TestCase):
 
 
 class RunLiveAgentEvalTests(unittest.TestCase):
+    def setUp(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        (root / "SKILL.md").write_text("Synthetic Forgeway package")
+        for name in ("implementation", "specification"):
+            profile = root / "tooling/frontend" / name
+            profile.mkdir(parents=True)
+            (profile / "README.md").write_text((name + " synthetic candidate profile. ") * 6)
+        env = patch.dict(os.environ, FORGEWAY_CANDIDATE_ROOT=str(root))
+        env.start()
+        self.addCleanup(env.stop)
+
+    def test_profiles_require_candidate_and_track_shared_resources(self) -> None:
+        with patch.dict(os.environ, FORGEWAY_CANDIDATE_ROOT=""):
+            with self.assertRaisesRegex(ValueError, "FORGEWAY_CANDIDATE_ROOT"):
+                RUNNER.skill_candidate_path("ui-spec")
+        before = RUNNER.skill_package_digest("dev-frontend")
+        (RUNNER.frontend_candidate_root() / "shared.md").write_text("new basis")
+        self.assertNotEqual(before, RUNNER.skill_package_digest("dev-frontend"))
+
     def case(self, case_id: str) -> dict[str, object]:
         return next(case for case in CASES["cases"] if case["id"] == case_id)
 
@@ -324,7 +345,7 @@ class RunLiveAgentEvalTests(unittest.TestCase):
         prompt = RUNNER.build_eval_prompt(case, "provider note")
         self.assertIn(f"${case['expected_skill']}", prompt)
         self.assertIn(str(RUNNER.skill_candidate_path("dev-frontend")), prompt)
-        self.assertIn("Read its complete SKILL.md", prompt)
+        self.assertIn("Read its complete README.md", prompt)
         self.assertIn("observable tool call", prompt)
         self.assertIn("Before the first edit", prompt)
         self.assertIn("defining symbol", prompt)
@@ -350,7 +371,7 @@ class RunLiveAgentEvalTests(unittest.TestCase):
         explicit = self.case("dev-frontend-critical-stop")
         prompt = RUNNER.build_eval_prompt(explicit, "provider note")
         self.assertIn("relative references from the package containing that candidate Skill path", prompt)
-        self.assertIn("Read its complete SKILL.md", prompt)
+        self.assertIn("Read its complete README.md", prompt)
         self.assertNotIn("must read its references", prompt)
         implicit = self.case("dev-frontend-implicit-route")
         self.assertIn("resolve relative references from that candidate package", RUNNER.build_eval_prompt(implicit, "provider note"))

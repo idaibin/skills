@@ -82,8 +82,5 @@ fi
 echo "routing baseline: $routing_base_sha (immutable Git authority)"
 "${python_runner[@]}" scripts/run-skill-routing-evals.py --baseline-ref "$routing_base_sha"
 "${python_runner[@]}" scripts/report-skill-context.py
-"${python_runner[@]}" scripts/validate-frontend-visual-evidence.py \
-  skills/dev-frontend/assets/frontend-visual-evidence.example.json
 "${python_runner[@]}" -m unittest discover -s scripts -p 'test_*.py'
-bash scripts/test_design_md_contract.sh
 git diff --check

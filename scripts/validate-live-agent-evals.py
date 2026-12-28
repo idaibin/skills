@@ -128,6 +128,9 @@ def portable_relative_path(value: object) -> bool:
     )
 
 
+FRONTEND_PROFILES = {"dev-frontend": "implementation", "ui-spec": "specification"}
+
+
 def case_errors(cases: dict[str, object]) -> list[str]:
     errors: list[str] = []
     if cases.get("schema_version") != CASE_SCHEMA_VERSION:
@@ -142,6 +145,7 @@ def case_errors(cases: dict[str, object]) -> list[str]:
         path.name for path in (ROOT / "skills").iterdir()
         if path.is_dir() and (path / "SKILL.md").is_file()
     }
+    expected_skills.update(FRONTEND_PROFILES)
     per_skill: dict[str, set[str]] = {}
     actual_ids = set()
     for case in entries:

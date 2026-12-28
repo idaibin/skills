@@ -2,7 +2,7 @@
 
 Use the standard `skills` CLI with the published catalog `idaibin/skills`.
 
-For repository audit, change review, Git delivery, or browser, client and device operations, see
+For UI specification, frontend implementation, repository audit, change review, Git delivery, or browser, client and device operations, see
 [Forgeway](https://github.com/idaibin/forgeway). Verify the installed Forgeway
 entry and the needed profile before removing any previous standalone installation.
 Keep existing browser settings. Installing `ask-ai` alone does not require Forgeway.
@@ -23,8 +23,6 @@ domain-modeling
 product-spec
 api-spec
 to-task
-ui-spec
-dev-frontend
 dev-typescript
 dev-java
 dev-rust
@@ -50,8 +48,6 @@ The publishable source directories are:
 - `skills/product-spec`
 - `skills/api-spec`
 - `skills/to-task`
-- `skills/ui-spec`
-- `skills/dev-frontend`
 - `skills/dev-typescript`
 - `skills/dev-java`
 - `skills/dev-rust`
@@ -136,17 +132,12 @@ capability rather than maintaining a second package. Refresh only this package w
 `npx skills@latest add idaibin/skills --skill api-spec --global --agent codex`;
 review local project-specific differences before replacing an existing same-name Skill.
 
-Frontend specification and implementation:
-
-```bash
-npx skills@latest add idaibin/skills \
-  --skill ui-spec dev-frontend
-```
-
-This set covers the shared `frontend-visual-evidence/v1` handoff: `ui-spec` owns
-traceable targets, `dev-frontend` owns implementation and runtime comparison closure,
-The browser operator owns capture/computed evidence, `repository-audit` owns current-surface
-findings, and `change-review` owns fixed-basis completion review.
+Frontend specification and implementation use the
+[Forgeway frontend profiles](https://github.com/idaibin/forgeway/tree/main/skills/forgeway/tooling/frontend).
+Verify both profile entries and the shared visual validator before retiring older
+copies. The `ui-spec` and `dev-frontend` search names remain available as external
+profiles. They share the `frontend-visual-evidence/v1` handoff with the browser,
+audit and review profiles.
 
 TypeScript service, CLI, worker, or engineering-tool implementation:
 

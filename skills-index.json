@@ -400,143 +400,6 @@
       ]
     },
     {
-      "name": "ui-spec",
-      "category": "design",
-      "owner": "ui-spec",
-      "mutation_class": "artifact-write",
-      "required_capabilities": [
-        "filesystem-read",
-        "artifact-write",
-        "visual-evidence",
-        "text-authoring"
-      ],
-      "allowed_effects": [
-        "read-repository",
-        "read-source",
-        "write-artifact",
-        "emit-handoff"
-      ],
-      "forbidden_effects": [
-        "write-source",
-        "write-git-state",
-        "control-browser-state",
-        "control-client-state",
-        "invoke-external-provider"
-      ],
-      "stop_states": [
-        "scope-ambiguous",
-        "capability-unavailable",
-        "evidence-incomplete"
-      ],
-      "intents": [
-        "ground an unapproved candidate visual direction in current product source and maintain its complete local generation prompt",
-        "translate a selected visual source into an implementation-ready UI contract",
-        "maintain traceable feature UI specs and project-declared shared design semantics",
-        "rebuild current UI documentation at the resolved design root with local evidence lifecycle rules"
-      ],
-      "keywords": [
-        "UI spec",
-        "design source",
-        "visual contract",
-        "DESIGN.md",
-        "responsive",
-        "accessibility",
-        "design root",
-        "visual evidence lifecycle",
-        "parameterized visual background",
-        "candidate UI specification",
-        "complete image generation prompt",
-        "设计根目录",
-        "视觉证据生命周期",
-        "project-native UI contract",
-        "shared visual authority"
-      ],
-      "excludes": [
-        "image generation and external provider operation",
-        "browser operation",
-        "frontend source edits"
-      ],
-      "related": [
-        "product-spec",
-        "ask-ai",
-        "dev-frontend"
-      ],
-      "capability_ids": [
-        "ui.contract.specify"
-      ]
-    },
-    {
-      "name": "dev-frontend",
-      "category": "implementation",
-      "owner": "dev-frontend",
-      "mutation_class": "source-write",
-      "required_capabilities": [
-        "filesystem-read",
-        "filesystem-write",
-        "source-write",
-        "command-runner",
-        "text-authoring"
-      ],
-      "allowed_effects": [
-        "read-repository",
-        "read-source",
-        "write-source",
-        "emit-findings",
-        "emit-handoff"
-      ],
-      "forbidden_effects": [
-        "write-git-state",
-        "control-browser-state",
-        "control-client-state",
-        "invoke-external-provider"
-      ],
-      "stop_states": [
-        "missing-authorization",
-        "scope-ambiguous",
-        "capability-unavailable",
-        "evidence-incomplete",
-        "unsafe-or-destructive"
-      ],
-      "intents": [
-        "implement or refactor frontend source",
-        "close selected-source UI differences with risk-matched runtime validation",
-        "change frontend state, data, styling, accessibility, performance, or tooling",
-        "maintain requested project-native frontend UI guidance and consistency checks"
-      ],
-      "keywords": [
-        "frontend implementation",
-        "React",
-        "Vue",
-        "UI component",
-        "CSS",
-        "state management",
-        "build tooling",
-        "page route integration",
-        "CSS token change",
-        "large component decomposition",
-        "large function refactor",
-        "interaction feedback",
-        "keyboard focus",
-        "pressed and selected states",
-        "portal responsiveness optimization",
-        "frontend loading performance",
-        "frontend UI guidance",
-        "frontend AGENTS.md"
-      ],
-      "excludes": [
-        "read-only frontend audit",
-        "UI specification",
-        "Git delivery"
-      ],
-      "related": [
-        "ui-spec",
-        "repository-audit"
-      ],
-      "capability_ids": [
-        "frontend.source.implement"
-      ]
-    },
-    {
       "name": "dev-typescript",
       "category": "implementation",
       "owner": "dev-typescript",
@@ -3276,6 +3139,143 @@
         "frontend.surface.audit",
         "java.surface.audit",
         "rust.surface.audit"
+      ]
+    },
+    {
+      "name": "ui-spec",
+      "category": "design",
+      "owner": "ui-spec",
+      "mutation_class": "artifact-write",
+      "required_capabilities": [
+        "filesystem-read",
+        "artifact-write",
+        "visual-evidence",
+        "text-authoring"
+      ],
+      "allowed_effects": [
+        "read-repository",
+        "read-source",
+        "write-artifact",
+        "emit-handoff"
+      ],
+      "forbidden_effects": [
+        "write-source",
+        "write-git-state",
+        "control-browser-state",
+        "control-client-state",
+        "invoke-external-provider"
+      ],
+      "stop_states": [
+        "scope-ambiguous",
+        "capability-unavailable",
+        "evidence-incomplete"
+      ],
+      "intents": [
+        "ground an unapproved candidate visual direction in current product source and maintain its complete local generation prompt",
+        "translate a selected visual source into an implementation-ready UI contract",
+        "maintain traceable feature UI specs and project-declared shared design semantics",
+        "rebuild current UI documentation at the resolved design root with local evidence lifecycle rules"
+      ],
+      "keywords": [
+        "UI spec",
+        "design source",
+        "visual contract",
+        "DESIGN.md",
+        "responsive",
+        "accessibility",
+        "design root",
+        "visual evidence lifecycle",
+        "parameterized visual background",
+        "candidate UI specification",
+        "complete image generation prompt",
+        "设计根目录",
+        "视觉证据生命周期",
+        "project-native UI contract",
+        "shared visual authority"
+      ],
+      "excludes": [
+        "image generation and external provider operation",
+        "browser operation",
+        "frontend source edits"
+      ],
+      "related": [
+        "product-spec",
+        "ask-ai",
+        "dev-frontend"
+      ],
+      "capability_ids": [
+        "ui.contract.specify"
+      ]
+    },
+    {
+      "name": "dev-frontend",
+      "category": "implementation",
+      "owner": "dev-frontend",
+      "mutation_class": "source-write",
+      "required_capabilities": [
+        "filesystem-read",
+        "filesystem-write",
+        "source-write",
+        "command-runner",
+        "text-authoring"
+      ],
+      "allowed_effects": [
+        "read-repository",
+        "read-source",
+        "write-source",
+        "emit-findings",
+        "emit-handoff"
+      ],
+      "forbidden_effects": [
+        "write-git-state",
+        "control-browser-state",
+        "control-client-state",
+        "invoke-external-provider"
+      ],
+      "stop_states": [
+        "missing-authorization",
+        "scope-ambiguous",
+        "capability-unavailable",
+        "evidence-incomplete",
+        "unsafe-or-destructive"
+      ],
+      "intents": [
+        "implement or refactor frontend source",
+        "close selected-source UI differences with risk-matched runtime validation",
+        "change frontend state, data, styling, accessibility, performance, or tooling",
+        "maintain requested project-native frontend UI guidance and consistency checks"
+      ],
+      "keywords": [
+        "frontend implementation",
+        "React",
+        "Vue",
+        "UI component",
+        "CSS",
+        "state management",
+        "build tooling",
+        "page route integration",
+        "CSS token change",
+        "large component decomposition",
+        "large function refactor",
+        "interaction feedback",
+        "keyboard focus",
+        "pressed and selected states",
+        "portal responsiveness optimization",
+        "frontend loading performance",
+        "frontend UI guidance",
+        "frontend AGENTS.md"
+      ],
+      "excludes": [
+        "read-only frontend audit",
+        "UI specification",
+        "Git delivery"
+      ],
+      "related": [
+        "ui-spec",
+        "repository-audit"
+      ],
+      "capability_ids": [
+        "frontend.source.implement"
       ]
     }
   ]

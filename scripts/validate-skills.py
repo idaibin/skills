@@ -180,18 +180,6 @@ ASK_AI_CLI_HANDOFF_TOKENS = (
     "process terminates without the required final result",
     "final result exists without terminal/session evidence",
 )
-UI_SPEC_DESIGN_COMPLETENESS_TOKENS = (
-    "@google/design.md@0.4.0",
-    "9bf8eae67128b6cc55ad9bf86665767deb4c11cd",
-    "official-format-valid",
-    "ui-spec-design-completeness/1",
-    "ready-for-human-approval",
-    "awaiting-trusted-approval-verification",
-    "trusted human approval",
-    "same exact immutable result",
-    "scripts/validate-design-md-completeness.py",
-)
-
 ENTRYPOINT_MAX_CHARACTERS = 8_000
 ENTRYPOINT_REQUIRED_HEADINGS = (
     "## Entry Gate",
@@ -469,26 +457,6 @@ def ask_ai_defaults_errors(package: Path) -> list[str]:
     capture = package / "scripts" / "browser_capture_artifacts.py"
     if not capture.is_file():
         errors.append("ask-ai: missing scripts/browser_capture_artifacts.py")
-    return errors
-
-
-def ui_spec_design_completeness_errors(package: Path) -> list[str]:
-    """Keep format validity separate from adopted shared-authority completeness."""
-    if package.name != "ui-spec":
-        return []
-    contract = package / "references" / "design-md-contract.md"
-    checker = package / "scripts" / "validate-design-md-completeness.py"
-    if not contract.is_file():
-        return ["ui-spec: missing references/design-md-contract.md"]
-    errors = []
-    text = normalized_contract_text(contract.read_text(encoding="utf-8"))
-    errors += [
-        f"ui-spec: design-md contract set missing completeness token: {token}"
-        for token in UI_SPEC_DESIGN_COMPLETENESS_TOKENS
-        if token not in text
-    ]
-    if not checker.is_file():
-        errors.append("ui-spec: missing scripts/validate-design-md-completeness.py")
     return errors
 
 
@@ -1073,7 +1041,6 @@ def package_errors(package: Path, all_names: set[str]) -> list[str]:
     errors.extend(ask_ai_mutual_review_errors(package))
     errors.extend(ask_ai_untrusted_content_errors(package))
     errors.extend(ask_ai_app_native_relay_errors(package))
-    errors.extend(ui_spec_design_completeness_errors(package))
     eval_file = references / "eval-cases.md"
     if not eval_file.is_file():
         errors.append(f"{package.name}: missing references/eval-cases.md")
@@ -1452,10 +1419,12 @@ def skill_index_errors(root: Path, names: set[str]) -> list[str]:
         errors.append("skills.sh.json: duplicate grouping titles")
     if len(set(category_titles.values())) != len(category_titles):
         errors.append("skills-index.json: duplicate category titles")
-    if set(category_titles.values()) != set(grouped_by_title):
+    # External-only categories remain discoverable without an installable group.
+    install_titles = {category_titles[entry["category"]] for entry in packages if entry["category"] in category_titles}
+    if install_titles != set(grouped_by_title):
         errors.append(
             "skills-index.json category titles differ from skills.sh.json groups: "
-            f"expected {sorted(grouped_by_title)}, found {sorted(category_titles.values())}"
+            f"expected {sorted(grouped_by_title)}, found {sorted(install_titles)}"
         )
     for category, title in category_titles.items():
         expected = {entry["name"] for entry in packages if entry["category"] == category}

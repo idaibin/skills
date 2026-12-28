@@ -443,21 +443,6 @@ class ValidatorTests(unittest.TestCase):
             )
             self.assertEqual([], VALIDATOR.ask_ai_cli_monitor_errors(package))
 
-    def test_ui_spec_separates_format_from_completeness(self) -> None:
-        source = ROOT / "skills" / "ui-spec"
-        self.assertEqual([], VALIDATOR.ui_spec_design_completeness_errors(source))
-        with tempfile.TemporaryDirectory() as temporary:
-            package = Path(temporary) / "ui-spec"
-            (package / "references").mkdir(parents=True)
-            (package / "references" / "design-md-contract.md").write_text(
-                "@google/design.md@0.4.0\n", encoding="utf-8"
-            )
-            errors = VALIDATOR.ui_spec_design_completeness_errors(package)
-            self.assertTrue(any("9bf8eae" in error for error in errors))
-            self.assertTrue(any("official-format-valid" in error for error in errors))
-            self.assertTrue(any("ui-spec-design-completeness/1" in error for error in errors))
-            self.assertTrue(any("ready-for-human-approval" in error for error in errors))
-            self.assertTrue(any("validate-design-md-completeness.py" in error for error in errors))
 
     def test_repo_delivery_requires_human_conflict_selection(self) -> None:
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
@@ -877,7 +862,6 @@ class ValidatorTests(unittest.TestCase):
         text = source.read_text(encoding="utf-8")
         for relative in (
             "skills/repo-map/references/project-grounding.md",
-            "skills/dev-frontend/references/project-grounding.md",
             "skills/dev-java/references/project-grounding.md",
             "skills/dev-rust/references/project-grounding.md",
         ):
@@ -959,7 +943,6 @@ class ValidatorTests(unittest.TestCase):
     def test_project_grounding_owner_skills_disclose_activation_and_reference(self) -> None:
         for skill in (
             "repo-map",
-            "dev-frontend",
             "dev-java",
             "dev-rust",
         ):
@@ -976,12 +959,6 @@ class ValidatorTests(unittest.TestCase):
                 "Trigger Repo Map with project grounding for stable routing facts.",
                 "List the top-level directories and owning manifests; do not map runtime, data, integration, compatibility, or delivery authorities.",
                 "Keep project grounding inactive and return the bounded navigation answer.",
-            ),
-            "dev-frontend": (
-                "Wire this page to the real backend route; the dev proxy, production gateway context path, auth source, and loading/error/permission states differ.",
-                "Trigger `dev-frontend` with project grounding before edits.",
-                "Change only a local CSS color token; reachable API, build, runtime, and cross-repository contracts stay unchanged.",
-                "Keep project-grounding risk classes `Not applicable`; do not scan unrelated repositories or deployment state.",
             ),
             "dev-java": (
                 "Make this Spring service's local startup work by changing service discovery and packaged profile behavior; production must remain registered.",
@@ -1202,26 +1179,11 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual("1.1.0", versions["task.ledger.maintain"])
 
     def test_dev_frontend_noop_contract_requires_owner_identity(self) -> None:
-        entrypoint = (ROOT / "skills/dev-frontend/SKILL.md").read_text(encoding="utf-8")
-        checklist = (ROOT / "skills/dev-frontend/references/checklist.md").read_text(encoding="utf-8")
         index = json.loads((ROOT / "skills-index.json").read_text(encoding="utf-8"))
         capability = next(
             item
             for item in index["capabilities"]
             if item["capability_id"] == "frontend.source.implement"
-        )
-        self.assertIn("No-op or accepted-baseline confirmation", entrypoint)
-        self.assertIn("exact owner path and symbol", entrypoint)
-        self.assertIn("exact owner path and symbol", checklist)
-        no_op_item = re.search(r"^- For a no-op or accepted-baseline confirmation,.*?(?=^- |\Z)", checklist, re.M | re.S)
-        self.assertIsNotNone(no_op_item)
-        assert no_op_item is not None
-        no_op_text = re.sub(r"\s+", " ", no_op_item.group()).lower()
-        self.assertRegex(
-            no_op_text,
-            r"(?:literal|passing check|successful check|check by itself).*?"
-            r"(?:does not|cannot|is insufficient|not enough).*?"
-            r"(?:source.owner|source ownership|owner evidence)",
         )
         self.assertIn(
             "source_owner_identity_for_change_or_noop_confirmation",
@@ -1355,6 +1317,41 @@ class ValidatorTests(unittest.TestCase):
             )
         )
         self.assertEqual([], VALIDATOR.validate(root))
+
+
+SYNC_SCRIPT = ROOT / "scripts" / "sync-shared-protocols.py"
+SYNC_SPEC = importlib.util.spec_from_file_location("sync_shared_protocols", SYNC_SCRIPT)
+assert SYNC_SPEC and SYNC_SPEC.loader
+SYNC = importlib.util.module_from_spec(SYNC_SPEC)
+SYNC_SPEC.loader.exec_module(SYNC)
+
+class SharedProtocolTests(unittest.TestCase):
+    def test_frontend_profiles_are_external_only(self):
+        index = json.loads((ROOT / "skills-index.json").read_text())
+        external = {entry["name"]: entry for entry in index["external_profiles"]}
+        for name, capability, boundary in (
+            ("ui-spec", "ui.contract.specify", "artifact-write"),
+            ("dev-frontend", "frontend.source.implement", "source-write"),
+        ):
+            self.assertFalse((ROOT / "skills" / name / "SKILL.md").exists())
+            self.assertIn(capability, external[name]["capability_ids"])
+            self.assertEqual(boundary, external[name]["mutation_class"])
+
+    def test_shared_protocol_sync_detects_cross_file_drift(self) -> None:
+        original_protocols = SYNC.PROTOCOLS
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                source = root / "protocols" / "source.md"
+                target = root / "skills" / "neutral" / "reference.md"
+                source.parent.mkdir(parents=True)
+                target.parent.mkdir(parents=True)
+                source.write_text("authoritative\n", encoding="utf-8")
+                target.write_text("stale\n", encoding="utf-8")
+                SYNC.PROTOCOLS = {Path("protocols/source.md"): (Path("skills/neutral/reference.md"),)}
+                self.assertEqual(["skills/neutral/reference.md"], SYNC.synchronize(root, check=True))
+        finally:
+            SYNC.PROTOCOLS = original_protocols
 
 
 if __name__ == "__main__":

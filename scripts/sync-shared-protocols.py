@@ -9,42 +9,9 @@ from pathlib import Path
 
 
 PROTOCOLS = {
-    Path("protocols/frontend-ui-regression-v1.md"): (
-        Path("skills/dev-frontend/references/frontend-ui-regression.md"),
-    ),
-    Path("scripts/replay-ui-regression.py"): (
-        Path("skills/dev-frontend/scripts/replay-ui-regression.py"),
-    ),
-    Path("protocols/frontend-css-governance-v1.md"): (
-        Path("skills/dev-frontend/references/frontend-css-governance.md"),
-    ),
     Path("protocols/openapi-contract-governance-v1.md"): (
-        Path("skills/dev-frontend/references/openapi-contract-governance.md"),
         Path("skills/dev-java/references/openapi-contract-governance.md"),
         Path("skills/dev-rust/references/openapi-contract-governance.md"),
-    ),
-    Path("protocols/frontend-visual-evidence-v1.md"): (
-        Path("skills/ui-spec/references/frontend-visual-evidence.md"),
-        Path("skills/dev-frontend/references/frontend-visual-evidence.md"),
-    ),
-    Path("protocols/frontend-visual-evidence-v1.schema.json"): (
-        Path("skills/ui-spec/assets/frontend-visual-evidence.schema.json"),
-        Path("skills/dev-frontend/assets/frontend-visual-evidence.schema.json"),
-    ),
-    Path("scripts/validate-frontend-visual-evidence.py"): (
-        Path("skills/ui-spec/scripts/validate-frontend-visual-evidence.py"),
-        Path("skills/dev-frontend/scripts/validate-frontend-visual-evidence.py"),
-    ),
-    Path("protocols/frontend-layout-governance-v1.md"): (
-        Path("skills/ui-spec/references/frontend-layout-governance.md"),
-        Path("skills/dev-frontend/references/frontend-layout-governance.md"),
-    ),
-    Path("protocols/visual-direction-and-anti-slop-v1.md"): (
-        Path("skills/ui-spec/references/visual-direction-and-anti-slop.md"),
-        Path("skills/dev-frontend/references/visual-direction-and-anti-slop.md"),
-    ),
-    Path("protocols/specification-authorities-v1.md"): (
-        Path("skills/dev-frontend/references/specification-authorities.md"),
     ),
     Path("protocols/browser-operation-v1.md"): (
         Path("skills/ask-ai/references/browser-operation-protocol.md"),
@@ -53,19 +20,16 @@ PROTOCOLS = {
         Path("skills/ask-ai/references/app-native-thread-protocol.md"),
     ),
     Path("protocols/behavior-first-v1.md"): (
-        Path("skills/dev-frontend/references/behavior-first.md"),
         Path("skills/dev-java/references/behavior-first.md"),
         Path("skills/dev-rust/references/behavior-first.md"),
         Path("skills/dev-typescript/references/behavior-first.md"),
     ),
     Path("protocols/codebase-design-v1.md"): (
-        Path("skills/dev-frontend/references/codebase-design.md"),
         Path("skills/dev-java/references/codebase-design.md"),
         Path("skills/dev-rust/references/codebase-design.md"),
         Path("skills/dev-typescript/references/codebase-design.md"),
     ),
     Path("protocols/code-quality-v1.md"): (
-        Path("skills/dev-frontend/references/code-quality.md"),
         Path("skills/dev-java/references/code-quality.md"),
         Path("skills/dev-rust/references/code-quality.md"),
         Path("skills/dev-typescript/references/code-quality.md"),
@@ -76,7 +40,6 @@ PROTOCOLS = {
     Path("protocols/project-grounding-v1.md"): (
         Path("skills/repo-map/references/project-grounding.md"),
         Path("skills/dev-java/references/project-grounding.md"),
-        Path("skills/dev-frontend/references/project-grounding.md"),
         Path("skills/dev-rust/references/project-grounding.md"),
         Path("skills/dev-typescript/references/project-grounding.md"),
     ),

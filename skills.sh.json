@@ -34,17 +34,9 @@
       ]
     },
     {
-      "title": "Design",
-      "description": "Skill for translating a selected visual source into a traceable implementation-ready Feature Spec, separating source targets from current runtime, and maintaining shared DESIGN.md semantics only when they truly change.",
-      "skills": [
-        "ui-spec"
-      ]
-    },
-    {
       "title": "Implementation",
-      "description": "Skills that own requested source-code implementation and refactoring, including non-browser TypeScript runtime profiles and risk-matched runtime visual closure for selected-source frontend work.",
+      "description": "Implement and refactor non-browser TypeScript, Java, and Rust source.",
       "skills": [
-        "dev-frontend",
         "dev-typescript",
         "dev-java",
         "dev-rust"

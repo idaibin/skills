@@ -8,7 +8,7 @@ or external-AI collaboration—and keeps its authority boundary explicit.
 
 ## Quick Start
 
-Browse the 14 available Skills:
+Browse the 12 available Skills:
 
 ```bash
 npx skills@latest add idaibin/skills --list
@@ -47,17 +47,16 @@ and other supported agents.
 | `domain-modeling` | Resolve shared business terms, rules, lifecycles, and domain boundaries. |
 | `product-spec` | Define accepted product behavior or reconstruct a scoped observed candidate from source evidence. |
 | `api-spec` | Define native API contracts after business acceptance, or reconstruct source evidence as a non-normative observed candidate. |
-| `ui-spec` | Turn an accepted visual source into a traceable UI contract. |
 | `dev-tests` | Plan risk-based coverage and execute functional acceptance across APIs, pages, UI and business journeys. |
 | `to-task` | Create and reconcile a durable project task ledger from accepted contracts and findings. |
-| `dev-frontend` | Implement and validate frontend features, refactors, tooling, and selected-source UI work. |
 | `dev-typescript` | Implement non-browser TypeScript and JavaScript services, CLIs, workers, MCP servers, libraries, and scripts across Node.js, Bun, and Deno. |
 | `dev-java` | Implement Java and Spring changes against the repository's real build and runtime contracts. |
 | `dev-rust` | Implement Rust features and refactors with ownership, safety, and behavior evidence. |
 | `ask-ai` | Prepare or run explicitly authorized external-AI review, research, relay, and image workflows. |
 | `human-writing` | Draft, rewrite, diagnose, and adapt source-grounded writing without changing its facts or voice. |
 
-Repository audit, change review, Git delivery and application operations are available in
+UI specification, frontend implementation, repository audit, change review,
+Git delivery and application operations are available in
 [Forgeway](https://github.com/idaibin/forgeway). `ask-ai` remains independent and
 owns external-AI authorization, provider selection and response attribution.
 
@@ -89,8 +88,9 @@ Every package is self-contained at runtime and can be installed independently.
 
 ## Find the Right Skill
 
-The catalog lists installable Skills under `packages`. Search also returns three
+The catalog lists installable Skills under `packages`. Search also returns five
 `external_profiles` supplied by [Forgeway](https://github.com/idaibin/forgeway).
+`ui-spec` defines visual contracts, `dev-frontend` implements them,
 `repository-audit` inspects existing code, `change-review` assesses fixed changes,
 and `git-delivery` handles authorized Git actions. These routing names identify
 profiles within one installation. They do not grant permissions or prove that
@@ -135,6 +135,10 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 For dependency-free validation with an existing pinned Python environment, set
 `PYTHON_BIN` to its executable and `SKILLS_USE_EXISTING_PYTHON=1`; the check verifies
-the exact development dependency versions. Set `DESIGN_MD_PACKAGE_ROOT` to an existing
-`@google/design.md@0.4.0` package for the DESIGN contract check. These bindings reuse
-installed tools and do not install dependencies.
+the exact development dependency versions.
+
+For live frontend cases only, point `FORGEWAY_CANDIDATE_ROOT` at an explicit,
+clean Forgeway candidate package (the directory containing `SKILL.md`). The runner
+reads the selected profile from that candidate and binds its package digest.
+It never installs or searches for a global copy. The visual evidence and DESIGN
+contract suites run in Forgeway with `npm run test:frontend:profiles`.

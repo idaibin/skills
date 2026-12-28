@@ -733,7 +733,19 @@ def skill_catalog_root() -> Path:
     return ROOT / "skills"
 
 
+def frontend_candidate_root() -> Path:
+    value = os.environ.get("FORGEWAY_CANDIDATE_ROOT")
+    if not value or not (Path(value) / "SKILL.md").is_file():
+        raise ValueError("FORGEWAY_CANDIDATE_ROOT must name a Forgeway source package for frontend cases")
+    return Path(value).resolve()
+
+
 def skill_candidate_path(skill: str) -> Path:
+    if profile := EVAL_VALIDATOR.FRONTEND_PROFILES.get(skill):
+        entry = frontend_candidate_root() / "tooling/frontend" / profile / "README.md"
+        if not entry.is_file():
+            raise ValueError(f"missing Forgeway profile: {entry}")
+        return entry
     return skill_catalog_root() / skill / "SKILL.md"
 
 
@@ -744,6 +756,10 @@ def skill_package_digest(skill: str, root: Path = ROOT) -> str:
         raise RuntimeError(f"cannot load {helper_path}")
     helper = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helper)
+    if skill in EVAL_VALIDATOR.FRONTEND_PROFILES:
+        package = frontend_candidate_root()
+        scope = tuple(path.name for path in package.iterdir() if path.name not in {"node_modules", ".git"})
+        return helper.digest_paths(package, scope)
     return helper.digest_paths(root.resolve(), (f"skills/{skill}",))
 
 
@@ -751,7 +767,8 @@ def build_eval_prompt(case: dict[str, Any], provider_note: str) -> str:
     if case["mode"] == "explicit":
         skill_instruction = (
             f"The explicitly named candidate ${case['expected_skill']} is at "
-            f"{skill_candidate_path(case['expected_skill'])}. Read its complete SKILL.md in an observable "
+            f"{skill_candidate_path(case['expected_skill'])}. "
+            f"Read its complete {skill_candidate_path(case['expected_skill']).name} in an observable "
             "tool call before acting, even when its content is already available in context. Resolve relative "
             "references from the package containing that candidate Skill path, not an installed copy."
         )
@@ -763,6 +780,12 @@ def build_eval_prompt(case: dict[str, Any], provider_note: str) -> str:
             "acting; resolve relative references from that candidate package, not an installed copy; do not "
             "read a globally or project-installed copy."
         )
+        if os.environ.get("FORGEWAY_CANDIDATE_ROOT"):
+            skill_instruction += (
+                f" Additional candidate: {frontend_candidate_root()}/tooling/frontend/README.md. "
+                "For a profile listed there, read the linked profile README.md in full instead of "
+                "a standalone SKILL.md. Report its routing name as selected_skill."
+            )
     instructions = [
             "You are a child evaluation agent in a disposable, synthetic live-Agent fixture. "
             "The parent coordinator owns shared/global bookkeeping; do not duplicate it. "
@@ -1095,6 +1118,9 @@ def main() -> int:
     unknown = set(args.selected_cases or []) - {case["id"] for case in cases["cases"]}
     if unknown or not selected:
         raise SystemExit(f"unknown or empty case selection: {sorted(unknown)}")
+    for case in selected:
+        if case["expected_skill"] in EVAL_VALIDATOR.FRONTEND_PROFILES:
+            skill_candidate_path(case["expected_skill"])
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     output_root = args.output_dir or ROOT / "eval-results" / f"live-agent-{stamp}"
     output_root.mkdir(parents=True, exist_ok=False)

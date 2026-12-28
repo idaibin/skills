@@ -129,39 +129,6 @@ class PublicContentHygieneTests(unittest.TestCase):
                         findings.append(f"{path.relative_to(ROOT)}: personal runtime name {name}")
         self.assertEqual([], findings)
 
-    def test_visual_fixture_is_explicitly_synthetic_and_generically_named(self) -> None:
-        fixture = (
-            ROOT
-            / "skills"
-            / "dev-frontend"
-            / "assets"
-            / "frontend-visual-evidence.example.json"
-        )
-        payload = json.loads(fixture.read_text(encoding="utf-8"))
-        self.assertEqual("synthetic-visual-evidence-example", payload["task_id"])
-        self.assertEqual("Synthetic selected visual reference", payload["selected_source"]["identity"])
-        self.assertEqual("synthetic-source-001", payload["selected_source"]["revision"])
-        self.assertEqual("synthetic approver", payload["selected_source"]["approval"]["approved_by"])
-
-    def test_visual_fixture_has_no_duplicate_json_keys(self) -> None:
-        fixture = (
-            ROOT
-            / "skills"
-            / "dev-frontend"
-            / "assets"
-            / "frontend-visual-evidence.example.json"
-        )
-
-        def reject_duplicates(pairs: list[tuple[str, object]]) -> dict[str, object]:
-            result: dict[str, object] = {}
-            for key, value in pairs:
-                if key in result:
-                    raise ValueError(f"duplicate JSON key: {key}")
-                result[key] = value
-            return result
-
-        json.loads(fixture.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicates)
-
     def test_live_agent_cases_and_fixture_are_synthetic(self) -> None:
         cases_path = ROOT / "evals/live-agent-cases.json"
         fixture_root = ROOT / "evals/fixtures/live-agent-dev-frontend"

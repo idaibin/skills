@@ -6,8 +6,9 @@ and output.
 
 ## Current Owners
 
-The catalog lists installable Skills under `packages`. Search also returns three
+The catalog lists installable Skills under `packages`. Search also returns five
 `external_profiles` supplied by [Forgeway](https://github.com/idaibin/forgeway).
+`ui-spec` defines visual contracts, `dev-frontend` implements them,
 `repository-audit` inspects existing code, `change-review` assesses fixed changes,
 and `git-delivery` handles authorized Git actions. These routing names identify
 profiles within one installation. They do not grant permissions or prove that

@@ -22,10 +22,12 @@ class SearchSkillsTests(unittest.TestCase):
         index = SEARCH.load_index(ROOT)
         installed_names = {entry["name"] for entry in index["packages"]}
         profiles = {entry["name"] for entry in index["external_profiles"]}
-        self.assertEqual({"repository-audit", "change-review", "git-delivery"}, profiles)
+        self.assertEqual({"repository-audit", "change-review", "git-delivery", "ui-spec", "dev-frontend"}, profiles)
         self.assertTrue(installed_names.isdisjoint(profiles))
         for prompt, owner in (
             ("audit a Java service", "repository-audit"),
+            ("Write a UI specification from the selected design source and visual contract.", "ui-spec"),
+            ("Implement the frontend component, state, styling, and page route integration.", "dev-frontend"),
             ("文档权威审查 worktree", "change-review"),
             ("只审查当前修改，不要提交或推送", "change-review"),
             ("提交当前代码到 Git", "git-delivery"),
