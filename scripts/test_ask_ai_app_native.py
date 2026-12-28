@@ -298,6 +298,46 @@ class AppNativeCanaryTests(unittest.TestCase):
         self.assertTrue(result["truncation_seen"])
         self.assertFalse(result["state_change_allowed"])
 
+    def test_partial_readback_cannot_make_another_match_unique(self) -> None:
+        for field, value in (
+            ("initial_user_prompt", None), ("initial_user_prompt", ""), ("initial_user_prompt", " \t"),
+            ("initial_user_prompt", 1), ("thread_id", None), ("thread_id", ""), ("thread_id", "  "),
+            ("thread_id", 123),
+        ):
+            with self.subTest(field=field, value=value):
+                partial = candidate("chat-2")
+                if value is None:
+                    partial.pop(field)
+                else:
+                    partial[field] = value
+                result = CANARY.reconcile_create_candidates(
+                    reconciliation_expected(), [candidate("chat-1"), partial]
+                )
+                self.assertEqual("Not verified", result["status"])
+                self.assertIsNone(result["thread_id"])
+                self.assertTrue(result["completeness_unknown"])
+                self.assertFalse(result["state_change_allowed"])
+
+    def test_nonblank_prompt_fingerprint_preserves_leading_and_trailing_spaces(self) -> None:
+        prompt = "  inspect one\t"
+        result = CANARY.reconcile_create_candidates(
+            reconciliation_expected(prompt),
+            [candidate("chat-1", prompt), candidate("chat-2", prompt.strip())],
+        )
+        self.assertEqual("unique-match", result["status"])
+        self.assertEqual("chat-1", result["thread_id"])
+
+    def test_excluded_candidates_do_not_block_one_verified_match(self) -> None:
+        other = candidate("chat-2")
+        other["projectId"] = "g-p-other"
+        other.pop("initial_user_prompt")
+        result = CANARY.reconcile_create_candidates(
+            reconciliation_expected(), [candidate("chat-1"), other, candidate("", "different")]
+        )
+        self.assertEqual("unique-match", result["status"])
+        self.assertEqual("chat-1", result["thread_id"])
+        self.assertFalse(result["state_change_allowed"])
+
     def test_missing_or_non_boolean_completeness_never_matches(self) -> None:
         for invalid in (None, "false"):
             value = candidate("chat-1")

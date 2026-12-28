@@ -257,8 +257,10 @@ window, and candidate evidence for a later read-only reconciliation.
 Candidate scope is exact: Project reconciliation accepts only the recorded
 `projectId`; projectless Quick Chat accepts only candidates whose `projectId` is
 absent/null. A missing or non-boolean content-completeness/truncation flag is
-`Not verified`, never equivalent to `truncated: false`. Any in-scope truncated or
-completeness-unknown candidate prevents a uniqueness claim for that bounded read.
+`Not verified`, never equivalent to `truncated: false`. An in-scope candidate with
+truncation, unknown completeness or missing or blank initial text prevents a
+uniqueness claim. Preserve whitespace in nonblank input for fingerprinting.
+A matching prompt also needs a nonempty thread ID.
 
 An HTML attestation/challenge response from `create_thread` is a result-less,
 possibly-side-effecting return. Record `submission-uncertain`; do not classify it as

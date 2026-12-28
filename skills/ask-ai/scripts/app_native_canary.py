@@ -193,7 +193,8 @@ def reconcile_create_candidates(
             completeness_unknown = True
             continue
         user_prompt = candidate.get("initial_user_prompt")
-        if not isinstance(user_prompt, str):
+        if not isinstance(user_prompt, str) or not user_prompt.strip():
+            completeness_unknown = True
             continue
         fingerprint = prompt_fingerprint(user_prompt)
         if (
@@ -202,8 +203,10 @@ def reconcile_create_candidates(
             and fingerprint["characters"] == expected_characters
         ):
             thread_id = candidate.get("thread_id")
-            if isinstance(thread_id, str) and thread_id:
+            if isinstance(thread_id, str) and thread_id.strip():
                 matches.append(thread_id)
+            else:
+                completeness_unknown = True
 
     candidate_bound_exhausted = len(candidates) > read_limit
     if (

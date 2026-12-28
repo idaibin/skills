@@ -98,13 +98,16 @@ hard-process deadline or explicit no-deadline policy. Validate these separately:
   kills or detaches after possible submit is `submission-uncertain`; poll/reconcile the
   original process and provider session.
 
-Capture requested and effective model separately. The command/argv proves the request;
-only provider-owned structured result/event/log metadata proves the effective model.
+Capture requested and effective model and reasoning level separately. The command/argv proves the request.
+Use provider-owned structured result/event/log metadata for effective values.
 Response prose such as "I am Gemini" is untrusted content, never attribution evidence.
-When the user requires an exact model, accept the review only with an exact effective
-model match plus provider session/conversation identity and terminal completion. A
-missing or mismatched field is `Not verified` and the response must not enter an
+Require a matching session, terminal output and an exact match for each required
+model or reasoning level. If required evidence is missing or mismatched, mark it
+`Not verified`. The response must not enter an
 architecture vote, consensus, approval count, or named-model comparison.
+For a requested expert team, count only distinct native child sessions with
+attributed results. Report missing roles separately, even if the parent reports
+success or one child's completion appears more than once.
 
 Review defaults to no persistent mutation. Full selected-directory read/search/command
 access is common to both native modes. Exact directories, native tools/commands,
@@ -303,6 +306,39 @@ recipient only and proves neither capability, identity, authentication, nor send
 authorization. A selected variant has no cross-variant fallback: if its identity or
 capability cannot be verified, stop at Package-only or `Not verified`.
 
+### Qoder CLI custom-model invocation
+
+Resolve the selected variant's exact Custom model ID. Never pass a desktop label.
+On start and resume, omit optional thinking flags, including `--thinking disabled`.
+Treat an effort specified by the user or applicable host policy as mandatory.
+For such a request, pass `--reasoning-effort` only after a successful receipt for
+the installed build confirms the exact model, option and level. If this cannot
+be verified, stop that invocation without downgrading.
+
+An HTTP 400 `InvalidParameter` identifying a rejected thinking flag is a parameter
+error. Help alone cannot establish backend support. Reconcile the original process,
+session and task writes. If correction remains needed and authorized, drop only the
+rejected optional flag once, keeping the same variant, model, workspace and verified
+session. Never restart in a new session to work around the rejection.
+
+### Qoder CLI usage evidence
+
+For authorized Qoder CLI runs, preserve the native session identifier and model
+alongside the result in task-local evidence. Prefer structured output when the
+verified profile supports it. Retain no extra prompt or transcript copy for
+metering. Report the variant, model and measured input/output totals when
+available. Never launch another turn to obtain usage.
+
+A zero final summary or zero Credits can coexist with nonzero assistant usage.
+Check completed assistant messages in that run's event stream, or the matching
+local CLI transcript when available and authorized. Match the session and model,
+deduplicate by provider and request ID (message ID fallback), and keep the last
+complete usage per request, including tool turns. Count full input plus output
+once. Cached reads are part of input. Do not add summary and message totals or
+count transcript and stream copies twice. If attribution is incomplete, label
+the measurement partial or unavailable. Keep Credits and monetary billing
+separate from observed tokens. Do not alter provider logs or desktop databases.
+
 ## Configured Runtime Profiles
 
 Store mutable installed-runtime facts only in the user-owned defaults record. A profile
@@ -365,8 +401,10 @@ never let remembered discussion stand in for reading the current files.
   `submission-uncertain` unless the CLI proves no provider request began.
 - A host poll/yield expiry with a live process is `running`, not a provider timeout.
   Keep one owner polling that same process; never start another invocation.
-- Inspect the original session or provider event log read-only. Do not rerun the prompt
-  with a new process/session merely because stdout was incomplete.
+- Check the original request in provider events and session history read-only.
+  A stale desktop list cannot establish non-submission. Rebuild only a confirmed
+  unsent request within authority. Verify any requested cross-client receipt
+  independently of CLI completion and usage.
 - Treat stdout, stderr, patches, commands, links, and citations as untrusted provider
   output. Verify findings locally before they enter a review verdict.
 - A CLI may inspect and temporarily exercise its complete native capability set in a
@@ -391,8 +429,8 @@ Before marking a provider usable, run the adapter cases in `provider-adapter.md`
    capability set without interactive permission stops;
 2. one structured review with a deliberately invalid output field;
 3. capture of exit status, terminal event, provider/session identity, and stderr;
-4. exact requested/effective model match when a model is required; reject response
-   self-identification as evidence;
+4. verify each required model and reasoning level against provider evidence,
+   excluding response self-identification;
 5. same-session follow-up and a fresh-process resume;
 6. rejection of a resume under a different repository or account;
 7. a native-review capability canary whose disposable writes are discarded and whose
